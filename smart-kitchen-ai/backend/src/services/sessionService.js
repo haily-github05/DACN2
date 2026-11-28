@@ -2,6 +2,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { requireAppSession } = require("./appSession");
 function sessionSecret() {
   if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
   const file = path.join(__dirname, "../../.session-secret");
@@ -31,9 +32,13 @@ function tokenUser(req) {
   } catch {return null;}
 }
 function requirePostUser(req,res,next) {
-  const userId=tokenUser(req);
-  if(!userId) return res.status(401).json({success:false,message:"Vui lòng đăng nhập lại để xem và chia sẻ bài viết."});
-  if(userId!==Number(req.params.userId)) return res.status(403).json({success:false,message:"Không có quyền truy cập tài khoản này."});
-  next();
+  const legacyUserId=tokenUser(req);
+  const verifyUser = (userId) => {
+    if(userId!==Number(req.params.userId)) return res.status(403).json({success:false,message:"Không có quyền truy cập tài khoản này."});
+    req.authenticatedUserId=userId;
+    return next();
+  };
+  if(legacyUserId) return verifyUser(legacyUserId);
+  return requireAppSession(req,res,()=>verifyUser(res.locals.userId));
 }
 module.exports={createToken,tokenUser,requirePostUser};

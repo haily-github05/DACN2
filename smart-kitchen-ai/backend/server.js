@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const db = require("./src/config/db");
+const { requireAppSession } = require("./src/services/appSession");
 const buildChatSystemInstruction=require("./src/services/chatPrompt");
 const {requestGeminiReply}=require("./src/services/geminiChatService");
 const {recordAIActivity}=require("./src/services/aiActivityService");
@@ -429,10 +430,16 @@ function ingredientMetadata(rawName) {
 }
 //
 // Gemini chat endpoint. Keep the Gemini API key on the backend; never send it to the mobile app.
-app.post("/api/chat", async (req, res) => {
-  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+function requireUserSession(req, res, next) {
   const userId = require("./src/services/sessionService").tokenUser(req);
-  if(!userId)return res.status(401).json({success:false,message:"Vui lòng đăng nhập để trò chuyện với AI."});
+  if (!userId) return requireAppSession(req, res, next);
+  res.locals.userId = userId;
+  return next();
+}
+
+app.post("/api/chat", requireUserSession, async (req, res) => {
+  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  const userId = res.locals.userId;
   if(req.body?.userId!=null&&Number(req.body.userId)!==userId)return res.status(403).json({success:false,message:"Không có quyền truy cập tài khoản này."});
   const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
 

@@ -10,6 +10,7 @@ import BottomNav from "../components/BottomNav";
 import FoodImage from "../components/FoodImage";
 import {useNotifications} from "../hooks/useNotifications";
 import {AppNotification,NotificationCategory,markNotificationsRead,refreshNotifications} from "../lib/notificationsStore";
+import {logoutUser} from "../lib/auth";
 
 const C={orange:"#A23A00",cream:"#FFF8F6",peach:"#FEF1EB",border:"#EED9CF",dark:"#201A17",muted:"#735A51",red:"#C24D32"};
 const filters:{key:"all"|NotificationCategory;label:string}[]=[
@@ -52,11 +53,13 @@ function NotificationsScreen() {
   catch{Alert.alert("Chưa lưu được trạng thái","Vui lòng thử lại khi thiết bị có thể lưu dữ liệu.");}
   finally{setSaving(false);}
  };
- const open=(item:AppNotification,secondary=false)=>{
-  void markNotificationsRead([item.id]).catch(()=>Alert.alert("Không thể lưu trạng thái đã đọc","Vui lòng thử lại."));
+ const open=async(item:AppNotification,secondary=false)=>{
+  try { await markNotificationsRead([item.id]); }
+  catch { Alert.alert("Không thể lưu trạng thái đã đọc","Vui lòng thử lại."); }
   const pathname=secondary ? item.secondaryRoute : item.route;
   if(pathname) router.push({pathname,params:secondary ? item.secondaryParams : item.params} as Href);
  };
+ const signInAgain=async()=>{await logoutUser();router.replace("/login");};
  const options=()=>Alert.alert("Hiển thị thông báo","Chọn nội dung bạn muốn xem.",[
   {text:"Tất cả",onPress:()=>{setOnlyUnread(false);setFilter("all");}},
   {text:"Chỉ chưa đọc",onPress:()=>setOnlyUnread(true)},
@@ -76,7 +79,7 @@ function NotificationsScreen() {
    {filters.map(entry=><Pressable key={entry.key} onPress={()=>setFilter(entry.key)} style={[s.chip,filter===entry.key&&s.activeChip]}><Text style={[s.chipText,filter===entry.key&&s.activeText]}>{entry.label}{entry.key==="all" ? " ("+state.items.length+")" : ""}</Text></Pressable>)}
    <Pressable onPress={()=>setOnlyUnread(value=>!value)} style={[s.chip,onlyUnread&&s.activeChip]}><Text style={[s.chipText,onlyUnread&&s.activeText]}>Chưa đọc</Text></Pressable>
   </ScrollView></View>
-  {state.error ? <View style={s.error}><Text style={s.body}>{state.error}</Text><Pressable style={s.primary} onPress={()=>void refreshNotifications()}><Text style={s.primaryText}>Thử lại</Text></Pressable></View> :
+  {state.error ? <View style={s.error}><Text style={s.body}>{state.error}</Text>{state.errorKind==="session" ? <Pressable style={s.primary} onPress={()=>void signInAgain()}><Text style={s.primaryText}>Đăng nhập lại</Text></Pressable> : <Pressable style={s.primary} onPress={()=>void refreshNotifications()}><Text style={s.primaryText}>Thử lại</Text></Pressable>}</View> :
   <FlatList<Row>
    data={rows} keyExtractor={row=>row.id} contentContainerStyle={s.content}
    refreshing={state.loading} onRefresh={()=>void refreshNotifications()}

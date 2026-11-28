@@ -65,6 +65,7 @@ type ShoppingItem = {
   reason: string;
   checked: boolean;
   image?: string;
+  addedAt: string;
 };
 
 type Filter = "all" | "pending" | "done";
@@ -94,6 +95,19 @@ function parseMealPlanContexts(reason: string) {
     const [recipe, date, meal] = entry.split(" · ");
     return { recipe, date, meal };
   }).filter((context) => Boolean(context.recipe && context.date && context.meal));
+}
+
+function shoppingDateKey(value: string) {
+  return value.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || "unknown";
+}
+
+function formatShoppingDate(key: string) {
+  if (key === "unknown") return "Ngày thêm chưa xác định";
+  const [year, month, day] = key.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  const weekday = date.toLocaleDateString("vi-VN", { weekday: "long" });
+  const fullDate = date.toLocaleDateString("vi-VN", { day: "numeric", month: "long", year: "numeric" });
+  return `${weekday.charAt(0).toLocaleUpperCase("vi-VN")}${weekday.slice(1)}, ${fullDate}`;
 }
 
 const EMOJI: Record<Category, string> = {
@@ -155,8 +169,19 @@ function ShoppingListScreen() {
       const matchesCategory = categoryFilter === "all" || item.category === categoryFilter;
 
       return matchesQuery && matchesFilter && matchesCategory;
-    });
+    }).sort((a, b) => b.addedAt.localeCompare(a.addedAt) || Number(b.id) - Number(a.id));
   }, [items, search, filter, categoryFilter]);
+
+  const dateSections = useMemo(() => {
+    const groups = new Map<string, ShoppingItem[]>();
+    for (const item of filteredItems) {
+      const key = shoppingDateKey(item.addedAt);
+      const group = groups.get(key) || [];
+      group.push(item);
+      groups.set(key, group);
+    }
+    return [...groups.entries()].map(([date, dateItems]) => ({ date, items: dateItems }));
+  }, [filteredItems]);
 
   const goBack = () => {
     if (router.canGoBack()) {
@@ -236,6 +261,7 @@ function ShoppingListScreen() {
       category: newCategory,
       reason: "Thêm thủ công",
       checked: false,
+      addedAt: new Date().toISOString(),
     };
 
     void mutate(async () => {
@@ -445,30 +471,19 @@ function ShoppingListScreen() {
           })}
         </ScrollView>
 
-        {/* DANH SÁCH THEO NHÓM */}
-        {CATEGORIES.map((category) => {
-          const categoryItems = filteredItems.filter(
-            (item) => item.category === category,
-          );
-
-          if (categoryItems.length === 0) return null;
-
-          return (
-            <View key={category} style={styles.categorySection}>
-              <View style={styles.categoryHeader}>
-                <Text style={styles.categoryTitle}>
-                  {EMOJI[category]} {category}
-                </Text>
-
-                <Text style={styles.categoryCount}>
-                  {categoryItems.length} nguyên liệu
-                </Text>
+        {/* DANH SÁCH THEO NGÀY THÊM */}
+        {dateSections.map(({ date, items: dateItems }) => (
+          <View key={date} style={styles.dateSection}>
+            <View style={styles.dateHeader}>
+              <View style={styles.dateHeadingTitle}>
+                <CalendarDays size={17} color={C.orange} />
+                <Text style={styles.dateTitle}>{formatShoppingDate(date)}</Text>
               </View>
-
-              {categoryItems.map(renderItem)}
+              <Text style={styles.categoryCount}>{dateItems.length} món</Text>
             </View>
-          );
-        })}
+            {dateItems.map(renderItem)}
+          </View>
+        ))}
 
         {filteredItems.length === 0 && (
           <View style={styles.emptyCard}>
@@ -914,19 +929,26 @@ const styles = StyleSheet.create({
   filterTextActive: {
     color: C.white,
   },
-  categorySection: {
+  dateSection: {
     marginBottom: 17,
   },
-  categoryHeader: {
+  dateHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 11,
     gap: 7,
+    paddingHorizontal: 2,
   },
-  categoryTitle: {
+  dateHeadingTitle: {
     flex: 1,
-    fontSize: 15,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  dateTitle: {
+    flex: 1,
+    fontSize: 13,
     fontWeight: "800",
     color: C.dark,
   },

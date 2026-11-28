@@ -4,10 +4,10 @@ import {File} from 'expo-file-system';
 import {fetch} from 'expo/fetch';
 import {getApiBaseUrl} from './api';
 import {getAuthUser} from './auth';
-export type Detection={name:string;count:number;confidence:number|null};
+export type Detection={name:string;count:number;confidence:number|null;image?:string};
 export function normalizeDetections(value:unknown):Detection[]{
  if(!Array.isArray(value))return [];
- return value.filter((item):item is Record<string,unknown>=>!!item&&typeof item==='object'&&typeof item.name==='string'&&!!item.name.trim()).map(item=>({name:(item.name as string).trim(),count:typeof item.count==='number'&&Number.isInteger(item.count)&&item.count>0?item.count:1,confidence:typeof item.confidence==='number'&&Number.isFinite(item.confidence)&&item.confidence>=0&&item.confidence<=1?item.confidence:null}));
+ return value.filter((item):item is Record<string,unknown>=>!!item&&typeof item==='object'&&typeof item.name==='string'&&!!item.name.trim()).map(item=>({name:(item.name as string).trim(),count:typeof item.count==='number'&&Number.isInteger(item.count)&&item.count>0?item.count:1,confidence:typeof item.confidence==='number'&&Number.isFinite(item.confidence)&&item.confidence>=0&&item.confidence<=1?item.confidence:null,...(typeof item.image==='string'&&item.image.startsWith('data:image/jpeg;base64,')?{image:item.image}:{})}));
 }
 export function getAiBaseUrl(){
  const configured=process.env.EXPO_PUBLIC_AI_URL?.trim();

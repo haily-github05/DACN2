@@ -1,6 +1,7 @@
 import RequireLogin from "../components/RequireLogin";
 // Trang: Quét nguyên liệu — chọn ảnh, gửi model và chuyển kết quả nhận diện sang màn xác nhận.
 import React, { useEffect, useRef, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import {
@@ -99,7 +100,17 @@ function ScanScreen() {
     const timeout=setTimeout(()=>request.abort(),60000);
     try{
       const detections=await analyzePhoto(photo,request.signal);
-      if(!request.signal.aborted)router.push({pathname:"/scan-result",params:{photo,detections:JSON.stringify(detections)}});
+      if(!request.signal.aborted){
+        const detectionKey=`scan-result:${Date.now()}:${Math.random().toString(36).slice(2,10)}`;
+        try{
+          await AsyncStorage.setItem(detectionKey,JSON.stringify(detections));
+          if(request.signal.aborted){await AsyncStorage.removeItem(detectionKey);return;}
+          router.push({pathname:"/scan-result",params:{photo,detectionKey}});
+        }catch{
+          const withoutCrops=detections.map(({image,...item})=>item);
+          if(!request.signal.aborted)router.push({pathname:"/scan-result",params:{photo,detections:JSON.stringify(withoutCrops)}});
+        }
+      }
     }catch(error){
       if(controller.current===request)Alert.alert("Không thể phân tích",request.signal.aborted?"Yêu cầu đã hết thời gian. Hãy thử lại.":error instanceof Error?error.message:"Không kết nối được dịch vụ nhận diện. Kiểm tra địa chỉ và máy chủ model.");
     }finally{clearTimeout(timeout);if(controller.current===request){controller.current=null;analyzeLock.current=false;setAnalyzing(false);}}

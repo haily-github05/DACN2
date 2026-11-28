@@ -5,6 +5,7 @@ import IngredientCatalogResults from "../components/IngredientCatalogResults";
 import { matchesSearch } from "../lib/search";
 import SearchField from "../components/SearchField";
 import FoodImage from "../components/FoodImage";
+import { getRecipes, KitchenRecipe } from "../lib/kitchenApi";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   View,
@@ -13,6 +14,7 @@ import {
   Pressable,
   StyleSheet,
   Alert,
+  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -61,6 +63,7 @@ type Location = "Ngăn mát" | "Ngăn đông" | "Đồ khô";
 
 type Ingredient = {
   id: number;
+  ingredientId?: string;
   name: string;
   description: string;
   quantity: string;
@@ -69,6 +72,12 @@ type Ingredient = {
   emoji: string;
   image?: string | null;
   category: string;
+};
+
+type ExpiringRecipeSuggestion = {
+  recipe: KitchenRecipe;
+  ingredients: string[];
+  nearestExpiry: number;
 };
 
 type LocationFilter = Location | "Tất cả";
@@ -118,6 +127,7 @@ const loadPantryFromMySQL = async (): Promise<Ingredient[]> => {
 
   return result.data.map((item: any) => ({
     id: Number(item.id),
+    ingredientId: item.ingredient_id == null ? undefined : String(item.ingredient_id),
     name: item.name,
     description: item.category || "Nguyên liệu trong kho",
     quantity: `${Number(item.quantity)}${item.unit ? ` ${item.unit}` : ""}`,
@@ -133,6 +143,8 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
 
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expiringSuggestions, setExpiringSuggestions] = useState<ExpiringRecipeSuggestion[]>([]);
+  const [loadingExpiringSuggestions, setLoadingExpiringSuggestions] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -146,6 +158,58 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
 
           if (active) {
             setIngredients(data);
+          }
+
+          const expiringItems = data.filter(
+            (item) => item.daysLeft > 0 && item.daysLeft <= 3 && item.ingredientId,
+          );
+          if (active && expiringItems.length) {
+            setLoadingExpiringSuggestions(true);
+            try {
+              const recipes = await getRecipes();
+              const expiringById = new Map(
+                expiringItems.map((item) => [item.ingredientId!, item]),
+              );
+              const suggestions = recipes
+                .map((recipe) => {
+                  const matches = recipe.ingredients.filter(
+                    (recipeIngredient) =>
+                      recipeIngredient.available && expiringById.has(recipeIngredient.id),
+                  );
+                  const matchedIds = new Set(matches.map((item) => item.id));
+                  const nearestExpiry = Math.min(
+                    ...Array.from(matchedIds, (id) => expiringById.get(id)!.daysLeft),
+                  );
+                  return {
+                    recipe,
+                    ingredients: [...new Set(matches.map((item) => item.name))],
+                    nearestExpiry,
+                    matchedCount: matchedIds.size,
+                  };
+                })
+                .filter((item) => item.matchedCount > 0)
+                .sort(
+                  (a, b) =>
+                    b.matchedCount - a.matchedCount ||
+                    a.nearestExpiry - b.nearestExpiry ||
+                    b.recipe.match - a.recipe.match,
+                )
+                .slice(0, 4)
+                .map(({ recipe, ingredients: matched, nearestExpiry }) => ({
+                  recipe,
+                  ingredients: matched,
+                  nearestExpiry,
+                }));
+              if (active) setExpiringSuggestions(suggestions);
+            } catch (suggestionError) {
+              console.warn("Không tải được gợi ý món từ nguyên liệu cận hạn:", suggestionError);
+              if (active) setExpiringSuggestions([]);
+            } finally {
+              if (active) setLoadingExpiringSuggestions(false);
+            }
+          } else if (active) {
+            setExpiringSuggestions([]);
+            setLoadingExpiringSuggestions(false);
           }
         } catch (error) {
           console.error("Lỗi tải kho:", error);
@@ -434,6 +498,87 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
             })}
           </View>
         </View>
+
+        {expiringCount > 0 && (
+          <View style={styles.expiringSuggestionsSection}>
+            <View style={styles.expiringSuggestionsCard}>
+              <View style={styles.expiringSuggestionsHeader}>
+                <View style={styles.expiringSuggestionsIcon}>
+                  <ChefHat size={19} color={C.orange} />
+                </View>
+                <View style={styles.expiringSuggestionsHeading}>
+                  <Text style={styles.expiringSuggestionsTitle} numberOfLines={1}>
+                    Nấu trước khi hết hạn
+                  </Text>
+                  <Text style={styles.expiringSuggestionsSubtitle}>
+                    Món phù hợp với nguyên liệu cận hạn
+                  </Text>
+                </View>
+                <View style={styles.expiringCountBadge}>
+                  <Text style={styles.expiringCountValue}>{expiringCount}</Text>
+                  <Text style={styles.expiringCountLabel}>cận hạn</Text>
+                </View>
+              </View>
+
+              <View style={styles.expiringSuggestionsDivider} />
+
+              {loadingExpiringSuggestions ? (
+                <View style={styles.expiringSuggestionsStatus}>
+                  <ActivityIndicator size="small" color={C.orange} />
+                  <Text style={styles.expiringSuggestionsStatusText}>
+                    Đang tìm công thức phù hợp…
+                  </Text>
+                </View>
+              ) : expiringSuggestions.length ? (
+                <View style={styles.expiringRecipesList}>
+                  {expiringSuggestions.map(({ recipe, ingredients: matched, nearestExpiry }) => (
+                    <Pressable
+                      key={recipe.id}
+                      accessibilityRole="button"
+                      style={styles.expiringRecipeCard}
+                      onPress={() =>
+                        router.push({
+                          pathname: "/recipe-detail" as any,
+                          params: { id: recipe.id, name: recipe.name },
+                        })
+                      }
+                    >
+                      <FoodImage
+                        uri={recipe.image}
+                        style={styles.expiringRecipeImage}
+                        resizeMode="cover"
+                        accessibilityLabel={recipe.name}
+                      />
+                      <View style={styles.expiringRecipeInfo}>
+                        <Text style={styles.expiringRecipeName} numberOfLines={1}>
+                          {recipe.name}
+                        </Text>
+                        <Text style={styles.expiringRecipeMatches} numberOfLines={2}>
+                          Dùng: {matched.join(", ")}
+                        </Text>
+                        <Text style={styles.expiringRecipeUrgency}>
+                          {nearestExpiry === 1
+                            ? "Có nguyên liệu hết hạn ngày mai"
+                            : `Có nguyên liệu còn ${nearestExpiry} ngày`}
+                        </Text>
+                      </View>
+                      <ChevronRight size={18} color={C.orange} />
+                    </Pressable>
+                  ))}
+                </View>
+              ) : (
+                <View style={styles.noExpiringRecipesCard}>
+                  <View style={styles.noExpiringRecipesIcon}>
+                    <CheckCircle2 size={17} color={C.green} />
+                  </View>
+                  <Text style={styles.noExpiringRecipesText}>
+                    Chưa có công thức phù hợp với nguyên liệu cận hạn.
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+        )}
 
 
         {/* LOCATION */}
@@ -793,6 +938,39 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     padding: 12,
   },
+
+  expiringSuggestionsSection: { marginTop: 14 },
+  expiringSuggestionsCard: { gap: 12, padding: 14, borderRadius: 17, borderWidth: 1, borderColor: C.border, backgroundColor: C.white },
+  expiringSuggestionsHeader: { flexDirection: "row", alignItems: "center", gap: 10 },
+  expiringSuggestionsIcon: { width: 38, height: 38, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: C.peach },
+  expiringSuggestionsHeading: { flex: 1, gap: 3 },
+  expiringSuggestionsTitle: { fontSize: 15, fontWeight: "800", color: C.dark },
+  expiringSuggestionsSubtitle: { fontSize: 10, lineHeight: 15, color: C.muted },
+  expiringCountBadge: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 9, paddingVertical: 6, borderRadius: 20, backgroundColor: C.yellow },
+  expiringCountValue: { fontSize: 12, fontWeight: "800", color: C.orange },
+  expiringCountLabel: { fontSize: 9, fontWeight: "700", color: C.muted },
+  expiringSuggestionsDivider: { height: 1, backgroundColor: C.border },
+  expiringRecipesList: { gap: 8 },
+  expiringSuggestionsStatus: { minHeight: 54, flexDirection: "row", alignItems: "center", gap: 9, padding: 12, borderRadius: 12, backgroundColor: C.cream },
+  expiringSuggestionsStatusText: { fontSize: 12, color: C.muted },
+  expiringRecipeCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 11,
+    padding: 10,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.border,
+    backgroundColor: C.cream,
+  },
+  expiringRecipeImage: { width: 62, height: 62, borderRadius: 11, backgroundColor: C.peach },
+  expiringRecipeInfo: { flex: 1, gap: 4 },
+  expiringRecipeName: { fontSize: 13, fontWeight: "800", color: C.dark },
+  expiringRecipeMatches: { fontSize: 10, lineHeight: 15, color: C.muted },
+  expiringRecipeUrgency: { fontSize: 10, fontWeight: "700", color: C.orange },
+  noExpiringRecipesCard: { minHeight: 60, flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: 12, backgroundColor: C.cream },
+  noExpiringRecipesIcon: { width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: C.greenLight },
+  noExpiringRecipesText: { flex: 1, fontSize: 11, lineHeight: 17, color: C.muted },
 
   overviewHeader: {
     flexDirection: "row",

@@ -1,7 +1,7 @@
 // Trang: Chi tiết công thức — nguyên liệu, khẩu phần, calo và hướng dẫn.
 import FoodImage from "../components/FoodImage";
 import { useRecipeFavorites } from "../hooks/useRecipeFavorites";
-import { getRecipes } from "../lib/kitchenApi";
+import { getRecipes, kitchenRequest } from "../lib/kitchenApi";
 import React, { useCallback, useState } from "react";
 import {
   View,
@@ -10,6 +10,7 @@ import {
   Pressable,
   StyleSheet,
   Alert,
+  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -29,6 +30,10 @@ import {
   Play,
   CheckCircle2,
   Leaf,
+  CookingPot,
+  Salad,
+  Utensils,
+  ConciergeBell,
 } from "lucide-react-native";
 
 import AppHeader from "../components/AppHeader";
@@ -70,6 +75,23 @@ type RecipeData = {
   }[];
 };
 
+function getStepPresentation(description: string, index: number, total: number) {
+  const text = description.toLocaleLowerCase("vi-VN");
+  if (/(rửa|thái|cắt|gọt|sơ chế|chuẩn bị|băm nhỏ)/u.test(text)) {
+    return { title: "Sơ chế nguyên liệu", Icon: Salad };
+  }
+  if (/ướp/u.test(text)) return { title: "Ướp gia vị", Icon: Sparkles };
+  if (/(dọn nóng|múc ra|bày ra|dùng ngay|trang trí)/u.test(text)) {
+    return { title: "Thành phẩm", Icon: ConciergeBell };
+  }
+  if (/(chiên|xào|áp chảo|nướng|luộc|hấp|rim|ninh|hầm|đun|nấu|làm nóng)/u.test(text)) {
+    return { title: "Nấu chín nguyên liệu", Icon: CookingPot };
+  }
+  if (/(trộn|đảo|pha|nêm)/u.test(text)) return { title: "Trộn và hoàn tất", Icon: Utensils };
+  if (index === total - 1) return { title: "Hoàn tất món", Icon: ConciergeBell };
+  return { title: "Chuẩn bị món ăn", Icon: Leaf };
+}
+
 export default function RecipeDetailScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{
@@ -81,6 +103,7 @@ export default function RecipeDetailScreen() {
 
   const [servings, setServings] = useState(1);
   const [recipeId, setRecipeId] = useState("");
+  const [addingMissing, setAddingMissing] = useState(false);
   const [recipe, setRecipe] = useState<RecipeData>({ name: "Đang tải công thức", description: "", image: "", minutes: 0, calories: null, defaultServings: 1, ingredients: [], steps: [] });
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -142,6 +165,50 @@ export default function RecipeDetailScreen() {
       : String(Number(scaled.toFixed(2)));
   };
 
+  const addMissingIngredients = async () => {
+    if (addingMissing || !missingCount || !recipeId) return;
+    setAddingMissing(true);
+    let added = 0;
+    try {
+      const shoppingItems = await kitchenRequest<{ name: string }[]>("shopping");
+      const normalizeName = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("vi-VN").trim();
+      const existingNames = new Set(shoppingItems.map((item) => normalizeName(item.name)));
+      let alreadyListed = 0;
+      for (const item of ingredients.filter((entry) => !entry.available)) {
+        const key = normalizeName(item.name);
+        if (existingNames.has(key)) {
+          alreadyListed += 1;
+          continue;
+        }
+        await kitchenRequest("shopping", "POST", {
+          name: item.name,
+          quantity: `${formatAmount(item.amount)} ${item.unit}`,
+          category: "Khác",
+          reason: `Cần mua cho công thức: ${recipe.name}`,
+        });
+        existingNames.add(key);
+        added += 1;
+      }
+      Alert.alert(
+        "Đã cập nhật danh sách mua sắm",
+        `${added} nguyên liệu đã được thêm${alreadyListed ? ` · ${alreadyListed} món đã có sẵn trong danh sách` : ""}.`,
+        [
+          { text: "Để sau", style: "cancel" },
+          { text: "Mở danh sách", onPress: () => router.push("/shopping-list" as any) },
+        ],
+      );
+    } catch (error) {
+      Alert.alert(
+        added ? "Đã thêm một phần" : "Không thể thêm nguyên liệu",
+        added
+          ? `Đã thêm ${added} món. Phần còn lại chưa thêm được: ${error instanceof Error ? error.message : "Vui lòng thử lại."}`
+          : error instanceof Error ? error.message : "Vui lòng thử lại.",
+      );
+    } finally {
+      setAddingMissing(false);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.screen} edges={["left", "right"]}>
       <AppHeader />
@@ -178,11 +245,6 @@ export default function RecipeDetailScreen() {
             style={styles.heroImage}
             resizeMode="cover"
           />
-
-          <View style={styles.aiBadge}>
-            <Sparkles size={13} color={C.orange} />
-            <Text style={styles.aiBadgeText}>CHEF AI</Text>
-          </View>
 
           <View style={styles.matchBadge}>
             <CheckCircle2 size={14} color={C.green} />
@@ -245,14 +307,24 @@ export default function RecipeDetailScreen() {
           </View>
 
           {missingCount > 0 && (
-            <Pressable
-              style={styles.shoppingLink}
-              onPress={() => router.push("/shopping-list" as any)}
-            >
-              <ShoppingCart size={15} color={C.orange} />
-              <Text style={styles.shoppingLinkText}>Xem danh sách mua sắm</Text>
-              <ChevronRight size={16} color={C.orange} />
-            </Pressable>
+            <>
+              <Pressable
+                accessibilityRole="button"
+                style={[styles.shoppingAddButton, addingMissing && styles.shoppingAddButtonDisabled]}
+                onPress={() => void addMissingIngredients()}
+                disabled={addingMissing}
+              >
+                {addingMissing ? <ActivityIndicator size="small" color={C.white} /> : <ShoppingCart size={16} color={C.white} />}
+                <Text style={styles.shoppingAddButtonText}>
+                  {addingMissing ? "Đang thêm nguyên liệu…" : `Thêm ${missingCount} nguyên liệu cần mua`}
+                </Text>
+                {!addingMissing && <ChevronRight size={16} color={C.white} />}
+              </Pressable>
+              <Pressable style={styles.shoppingLink} onPress={() => router.push("/shopping-list" as any)}>
+                <Text style={styles.shoppingLinkText}>Xem danh sách mua sắm</Text>
+                <ChevronRight size={16} color={C.orange} />
+              </Pressable>
+            </>
           )}
         </View>
 
@@ -288,44 +360,31 @@ export default function RecipeDetailScreen() {
           </View>
         </View>
 
-        <View style={styles.ingredientsCard}>
-          {ingredients.map((item, index) => {
+        <View style={styles.ingredientsList}>
+          {ingredients.map((item) => {
             const checked = checkedIds.includes(item.id);
+            const ready = item.available || checked;
 
             return (
               <Pressable
                 key={item.id}
-                style={[
-                  styles.ingredientRow,
-                  index < ingredients.length - 1 && styles.ingredientBorder,
-                ]}
+                style={[styles.ingredientRow, checked && styles.ingredientRowChecked]}
                 onPress={() => toggleIngredient(item.id)}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: ready }}
+                accessibilityLabel={`${item.name}, ${item.available ? "có sẵn trong kho" : checked ? "đã chuẩn bị" : "cần mua"}`}
               >
-                <View
-                  style={[styles.checkbox, checked && styles.checkboxActive]}
-                >
-                  {checked && <Check size={15} color={C.white} />}
+                <View style={[styles.ingredientStatusIcon, ready && styles.ingredientStatusIconReady]}>
+                  {ready ? <Check size={13} color={C.white} strokeWidth={3} /> : <Plus size={15} color={C.orange} strokeWidth={2.5} />}
                 </View>
 
                 <View style={styles.ingredientInfo}>
-                  <Text
-                    style={[
-                      styles.ingredientName,
-                      checked && styles.checkedText,
-                    ]}
-                  >
+                  <Text style={[styles.ingredientName, checked && styles.checkedText]}>
                     {item.name}
                   </Text>
 
-                  <Text
-                    style={[
-                      styles.ingredientStatus,
-                      {
-                        color: item.available ? C.green : C.orange,
-                      },
-                    ]}
-                  >
-                    {item.available ? "Có sẵn" : "Cần mua"}
+                  <Text style={[styles.ingredientStatus, ready ? styles.ingredientStatusReady : styles.ingredientStatusMissing]}>
+                    {item.available ? "Có sẵn trong kho" : checked ? "Đã chuẩn bị" : "Cần mua"}
                   </Text>
                 </View>
 
@@ -338,26 +397,47 @@ export default function RecipeDetailScreen() {
         </View>
 
         {/* CÁC BƯỚC CHẾ BIẾN */}
-        <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>Các bước chế biến</Text>
-
-          <Text style={styles.sectionCount}>{recipe.steps.length} bước</Text>
-        </View>
-
-        {recipe.steps.length === 0 && (
-          <Text style={styles.recipeDescription}>Món này chưa có hướng dẫn chế biến.</Text>
-        )}
-        {recipe.steps.map((step, index) => (
-          <View key={index} style={styles.stepCard}>
-            <View style={styles.stepNumber}>
-              <Text style={styles.stepNumberText}>{String(index + 1).padStart(2, "0")}</Text>
+        <View style={styles.stepsSection}>
+          <View style={styles.stepsHeader}>
+            <View style={styles.stepsHeaderTitle}>
+              <ChefHat size={18} color={C.white} strokeWidth={2.2} />
+              <Text style={styles.stepsHeaderText}>Các bước chế biến</Text>
             </View>
-            <View style={styles.stepInfo}>
-              <Text style={styles.stepTitle}>{step.title}</Text>
-              <Text style={styles.stepDescription}>{step.description}</Text>
+            <View style={styles.stepsCountBadge}>
+              <Text style={styles.stepsCountText}>{recipe.steps.length} bước</Text>
             </View>
           </View>
-        ))}
+
+          {recipe.steps.length === 0 ? (
+            <Text style={styles.recipeDescription}>Món này chưa có hướng dẫn chế biến.</Text>
+          ) : (
+            <View style={styles.stepsList}>
+              {recipe.steps.length > 1 && <View style={styles.stepsConnector} />}
+              {recipe.steps.map((step, index) => {
+                const presentation = getStepPresentation(step.description, index, recipe.steps.length);
+                const StepIcon = presentation.Icon;
+                return (
+                  <View key={index} style={styles.stepRow}>
+                    <View style={styles.stepTimeline}>
+                      <View style={styles.stepNumber}>
+                        <Text style={styles.stepNumberText}>{String(index + 1).padStart(2, "0")}</Text>
+                      </View>
+                    </View>
+                    <View style={styles.stepCard}>
+                      <View style={styles.stepIconTile}>
+                        <StepIcon size={23} color={C.orange} strokeWidth={1.9} />
+                      </View>
+                      <View style={styles.stepInfo}>
+                        <Text style={styles.stepTitle}>{presentation.title}</Text>
+                        <Text style={styles.stepDescription}>{step.description}</Text>
+                      </View>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          )}
+        </View>
 
         {/* MẸO */}
         <View style={styles.tipCard}>
@@ -557,6 +637,19 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: 14,
   },
+  shoppingAddButton: {
+    minHeight: 43,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    marginTop: 14,
+    paddingHorizontal: 12,
+    borderRadius: 11,
+    backgroundColor: C.orange,
+  },
+  shoppingAddButtonDisabled: { opacity: 0.72 },
+  shoppingAddButtonText: { flexShrink: 1, fontSize: 11, fontWeight: "800", color: C.white },
   shoppingLinkText: {
     fontSize: 11,
     fontWeight: "800",
@@ -614,38 +707,37 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: C.orange,
   },
-  ingredientsCard: {
-    backgroundColor: C.white,
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: C.border,
-    paddingHorizontal: 12,
+  ingredientsList: {
+    gap: 9,
     marginBottom: 24,
   },
   ingredientRow: {
-    minHeight: 63,
+    minHeight: 72,
     flexDirection: "row",
     alignItems: "center",
-    gap: 11,
-    paddingVertical: 9,
-  },
-  ingredientBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: C.border,
-  },
-  checkbox: {
-    width: 24,
-    height: 24,
-    borderRadius: 7,
+    gap: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: C.border,
-    backgroundColor: C.peach,
+    borderColor: "#F1E2DA",
+    backgroundColor: "#FFFAF8",
+  },
+  ingredientRowChecked: {
+    borderColor: "#D6E8D8",
+    backgroundColor: "#F7FBF7",
+  },
+  ingredientStatusIcon: {
+    width: 34,
+    height: 34,
+    flexShrink: 0,
+    borderRadius: 17,
+    backgroundColor: "#FCE9DF",
     alignItems: "center",
     justifyContent: "center",
   },
-  checkboxActive: {
+  ingredientStatusIconReady: {
     backgroundColor: C.green,
-    borderColor: C.green,
   },
   ingredientInfo: {
     flex: 1,
@@ -660,13 +752,19 @@ const styles = StyleSheet.create({
     color: C.muted,
   },
   ingredientStatus: {
-    fontSize: 10,
-    marginTop: 5,
+    fontSize: 11,
+    marginTop: 3,
+  },
+  ingredientStatusReady: {
+    color: C.green,
+  },
+  ingredientStatusMissing: {
+    color: C.muted,
   },
   ingredientQuantity: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "800",
-    color: C.orange,
+    color: C.dark,
   },
   cookingProgress: {
     backgroundColor: C.mint,
@@ -688,45 +786,142 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: C.green,
   },
-  stepCard: {
+  stepsSection: {
+    marginTop: 2,
+    marginBottom: 8,
+    padding: 11,
+    borderRadius: 20,
+    backgroundColor: "#FFF3ED",
+    borderWidth: 1,
+    borderColor: "#F7E6DD",
+  },
+  stepsHeader: {
     flexDirection: "row",
-    gap: 12,
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    marginBottom: 12,
+  },
+  stepsHeaderTitle: {
+    minHeight: 38,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 13,
+    borderRadius: 22,
+    backgroundColor: C.orange,
+    shadowColor: C.deep,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.16,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  stepsHeaderText: {
+    color: C.white,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  stepsCountBadge: {
+    minHeight: 32,
+    justifyContent: "center",
+    paddingHorizontal: 12,
+    borderRadius: 18,
     backgroundColor: C.white,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 14,
-    padding: 13,
-    marginBottom: 10,
+  },
+  stepsCountText: {
+    color: C.orange,
+    fontSize: 11,
+    fontWeight: "800",
+  },
+  stepsList: {
+    position: "relative",
+    gap: 10,
+  },
+  stepsConnector: {
+    position: "absolute",
+    top: 24,
+    bottom: 24,
+    left: 17,
+    width: 2,
+    borderRadius: 2,
+    backgroundColor: "#F4A66D",
+  },
+  stepRow: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    gap: 8,
+  },
+  stepTimeline: {
+    width: 35,
+    alignItems: "center",
+    paddingTop: 14,
+  },
+  stepCard: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+    backgroundColor: C.white,
+    borderWidth: 1,
+    borderColor: "#F1E2DA",
+    borderRadius: 17,
+    padding: 11,
+    shadowColor: "#8D4B2D",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 7,
+    elevation: 2,
   },
   stepNumber: {
-    width: 39,
-    height: 39,
-    borderRadius: 11,
-    backgroundColor: C.peach,
+    width: 34,
+    height: 34,
+    borderRadius: 18,
+    backgroundColor: "#F58220",
+    borderWidth: 3,
+    borderColor: C.white,
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: C.deep,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+    shadowRadius: 4,
+    elevation: 3,
   },
   stepNumberDone: {
     backgroundColor: C.green,
   },
   stepNumberText: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: "800",
-    color: C.orange,
+    color: C.white,
+  },
+  stepIconTile: {
+    width: 44,
+    height: 44,
+    flexShrink: 0,
+    borderRadius: 14,
+    backgroundColor: C.peach,
+    alignItems: "center",
+    justifyContent: "center",
   },
   stepInfo: {
     flex: 1,
+    minWidth: 0,
+    paddingTop: 1,
   },
   stepTitle: {
     fontSize: 13,
     fontWeight: "800",
     color: C.dark,
-    marginBottom: 6,
+    marginBottom: 5,
   },
   stepDescription: {
     fontSize: 11,
-    lineHeight: 18,
-    color: C.muted,
+    lineHeight: 17,
+    color: C.dark,
   },
   stepHint: {
     fontSize: 10,

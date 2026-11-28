@@ -20,6 +20,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useRouter, useFocusEffect } from "expo-router";
 import { getCurrentUserId } from "../lib/auth";
+import { changePasswordApi } from "../lib/api";
 import { getProfile, avatarSource, ProfileStats } from "../lib/profileApi";
 import {
   getUserPreferences,
@@ -151,6 +152,11 @@ function ProfileScreen() {
     null,
   );
   const [preferencesError, setPreferencesError] = useState("");
+  const [passwordModalVisible, setPasswordModalVisible] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [changingPassword, setChangingPassword] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -213,6 +219,46 @@ function ProfileScreen() {
 
       "Chức năng này sẽ được kết nối khi hoàn thiện dữ liệu và hệ thống tài khoản.",
     );
+  };
+
+  const closePasswordModal = () => {
+    if (changingPassword) return;
+    setPasswordModalVisible(false);
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+  };
+
+  const submitPasswordChange = async () => {
+    if (!currentPassword) {
+      Alert.alert("Thiếu thông tin", "Vui lòng nhập mật khẩu hiện tại.");
+      return;
+    }
+    if (newPassword.length < 8) {
+      Alert.alert("Mật khẩu chưa hợp lệ", "Mật khẩu mới cần có ít nhất 8 ký tự.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      Alert.alert("Mật khẩu không khớp", "Vui lòng nhập lại phần xác nhận mật khẩu.");
+      return;
+    }
+
+    setChangingPassword(true);
+    try {
+      await changePasswordApi({ currentPassword, newPassword, confirmPassword });
+      setPasswordModalVisible(false);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      Alert.alert("Thành công", "Mật khẩu của bạn đã được thay đổi.");
+    } catch (error) {
+      Alert.alert(
+        "Không thể đổi mật khẩu",
+        error instanceof Error ? error.message : "Vui lòng thử lại.",
+      );
+    } finally {
+      setChangingPassword(false);
+    }
   };
 
   const logout = () => {
@@ -675,9 +721,9 @@ function ProfileScreen() {
 
           <MenuItem
             icon={ShieldCheck}
-            title="Bảo mật tài khoản"
+            title="Đổi mật khẩu"
             subtitle="Quản lý thông tin đăng nhập"
-            onPress={() => showComingSoon("Bảo mật tài khoản")}
+            onPress={() => setPasswordModalVisible(true)}
           />
 
           <View style={styles.menuDivider} />
@@ -702,6 +748,92 @@ function ProfileScreen() {
       </ScrollView>
 
       <BottomNav />
+
+      <Modal
+        visible={passwordModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={closePasswordModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalHeader}>
+              <View>
+                <Text style={styles.modalTitle}>Đổi mật khẩu</Text>
+                <Text style={styles.modalSubtitle}>
+                  Mật khẩu mới cần có ít nhất 8 ký tự.
+                </Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Đóng form đổi mật khẩu"
+                style={styles.modalClose}
+                onPress={closePasswordModal}
+                disabled={changingPassword}
+              >
+                <X size={18} color={C.orange} />
+              </Pressable>
+            </View>
+
+            <Text style={styles.inputLabel}>Mật khẩu hiện tại</Text>
+            <TextInput
+              style={styles.input}
+              value={currentPassword}
+              onChangeText={setCurrentPassword}
+              placeholder="Nhập mật khẩu hiện tại"
+              placeholderTextColor="#A38D82"
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              textContentType="password"
+              editable={!changingPassword}
+            />
+
+            <Text style={styles.inputLabel}>Mật khẩu mới</Text>
+            <TextInput
+              style={styles.input}
+              value={newPassword}
+              onChangeText={setNewPassword}
+              placeholder="Ít nhất 8 ký tự"
+              placeholderTextColor="#A38D82"
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              textContentType="newPassword"
+              editable={!changingPassword}
+            />
+
+            <Text style={styles.inputLabel}>Xác nhận mật khẩu mới</Text>
+            <TextInput
+              style={styles.input}
+              value={confirmPassword}
+              onChangeText={setConfirmPassword}
+              placeholder="Nhập lại mật khẩu mới"
+              placeholderTextColor="#A38D82"
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              textContentType="newPassword"
+              editable={!changingPassword}
+              returnKeyType="done"
+              onSubmitEditing={submitPasswordChange}
+            />
+
+            <Pressable
+              accessibilityRole="button"
+              style={[styles.saveButton, changingPassword && { opacity: 0.7 }]}
+              onPress={submitPasswordChange}
+              disabled={changingPassword}
+            >
+              {changingPassword ? (
+                <ActivityIndicator color={C.white} />
+              ) : (
+                <Text style={styles.saveButtonText}>Cập nhật mật khẩu</Text>
+              )}
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -1249,17 +1381,25 @@ const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
 
-    justifyContent: "flex-end",
+    justifyContent: "center",
+
+    alignItems: "center",
+
+    paddingHorizontal: 20,
+
+    paddingVertical: 24,
 
     backgroundColor: "rgba(32,26,23,0.45)",
   },
 
   modalCard: {
+    width: "100%",
+
+    maxWidth: 460,
+
     backgroundColor: C.white,
 
-    borderTopLeftRadius: 25,
-
-    borderTopRightRadius: 25,
+    borderRadius: 25,
 
     padding: 22,
 

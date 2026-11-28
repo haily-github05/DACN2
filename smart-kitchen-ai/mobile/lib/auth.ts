@@ -7,6 +7,7 @@ let sessionUser: AuthUser | null = null;
 
 export type AuthUser = {
   token?: string;
+  sessionToken?: string;
   user_id: number;
   full_name: string;
   phone: string | null;
@@ -23,6 +24,7 @@ export async function saveAuthUser(
     throw new Error("user_id không hợp lệ");
   }
 
+  const previousUser = await getAuthUser();
   sessionUser = {
     ...user,
     user_id: userId,
@@ -32,6 +34,10 @@ export async function saveAuthUser(
     await AsyncStorage.setItem(AUTH_KEY, JSON.stringify(sessionUser));
   } else {
     await AsyncStorage.removeItem(AUTH_KEY);
+  }
+  if (Number(previousUser?.user_id) !== userId) {
+    const { resetNotificationsForUser } = await import("./notificationsStore");
+    resetNotificationsForUser(userId);
   }
 }
 
@@ -72,4 +78,6 @@ export async function getCurrentUserId(): Promise<number> {
 export async function logoutUser(): Promise<void> {
   await AsyncStorage.removeItem(AUTH_KEY);
   sessionUser = null;
+  const { resetNotificationsForUser } = await import("./notificationsStore");
+  resetNotificationsForUser(null);
 }

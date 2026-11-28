@@ -32,7 +32,6 @@ type AppHeaderProps = {
   showBack?: boolean;
   showNotification?: boolean;
   showHelp?: boolean;
-  unreadCount?: number;
   onNotificationPress?: () => void;
   onHelpPress?: () => void;
 };
@@ -51,7 +50,6 @@ export default function AppHeader({
   showBack = false,
   showNotification = true,
   showHelp = true,
-  unreadCount,
   onNotificationPress,
   onHelpPress,
 }: AppHeaderProps) {
@@ -71,7 +69,8 @@ export default function AppHeader({
   }, [eligiblePage, showNotification]));
   const showNotificationButton = eligiblePage && showNotification && notificationUserId !== null;
   const notifications = useNotifications(showNotificationButton);
-  const notificationCount = notifications.userId === notificationUserId ? unreadCount ?? notifications.unread : 0;
+  const notificationCount = notifications.userId === notificationUserId ? notifications.unread : 0;
+  const notificationBadge = notificationCount > 99 ? "99+" : String(notificationCount);
 
   const [helpVisible, setHelpVisible] = useState(false);
 
@@ -160,11 +159,11 @@ export default function AppHeader({
             <Pressable
               style={styles.iconButton}
               onPress={handleNotification}
-              accessibilityLabel="Thông báo"
+              accessibilityLabel={notificationCount > 0 ? `Thông báo, ${notificationCount} chưa đọc` : "Thông báo"}
             >
               <Bell size={21} color={C.orange} />
 
-              {notificationCount > 0 && <View style={styles.notificationDot} />}
+              {notificationCount > 0 && <View style={styles.notificationBadge}><Text style={styles.notificationBadgeText}>{notificationBadge}</Text></View>}
             </Pressable>
           )}
 
@@ -327,16 +326,25 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  notificationDot: {
+  notificationBadge: {
     position: "absolute",
-    top: 5,
-    right: 5,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    top: -3,
+    right: -5,
+    minWidth: 17,
+    height: 17,
+    paddingHorizontal: 4,
+    borderRadius: 9,
     backgroundColor: "#E44836",
     borderWidth: 1,
     borderColor: C.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  notificationBadgeText: {
+    color: C.white,
+    fontSize: 9,
+    fontWeight: "800",
+    lineHeight: 12,
   },
 
   backButton: {

@@ -40,6 +40,25 @@ const authService = {
       phone: user.phone,
     };
   },
+
+  changePassword: async (userId, currentPassword, newPassword) => {
+    const [rows] = await db.query(
+      'SELECT password_hash FROM users WHERE user_id = ? LIMIT 1',
+      [userId],
+    );
+    if (!rows.length) return 'USER_NOT_FOUND';
+    if (!rows[0].password_hash) return 'PASSWORD_NOT_SET';
+
+    const passwordMatches = await bcrypt.compare(currentPassword, rows[0].password_hash);
+    if (!passwordMatches) return 'INVALID_CURRENT_PASSWORD';
+
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+    const [result] = await db.query(
+      'UPDATE users SET password_hash = ? WHERE user_id = ?',
+      [passwordHash, userId],
+    );
+    return result.affectedRows ? 'UPDATED' : 'USER_NOT_FOUND';
+  },
 };
 
 module.exports = authService;

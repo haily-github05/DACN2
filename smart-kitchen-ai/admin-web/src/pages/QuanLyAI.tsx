@@ -6,7 +6,6 @@ import {
   Download,
   Eye,
   FileText,
-  Play,
   RefreshCw,
   ScanLine,
   Settings,
@@ -282,7 +281,6 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
                   <td><span className={`ai-state ${model.online === null ? "warning" : model.online ? "online" : model.configured ? "warning" : "offline"}`}><i />{model.status}</span></td>
                   <td><div className="ai-row-actions">
                     <button aria-label={`Xem cấu hình ${model.name}`} title="Xem cấu hình" onClick={() => setConfigModel(model)}><Settings size={15} /></button>
-                    <button aria-label={`Kiểm tra ${model.name}`} title="Làm mới trạng thái" disabled={loading} onClick={() => setReload((value) => value + 1)}><Play size={14} /></button>
                     <button aria-label={`Lọc nhật ký ${model.name}`} title="Lọc nhật ký liên quan · nhấn lại để bỏ lọc" onClick={() => toggleActivityFilter(model.key)}><FileText size={15} /></button>
                   </div></td>
                 </tr>

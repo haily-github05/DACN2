@@ -64,6 +64,36 @@ const authController = {
       return res.status(error.status===403?403:500).json({ success: false, message: error.status===403?error.message:'Lỗi hệ thống khi đăng nhập' });
     }
   },
+
+  changePassword: async (req, res) => {
+    const { currentPassword, newPassword, confirmPassword } = req.body || {};
+    if (typeof currentPassword !== 'string' || !currentPassword) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập mật khẩu hiện tại' });
+    }
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({ success: false, message: 'Mật khẩu mới phải có ít nhất 8 ký tự' });
+    }
+    if (confirmPassword !== newPassword) {
+      return res.status(400).json({ success: false, message: 'Mật khẩu xác nhận không khớp' });
+    }
+
+    try {
+      const result = await authService.changePassword(res.locals.userId, currentPassword, newPassword);
+      if (result === 'INVALID_CURRENT_PASSWORD') {
+        return res.status(401).json({ success: false, message: 'Mật khẩu hiện tại không đúng' });
+      }
+      if (result === 'PASSWORD_NOT_SET') {
+        return res.status(400).json({ success: false, message: 'Tài khoản này chưa thiết lập mật khẩu' });
+      }
+      if (result === 'USER_NOT_FOUND') {
+        return res.status(404).json({ success: false, message: 'Không tìm thấy tài khoản' });
+      }
+      return res.json({ success: true, message: 'Đổi mật khẩu thành công', data: { updated: true } });
+    } catch (error) {
+      console.error('Change password error:', error.code || error.message);
+      return res.status(500).json({ success: false, message: 'Lỗi hệ thống khi đổi mật khẩu' });
+    }
+  },
 };
 
 module.exports = authController;

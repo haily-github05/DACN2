@@ -12,10 +12,17 @@ router.use("/:userId/pantry", requirePostUser);
 router.post("/:userId/pantry/image", upload.single("image"), async (req, res) => {
   try {
     const userId = Number(req.params.userId);
-    if (!Number.isSafeInteger(userId) || userId <= 0 || !req.file) return res.status(400).json({ success: false, message: "Thiếu tài khoản hoặc ảnh" });
+    if (!Number.isSafeInteger(userId) || userId <= 0) return res.status(400).json({ success: false, message: "Thiếu tài khoản hoặc ảnh" });
     const [users] = await db.query("SELECT user_id FROM users WHERE user_id=?", [userId]);
     if (!users.length) return res.status(404).json({ success: false, message: "Không tìm thấy tài khoản" });
-    const b = req.file.buffer;
+    let b = req.file?.buffer;
+    if (!b && typeof req.body?.image === "string") {
+      const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(req.body.image);
+      if (!match) return res.status(400).json({ success:false,message:"Ảnh cắt phải là JPEG hợp lệ" });
+      b = Buffer.from(match[1], "base64");
+      if (b.length > 5 * 1024 * 1024) return res.status(400).json({ success:false,message:"Ảnh tối đa 5 MB" });
+    }
+    if (!b) return res.status(400).json({ success:false,message:"Thiếu ảnh tải lên" });
     const extension = b.subarray(0,3).equals(Buffer.from([255,216,255])) ? "jpg"
       : b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? "png"
       : b.toString("ascii",0,4)==="RIFF" && b.toString("ascii",8,12)==="WEBP" ? "webp" : null;

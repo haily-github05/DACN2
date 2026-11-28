@@ -7,16 +7,31 @@ type AuthInput = {
   password: string;
 };
 
+type LoginInput = {
+  identifier: string;
+  password: string;
+};
+
 type RegisterInput = AuthInput & {
   full_name: string;
 };
 
 export type AuthUser = {
   token?: string;
+  sessionToken?: string;
   user_id: number;
   full_name: string;
-  phone: string;
+  phone: string | null;
+  email?: string | null;
 };
+
+export type ApiErrorKind = "network" | "http";
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number, public readonly kind: ApiErrorKind) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
 
 export function getApiBaseUrl(): string {
   const configuredUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
@@ -76,7 +91,7 @@ export async function registerWithApi(input: RegisterInput) {
   return requestApi<unknown>("/api/auth/register", input);
 }
 
-export async function loginWithApi(input: AuthInput): Promise<AuthUser> {
+export async function loginWithApi(input: LoginInput): Promise<AuthUser> {
   const result = await requestApi<{
     success: boolean;
     data: AuthUser;
@@ -90,6 +105,61 @@ export async function loginWithApi(input: AuthInput): Promise<AuthUser> {
   }
 
   return result.data;
+}
+
+export function requestLoginOtp(email: string) {
+  return requestApi<{ success: boolean; challengeId: string; message: string }>(
+    "/api/auth/login-otp/request",
+    { email },
+  );
+}
+
+export async function verifyLoginOtp(challengeId: string, code: string): Promise<AuthUser> {
+  const result = await requestApi<{ success: boolean; data: AuthUser }>(
+    "/api/auth/login-otp/verify",
+    { challengeId, code },
+  );
+  if (!result.data) throw new Error("Backend không trả về tài khoản sau khi xác thực OTP.");
+  return result.data;
+}
+
+type GoogleAuthUser = AuthUser & { isNewAccount?: boolean };
+
+export async function loginWithGoogleApi(idToken: string): Promise<GoogleAuthUser> {
+  const result = await requestApi<{ success: boolean; data: GoogleAuthUser }>(
+    "/api/auth/google",
+    { idToken },
+  );
+  if (!result.success || !result.data) throw new Error("Backend không trả về tài khoản Google.");
+  return result.data;
+}
+
+export async function createGoogleBrowserSession() {
+  return requestApi<{ success: boolean; sessionId: string; secret: string; browserUrl: string }>(
+    "/api/auth/google/expo/session",
+    {},
+  );
+}
+
+export async function completeGoogleBrowserSession(sessionId: string, secret: string) {
+  const result = await requestApi<{ success: boolean; idToken: string }>(
+    "/api/auth/google/expo/result",
+    { sessionId, secret },
+  );
+  if (!result.success || !result.idToken) throw new Error("Không nhận được kết quả đăng nhập Google.");
+  return result.idToken;
+}
+
+export async function changePasswordApi(input: {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}): Promise<void> {
+  await apiRequest<{ updated: boolean }>(
+    "/api/auth/change-password",
+    "PUT",
+    input,
+  );
 }
 
 export type UserPreferences = {
@@ -165,24 +235,44 @@ export async function apiRequest<T>(
   const base = getApiBaseUrl();
   const { getAuthUser } = await import("./auth");
   const user = await getAuthUser();
+  const authToken = user?.token || user?.sessionToken;
   let response: Response;
   try {
     response = await fetch(`${base}${endpoint}`, {
       method,
       headers: {
         "Content-Type": "application/json",
-        ...(user?.token ? { Authorization: `Bearer ${user.token}` } : {}),
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
   } catch {
-    throw new Error(`Không kết nối được backend tại ${base}`);
+    throw new ApiError(`Không kết nối được backend tại ${base}`, 0, "network");
   }
   const result = await response.json().catch(() => null);
   if (!response.ok || result?.success !== true) {
-    throw new Error(
+    throw new ApiError(
       result?.message || `Yêu cầu thất bại (HTTP ${response.status})`,
+      response.status,
+      "http",
     );
   }
   return result.data as T;
+}
+export function requestPasswordReset(identifier: string) {
+  return requestApi<{ success: boolean; challengeId: string; message: string }>(
+    "/api/auth/password-reset/request", { channel: "email", identifier },
+  );
+}
+
+export function verifyPasswordReset(challengeId: string, code: string) {
+  return requestApi<{ success: boolean; resetToken: string }>(
+    "/api/auth/password-reset/verify", { challengeId, code },
+  );
+}
+
+export function completePasswordReset(challengeId: string, resetToken: string, password: string) {
+  return requestApi<{ success: boolean }>(
+    "/api/auth/password-reset/complete", { challengeId, resetToken, password },
+  );
 }

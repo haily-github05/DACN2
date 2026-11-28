@@ -1,6 +1,6 @@
-import { logoutUser } from "../lib/auth";
+import { logoutUser, saveAuthUser } from "../lib/auth";
 // Trang: Đăng nhập tài khoản — giữ đầy đủ nội dung, căn chỉnh lại bố cục.
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AppHeader from "../components/AppHeader";
 import {
   View,
@@ -14,9 +14,9 @@ import {
   Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { loginWithApi } from "../lib/api";
-import { saveAuthUser } from "../lib/auth";
+import { loginWithApi, loginWithGoogleApi, requestLoginOtp, verifyLoginOtp } from "../lib/api";
+import PasswordResetDialog from "../components/PasswordResetDialog";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 import {
   ArrowLeft,
   ChefHat,
@@ -43,10 +43,12 @@ export default function LoginScreen() {
   const router = useRouter();
 
   const [mode, setMode] = useState<"password" | "otp">("password");
-  const [phone, setPhone] = useState("");
+  const [resetOpen, setResetOpen] = useState(false);
+  const [accountIdentifier, setAccountIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
+  const [loginOtpChallengeId, setLoginOtpChallengeId] = useState("");
+  const [otpCooldownSeconds, setOtpCooldownSeconds] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,54 +57,103 @@ export default function LoginScreen() {
     message: string;
   } | null>(null);
 
+  const identifier = accountIdentifier.trim();
+  const emailLogin = mode === "password" && identifier.includes("@");
   const validPhone = () =>
-    /^(0[35789]\d{8}|[35789]\d{8})$/.test(phone.replace(/\s/g, ""));
+    /^(0[35789]\d{8}|[35789]\d{8})$/.test(accountIdentifier.replace(/\s/g, ""));
 
-  const submitOtpFlow = () => {
-    if (!validPhone()) {
-      Alert.alert("Thông báo", "Vui lòng nhập số điện thoại hợp lệ.");
+  useEffect(() => {
+    if (otpCooldownSeconds <= 0) return;
+    const timer = setTimeout(() => setOtpCooldownSeconds((current) => Math.max(0, current - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [otpCooldownSeconds]);
+
+  const validEmail = (value: string) =>
+    value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  const sendLoginCode = async () => {
+    if (isSubmitting) return;
+    if (!validEmail(identifier)) {
+      const message = "Vui lòng nhập email hợp lệ để nhận mã OTP.";
+      setFeedback({ type: "error", message });
+      Alert.alert("Email không hợp lệ", message);
       return;
     }
+    if (otpCooldownSeconds > 0) return;
 
-    if (mode === "otp") {
-      if (!otpSent) {
-        Alert.alert(
-          "Chưa kết nối OTP",
-          "Cần tích hợp Firebase Phone Authentication hoặc dịch vụ OTP để gửi mã thật.",
-        );
-        return;
-      }
+    setIsSubmitting(true);
+    setFeedback(null);
+    try {
+      const result = await requestLoginOtp(identifier.toLowerCase());
+      setLoginOtpChallengeId(result.challengeId);
+      setOtp("");
+      setOtpCooldownSeconds(60);
+      setFeedback({ type: "success", message: result.message });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Không gửi được mã OTP.";
+      setFeedback({ type: "error", message });
+      Alert.alert("Không gửi được mã", message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-      if (!/^\d{6}$/.test(otp)) {
-        Alert.alert("Thông báo", "Vui lòng nhập mã OTP gồm 6 chữ số.");
-        return;
-      }
-
-      Alert.alert("Thông báo", "Cần xác minh OTP với máy chủ.");
+  const submitOtpFlow = async () => {
+    if (!loginOtpChallengeId) {
+      await sendLoginCode();
       return;
     }
-
-    if (!password.trim()) {
-      Alert.alert("Thông báo", "Vui lòng nhập mật khẩu.");
+    if (!/^\d{6}$/.test(otp)) {
+      const message = "Vui lòng nhập mã OTP gồm 6 chữ số.";
+      setFeedback({ type: "error", message });
+      Alert.alert("Mã OTP chưa hợp lệ", message);
       return;
     }
+    setIsSubmitting(true);
+    setFeedback(null);
+    try {
+      const user = await verifyLoginOtp(loginOtpChallengeId, otp);
+      await saveAuthUser(user, remember);
+      setFeedback({ type: "success", message: `Đăng nhập thành công. Xin chào ${user.full_name}!` });
+      router.replace("/home");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Đăng nhập bằng OTP thất bại.";
+      setFeedback({ type: "error", message });
+      Alert.alert("Không thể xác thực OTP", message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-    Alert.alert(
-      "Thông tin hợp lệ",
-      "Cần kết nối backend để xác thực tài khoản và đăng nhập.",
-    );
+  const submitGoogleLogin = async (idToken: string) => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setFeedback(null);
+    try {
+      const user = await loginWithGoogleApi(idToken);
+      await saveAuthUser(user, remember);
+      router.replace("/home");
+    } catch (error) {
+setFeedback({ type: "error", message: error instanceof Error ? error.message : "Đăng nhập Google thất bại." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const submitLogin = async () => {
     if (isSubmitting) return;
     setFeedback(null);
-    if (!validPhone()) {
-      setFeedback({ type: "error", message: "Vui lòng nhập số điện thoại hợp lệ." });
-      Alert.alert("Thông báo", "Vui lòng nhập số điện thoại hợp lệ.");
+    const isValidLoginIdentifier = mode === "otp"
+      ? validEmail(identifier)
+      : emailLogin ? validEmail(identifier) : validPhone();
+    if (!isValidLoginIdentifier) {
+      const message = mode === "otp" ? "Vui lòng nhập email hợp lệ." : "Vui lòng nhập email hoặc số điện thoại hợp lệ.";
+      setFeedback({ type: "error", message });
+      Alert.alert("Thông báo", message);
       return;
     }
     if (mode === "otp") {
-      submitOtpFlow();
+      await submitOtpFlow();
       return;
     }
     if (!password) {
@@ -114,7 +165,7 @@ export default function LoginScreen() {
     setIsSubmitting(true);
     try {
       const user = await loginWithApi({
-        phone: phone.replace(/\s/g, "").replace(/^(?!0)/, "0"),
+        identifier: emailLogin ? identifier : identifier.replace(/\s/g, ""),
         password,
       });
       await saveAuthUser(user, remember);
@@ -146,6 +197,17 @@ export default function LoginScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <AppHeader />
+      {resetOpen && (
+        <PasswordResetDialog
+          identifier={identifier}
+          onClose={() => setResetOpen(false)}
+          onSuccess={() => {
+            setResetOpen(false);
+            setPassword("");
+            setFeedback({ type: "success", message: "Đã đổi mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới." });
+          }}
+        />
+      )}
 
       <ScrollView
         contentContainerStyle={s.content}
@@ -164,31 +226,25 @@ export default function LoginScreen() {
         <Text style={s.title}>Chào mừng trở lại!</Text>
         <Text style={s.subtitle}>
           Đăng nhập để tiếp tục hành trình ẩm thực của bạn
-        </Text>
+</Text>
 
-        <Pressable
-          style={s.google}
-          onPress={() =>
-            Alert.alert(
-              "Google",
-              "Chức năng đăng nhập Google sẽ được kết nối sau.",
-            )
-          }
-        >
-          <Text style={s.googleLogo}>G</Text>
-          <Text style={s.googleText}>Tiếp tục với Google</Text>
-        </Pressable>
+        <GoogleLoginButton disabled={isSubmitting} onCredential={submitGoogleLogin} />
 
         <View style={s.dividerRow}>
           <View style={s.divider} />
-          <Text style={s.dividerText}>Hoặc đăng nhập với số điện thoại</Text>
+          <Text style={s.dividerText}>Hoặc đăng nhập bằng tài khoản</Text>
           <View style={s.divider} />
         </View>
 
         <View style={s.tabs}>
           <Pressable
             style={[s.tab, mode === "password" && s.activeTab]}
-            onPress={() => setMode("password")}
+            onPress={() => {
+              setMode("password");
+              setLoginOtpChallengeId("");
+              setOtp("");
+              setOtpCooldownSeconds(0);
+            }}
           >
             <Text style={[s.tabText, mode === "password" && s.activeTabText]}>
               Mật khẩu
@@ -197,7 +253,12 @@ export default function LoginScreen() {
 
           <Pressable
             style={[s.tab, mode === "otp" && s.activeTab]}
-            onPress={() => setMode("otp")}
+            onPress={() => {
+              setMode("otp");
+              setLoginOtpChallengeId("");
+              setOtp("");
+              setOtpCooldownSeconds(0);
+            }}
           >
             <Text style={[s.tabText, mode === "otp" && s.activeTabText]}>
               Mã OTP
@@ -205,21 +266,20 @@ export default function LoginScreen() {
           </Pressable>
         </View>
 
-        <Text style={s.label}>Số điện thoại</Text>
+        <Text style={s.label}>{mode === "otp" ? "Email" : "Email hoặc số điện thoại"}</Text>
         <View style={s.inputRow}>
-          <Text style={s.flag}>🇻🇳</Text>
-          <Text style={s.prefix}>+84</Text>
-          <View style={s.verticalLine} />
           <TextInput
             style={s.input}
-            placeholder="0912 345 678"
+            placeholder={mode === "otp" ? "Nhập email đã đăng ký" : "Nhập email hoặc số điện thoại"}
             placeholderTextColor="#B9A59B"
-            keyboardType="phone-pad"
-            autoComplete="tel"
-            value={phone}
+            keyboardType="email-address"
+            autoComplete={mode === "otp" ? "email" : "username"}
+            autoCapitalize="none"
+            value={accountIdentifier}
             onChangeText={(value) => {
-              setPhone(value);
-              setOtpSent(false);
+              setAccountIdentifier(value);
+              setLoginOtpChallengeId("");
+              setOtpCooldownSeconds(0);
               setOtp("");
             }}
           />
@@ -230,12 +290,8 @@ export default function LoginScreen() {
             <View style={s.labelRow}>
               <Text style={s.label}>Mật khẩu</Text>
               <Pressable
-                onPress={() =>
-                  Alert.alert(
-                    "Quên mật khẩu",
-                    "Chức năng đặt lại mật khẩu sẽ được xây dựng ở bước xác thực.",
-                  )
-                }
+                accessibilityRole="button"
+                onPress={() => setResetOpen(true)}
               >
                 <Text style={s.forgot}>Quên mật khẩu?</Text>
               </Pressable>
@@ -263,34 +319,35 @@ export default function LoginScreen() {
           </>
         ) : (
           <>
-            <Text style={s.label}>Mã OTP</Text>
-            <View style={s.inputRow}>
-              <LockKeyhole size={19} color={C.muted} />
-              <TextInput
-                style={s.input}
-                placeholder="Nhập mã OTP 6 số"
-                placeholderTextColor="#B9A59B"
-                keyboardType="number-pad"
-                maxLength={6}
-                value={otp}
-                onChangeText={setOtp}
-              />
-            </View>
-            <Pressable
-              style={s.sendOtp}
-              onPress={() => {
-                if (!validPhone()) {
-                  Alert.alert("Thông báo", "Nhập số điện thoại hợp lệ trước.");
-                  return;
-                }
-                Alert.alert(
-                  "Chưa kết nối dịch vụ",
-                  "Chức năng gửi mã OTP cần tích hợp Firebase.",
-                );
-              }}
-            >
-              <Text style={s.sendOtpText}>Gửi mã OTP</Text>
-            </Pressable>
+            {loginOtpChallengeId ? (
+              <>
+                <Text style={s.label}>Mã OTP</Text>
+                <View style={s.inputRow}>
+                  <LockKeyhole size={19} color={C.muted} />
+                  <TextInput
+                    style={s.input}
+                    placeholder="Nhập mã OTP 6 số"
+                    placeholderTextColor="#B9A59B"
+                    keyboardType="number-pad"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={otp}
+                    onChangeText={(value) => setOtp(value.replace(/\D/g, ""))}
+                  />
+                </View>
+                <Pressable
+                  style={s.sendOtp}
+                  disabled={isSubmitting || otpCooldownSeconds > 0}
+                  onPress={() => void sendLoginCode()}
+                >
+                  <Text style={s.sendOtpText}>
+                    {otpCooldownSeconds > 0 ? `Gửi lại mã sau ${otpCooldownSeconds}s` : "Gửi lại mã OTP"}
+                  </Text>
+                </Pressable>
+              </>
+            ) : (
+              <Text style={s.otpHint}>Mã đăng nhập sẽ được gửi đến email đã đăng ký.</Text>
+            )}
           </>
         )}
 
@@ -311,11 +368,9 @@ export default function LoginScreen() {
 
         <Pressable style={s.primary} onPress={submitLogin} disabled={isSubmitting}>
           <Text style={s.primaryText}>
-            {mode === "password"
-              ? isSubmitting
-                ? "Đang đăng nhập..."
-                : "Đăng nhập"
-              : "Xác nhận OTP"}
+            {mode === "otp"
+              ? isSubmitting ? "Đang xử lý…" : loginOtpChallengeId ? "Xác nhận OTP" : "Gửi mã OTP"
+              : isSubmitting ? "Đang đăng nhập..." : "Đăng nhập"}
           </Text>
           <ArrowRight size={19} color={C.white} />
         </Pressable>
@@ -340,7 +395,7 @@ export default function LoginScreen() {
           <Text style={s.link}>Trải nghiệm ngay</Text>
         </Pressable>
         <Text style={s.terms}>
-          Bằng việc đăng nhập, bạn đồng ý với Điều khoản dịch vụ & Chính sách
+Bằng việc đăng nhập, bạn đồng ý với Điều khoản dịch vụ & Chính sách
           bảo mật của AI FOOD.
         </Text>
       </ScrollView>
@@ -465,7 +520,7 @@ const s = StyleSheet.create({
     marginBottom: 13,
   },
   input: {
-    flex: 1,
+flex: 1,
     minWidth: 0,
     fontSize: 14,
     color: C.dark,
@@ -476,6 +531,7 @@ const s = StyleSheet.create({
   verticalLine: { width: 1, height: 22, backgroundColor: C.border },
   sendOtp: { alignSelf: "flex-end", marginBottom: 10 },
   sendOtpText: { color: C.orange, fontSize: 13, fontWeight: "700" },
+  otpHint: { color: C.muted, fontSize: 12, marginBottom: 10 },
   feedback: { borderRadius: 10, padding: 12, marginBottom: 14 },
   feedbackSuccess: { backgroundColor: "#E9F5EC" },
   feedbackError: { backgroundColor: "#FDECEA" },

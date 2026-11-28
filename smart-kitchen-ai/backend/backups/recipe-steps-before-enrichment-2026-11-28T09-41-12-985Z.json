@@ -1,0 +1,3394 @@
+[
+  {
+    "step_id": 9401,
+    "recipe_id": 9101,
+    "step_number": 1,
+    "instruction": "Thấm ức gà cho ráo rồi thái miếng dày vừa ăn. Rửa tay và thớt sau khi sơ chế thịt sống.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9402,
+    "recipe_id": 9101,
+    "step_number": 2,
+    "instruction": "Ướp gà với tiêu đen và tỏi băm, trộn để các mặt được phủ đều. Nếu chưa chế biến ngay, đậy kín và bảo quản trong ngăn mát.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9403,
+    "recipe_id": 9101,
+    "step_number": 3,
+    "instruction": "Làm nóng chảo với ít dầu, áp chảo gà lửa vừa và trở đều đến khi mặt ngoài vàng, phần giữa chín hoàn toàn.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9837,
+    "recipe_id": 9101,
+    "step_number": 4,
+    "instruction": "Thêm phần nước sốt, hạ lửa và đảo để sốt áo đều miếng gà. Nếm lại, đun đến khi sốt hơi sánh rồi dọn nóng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9404,
+    "recipe_id": 9102,
+    "step_number": 1,
+    "instruction": "Gọt cà rốt, thái hạt lựu nhỏ và đều để nhanh chín. Chuẩn bị sẵn các loại rau củ khác của món.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9405,
+    "recipe_id": 9102,
+    "step_number": 2,
+    "instruction": "Đập trứng vào tô, đánh đến khi lòng trắng và lòng đỏ hòa quyện; trộn rau củ vào trứng và nêm nhẹ.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9406,
+    "recipe_id": 9102,
+    "step_number": 3,
+    "instruction": "Làm nóng chảo chống dính ở lửa nhỏ, phết một lớp dầu mỏng rồi đổ trứng thành lớp vừa phải.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9838,
+    "recipe_id": 9102,
+    "step_number": 4,
+    "instruction": "Khi mặt trứng se nhưng còn hơi ẩm, cuộn từ mép chảo vào giữa. Áp thêm các mặt cho trứng chín hẳn, lấy ra và cắt khoanh.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9407,
+    "recipe_id": 9103,
+    "step_number": 1,
+    "instruction": "Nhặt bỏ lá dập, rửa rau củ dưới vòi nước sạch rồi để thật ráo để nước không làm loãng phần trộn.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9408,
+    "recipe_id": 9103,
+    "step_number": 2,
+    "instruction": "Cắt cà chua và dưa leo thành miếng vừa ăn, giữ kích thước tương đối đồng đều để dễ trộn và gắp.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9409,
+    "recipe_id": 9103,
+    "step_number": 3,
+    "instruction": "Cho rau củ vào tô lớn, trộn nhẹ tay để không làm nát lá. Nếu rau còn ướt, thấm hoặc để ráo trước khi trộn.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9839,
+    "recipe_id": 9103,
+    "step_number": 4,
+    "instruction": "Xếp rau, cà chua và dưa leo ra đĩa; dùng ngay khi rau còn giòn.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9410,
+    "recipe_id": 9104,
+    "step_number": 1,
+    "instruction": "Thái thịt bò ngang thớ thành lát mỏng đều để thịt nhanh chín và không bị dai.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9411,
+    "recipe_id": 9104,
+    "step_number": 2,
+    "instruction": "Trộn bò với gia vị theo công thức, để thấm khoảng 10 phút. Sơ chế bông cải thành nhánh nhỏ, rửa sạch.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9412,
+    "recipe_id": 9104,
+    "step_number": 3,
+    "instruction": "Chần bông cải trong nước sôi đến khi vừa chuyển xanh và hơi mềm, vớt ra để ráo; không chần quá lâu để giữ độ giòn.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9840,
+    "recipe_id": 9104,
+    "step_number": 4,
+    "instruction": "Làm nóng chảo ở lửa lớn, cho bò vào xào nhanh thành một lớp. Khi thịt vừa đổi màu, thêm bông cải và đảo đến khi bò chín, rau nóng đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9413,
+    "recipe_id": 9105,
+    "step_number": 1,
+    "instruction": "Gọt vỏ bí đỏ, bỏ hạt và phần xơ, rửa sạch rồi cắt miếng đều để bí chín cùng lúc.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9414,
+    "recipe_id": 9105,
+    "step_number": 2,
+    "instruction": "Làm nóng nồi với ít dầu, cho thịt bằm vào đảo tơi; xào đến khi thịt đổi màu và không còn phần sống.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9415,
+    "recipe_id": 9105,
+    "step_number": 3,
+    "instruction": "Thêm nước theo công thức, đun sôi rồi hớt bọt nếu có. Cho bí đỏ vào nồi và hạ lửa vừa.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9841,
+    "recipe_id": 9105,
+    "step_number": 4,
+    "instruction": "Nấu đến khi bí mềm nhưng chưa nát; kiểm tra phần miếng bí dày nhất bằng đầu đũa. Múc canh ra bát và dùng khi còn nóng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9416,
+    "recipe_id": 9106,
+    "step_number": 1,
+    "instruction": "Đánh trứng trong tô đến khi lòng trắng và lòng đỏ hòa đều. Gọt cà rốt, thái hạt lựu nhỏ để nhanh chín.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9417,
+    "recipe_id": 9106,
+    "step_number": 2,
+    "instruction": "Làm nóng chảo với một ít dầu, đổ trứng vào đảo nhẹ đến khi trứng vừa đông lại; không để trứng khô hoặc cháy.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9418,
+    "recipe_id": 9106,
+    "step_number": 3,
+    "instruction": "Cho cơm đã để nguội vào chảo, dùng vá tách các phần vón rồi đảo để hạt cơm tơi và nóng đều.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9842,
+    "recipe_id": 9106,
+    "step_number": 4,
+    "instruction": "Thêm cà rốt và gia vị theo công thức, tiếp tục đảo đến khi cà rốt chín và cơm nóng bốc hơi. Nếm lại trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9419,
+    "recipe_id": 9107,
+    "step_number": 1,
+    "instruction": "Dùng khăn giấy sạch thấm khô hai mặt cá hồi để cá áp chảo vàng thay vì bị hấp hơi trong chảo.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9420,
+    "recipe_id": 9107,
+    "step_number": 2,
+    "instruction": "Ướp cá với muối và gia vị theo công thức, xoa nhẹ cho phủ đều. Chuẩn bị bông cải xanh ăn kèm trong lúc cá thấm gia vị.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9421,
+    "recipe_id": 9107,
+    "step_number": 3,
+    "instruction": "Làm nóng chảo và dầu ở lửa vừa. Đặt cá xuống chảo, để yên cho mặt dưới se vàng rồi mới lật để tránh làm vỡ miếng cá.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9843,
+    "recipe_id": 9107,
+    "step_number": 4,
+    "instruction": "Áp chảo mặt còn lại đến khi phần giữa vừa chín và cá tách thớ khi ấn nhẹ. Gắp ra nghỉ 1–2 phút rồi dùng nóng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9422,
+    "recipe_id": 9108,
+    "step_number": 1,
+    "instruction": "Cắt đậu hũ thành miếng vừa ăn, thấm nhẹ cho ráo. Rửa cà chua và cắt múi hoặc hạt lựu.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9423,
+    "recipe_id": 9108,
+    "step_number": 2,
+    "instruction": "Làm nóng chảo với dầu, chiên đậu ở lửa vừa và trở các mặt đến khi vàng nhẹ. Gắp đậu ra để riêng.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9424,
+    "recipe_id": 9108,
+    "step_number": 3,
+    "instruction": "Dùng phần dầu còn lại, xào cà chua đến khi mềm và tiết nước; dằm nhẹ để tạo sốt, thêm gia vị theo công thức.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9844,
+    "recipe_id": 9108,
+    "step_number": 4,
+    "instruction": "Cho đậu trở lại chảo, đảo nhẹ để sốt phủ đều. Hạ lửa rim vài phút cho thấm, nếm lại rồi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9625,
+    "recipe_id": 9201,
+    "step_number": 1,
+    "instruction": "Luộc gà với nước vừa ngập đến khi chín. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 45
+  },
+  {
+    "step_id": 9626,
+    "recipe_id": 9201,
+    "step_number": 2,
+    "instruction": "vớt ráo và thấm khô da. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9845,
+    "recipe_id": 9201,
+    "step_number": 3,
+    "instruction": "Nấu gạo với phần nước luộc gà. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9846,
+    "recipe_id": 9201,
+    "step_number": 4,
+    "instruction": "Chiên gà trong dầu nóng, trở mặt đến khi da vàng giòn. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9847,
+    "recipe_id": 9201,
+    "step_number": 5,
+    "instruction": "Pha nước mắm với tỏi và một ít nước luộc gà. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9848,
+    "recipe_id": 9201,
+    "step_number": 6,
+    "instruction": "ăn cùng cơm, dưa leo. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9627,
+    "recipe_id": 9202,
+    "step_number": 1,
+    "instruction": "Ướp sườn với tỏi, nửa phần nước mắm và đường trong 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9628,
+    "recipe_id": 9202,
+    "step_number": 2,
+    "instruction": "nấu gạo thành cơm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9849,
+    "recipe_id": 9202,
+    "step_number": 3,
+    "instruction": "Nướng sườn ở 190°C khoảng 20–25 phút, trở mặt đến khi chín. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9850,
+    "recipe_id": 9202,
+    "step_number": 4,
+    "instruction": "Làm nóng dầu với hành. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9851,
+    "recipe_id": 9202,
+    "step_number": 5,
+    "instruction": "pha nước mắm còn lại với nước, đường, ăn cùng rau và cơm. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9629,
+    "recipe_id": 9203,
+    "step_number": 1,
+    "instruction": "Luộc gà cùng gừng và muối đến khi chín, giữ nước luộc. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9630,
+    "recipe_id": 9203,
+    "step_number": 2,
+    "instruction": "Đảo gạo với dầu rồi nấu bằng nước luộc gà. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9852,
+    "recipe_id": 9203,
+    "step_number": 3,
+    "instruction": "Xé gà, dọn cùng cơm, dưa leo và hành lá. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9631,
+    "recipe_id": 9204,
+    "step_number": 1,
+    "instruction": "Cắt nhỏ cà rốt, làm sạch tôm mực. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9632,
+    "recipe_id": 9204,
+    "step_number": 2,
+    "instruction": "đánh tan trứng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9853,
+    "recipe_id": 9204,
+    "step_number": 3,
+    "instruction": "Xào tôm mực với một nửa dầu đến chín rồi để riêng. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9854,
+    "recipe_id": 9204,
+    "step_number": 4,
+    "instruction": "Chiên trứng, thêm cơm và cà rốt đảo nóng đều. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9855,
+    "recipe_id": 9204,
+    "step_number": 5,
+    "instruction": "Cho hải sản, nước tương, hành lá vào đảo đến khi tất cả chín. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9633,
+    "recipe_id": 9205,
+    "step_number": 1,
+    "instruction": "Cắt hạt lựu cà rốt và lạp xưởng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9634,
+    "recipe_id": 9205,
+    "step_number": 2,
+    "instruction": "Luộc đậu Hà Lan, cà rốt đến chín. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9856,
+    "recipe_id": 9205,
+    "step_number": 3,
+    "instruction": "đánh tan trứng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9857,
+    "recipe_id": 9205,
+    "step_number": 4,
+    "instruction": "Chiên trứng với dầu, thêm cơm và lạp xưởng đảo chín. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9858,
+    "recipe_id": 9205,
+    "step_number": 5,
+    "instruction": "Cho rau củ và nước tương vào, đảo đến nóng đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9635,
+    "recipe_id": 9206,
+    "step_number": 1,
+    "instruction": "Nấu gạo thành cơm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9636,
+    "recipe_id": 9206,
+    "step_number": 2,
+    "instruction": "Cắt bò khối nhỏ, ướp nước tương và tiêu. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9859,
+    "recipe_id": 9206,
+    "step_number": 3,
+    "instruction": "cắt ớt chuông, hành tây. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9860,
+    "recipe_id": 9206,
+    "step_number": 4,
+    "instruction": "Phi tỏi với dầu, áp chảo bò rồi thêm rau củ, đảo nhanh đến chín. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9861,
+    "recipe_id": 9206,
+    "step_number": 5,
+    "instruction": "dọn với cơm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9637,
+    "recipe_id": 9207,
+    "step_number": 1,
+    "instruction": "Nấu gạo thành cơm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9638,
+    "recipe_id": 9207,
+    "step_number": 2,
+    "instruction": "Ướp cá với nước mắm, hành tím và tiêu trong 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9862,
+    "recipe_id": 9207,
+    "step_number": 3,
+    "instruction": "Đun đường với dầu đến màu cánh gián, thêm cá và nước vừa xâm xấp. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9863,
+    "recipe_id": 9207,
+    "step_number": 4,
+    "instruction": "Kho nhỏ lửa 25–30 phút đến cá chín, nước sánh. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9864,
+    "recipe_id": 9207,
+    "step_number": 5,
+    "instruction": "ăn với cơm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9639,
+    "recipe_id": 9208,
+    "step_number": 1,
+    "instruction": "Nấu cơm, luộc trứng chín rồi bóc vỏ. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9640,
+    "recipe_id": 9208,
+    "step_number": 2,
+    "instruction": "Chần thịt và rửa sạch. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 45
+  },
+  {
+    "step_id": 9865,
+    "recipe_id": 9208,
+    "step_number": 3,
+    "instruction": "Ướp thịt với hành, nước mắm, đường. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9866,
+    "recipe_id": 9208,
+    "step_number": 4,
+    "instruction": "cho nước dừa vào kho 30 phút, thêm trứng và kho tiếp đến thịt mềm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9867,
+    "recipe_id": 9208,
+    "step_number": 5,
+    "instruction": "Dọn cùng cơm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9641,
+    "recipe_id": 9209,
+    "step_number": 1,
+    "instruction": "Nấu cơm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9642,
+    "recipe_id": 9209,
+    "step_number": 2,
+    "instruction": "Ướp gà với mật ong, nước tương, tỏi 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9868,
+    "recipe_id": 9209,
+    "step_number": 3,
+    "instruction": "luộc cà rốt, bông cải chín. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9869,
+    "recipe_id": 9209,
+    "step_number": 4,
+    "instruction": "Nướng gà ở 180°C khoảng 25–30 phút, trở mặt và kiểm tra chín bên trong. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9870,
+    "recipe_id": 9209,
+    "step_number": 5,
+    "instruction": "dọn với cơm và rau. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9643,
+    "recipe_id": 9210,
+    "step_number": 1,
+    "instruction": "Thái nấm và rau củ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9644,
+    "recipe_id": 9210,
+    "step_number": 2,
+    "instruction": "Xào từng loại với một ít dầu đến chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9871,
+    "recipe_id": 9210,
+    "step_number": 3,
+    "instruction": "chiên trứng chín. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9872,
+    "recipe_id": 9210,
+    "step_number": 4,
+    "instruction": "Hâm nóng cơm, xếp rau nấm và trứng lên trên, thêm nước tương và trộn đều khi ăn. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9645,
+    "recipe_id": 9211,
+    "step_number": 1,
+    "instruction": "Chần rửa xương. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 125
+  },
+  {
+    "step_id": 9646,
+    "recipe_id": 9211,
+    "step_number": 2,
+    "instruction": "Ninh xương với hành, gừng nướng, quế, hồi và 800 ml nước trong 2 giờ, hớt bọt. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9873,
+    "recipe_id": 9211,
+    "step_number": 3,
+    "instruction": "Lọc nước dùng, nêm muối và nước mắm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9874,
+    "recipe_id": 9211,
+    "step_number": 4,
+    "instruction": "Trụng bánh phở, thái bò mỏng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9875,
+    "recipe_id": 9211,
+    "step_number": 5,
+    "instruction": "cho bò vào nước dùng sôi đến chín rồi chan lên phở, thêm hành. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9647,
+    "recipe_id": 9212,
+    "step_number": 1,
+    "instruction": "Luộc gà với hành, gừng và 700 ml nước. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 40
+  },
+  {
+    "step_id": 9648,
+    "recipe_id": 9212,
+    "step_number": 2,
+    "instruction": "hớt bọt, nấu đến gà chín rồi xé thịt. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9876,
+    "recipe_id": 9212,
+    "step_number": 3,
+    "instruction": "Nêm nước dùng bằng muối, nước mắm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9877,
+    "recipe_id": 9212,
+    "step_number": 4,
+    "instruction": "Trụng bánh phở. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9878,
+    "recipe_id": 9212,
+    "step_number": 5,
+    "instruction": "xếp gà, hành, rau mùi rồi chan nước dùng sôi. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9649,
+    "recipe_id": 9213,
+    "step_number": 1,
+    "instruction": "Chần xương và bò, ninh cùng sả với 800 ml nước khoảng 75–90 phút đến mềm. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 90
+  },
+  {
+    "step_id": 9650,
+    "recipe_id": 9213,
+    "step_number": 2,
+    "instruction": "Hòa mắm ruốc với nước, lọc lấy phần trong vào nồi, nêm nước mắm và ớt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9879,
+    "recipe_id": 9213,
+    "step_number": 3,
+    "instruction": "Trụng bún, thái bò chín, chan nước dùng và thêm hành. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9651,
+    "recipe_id": 9214,
+    "step_number": 1,
+    "instruction": "Giã cua, lọc với 600 ml nước, bỏ vỏ. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9652,
+    "recipe_id": 9214,
+    "step_number": 2,
+    "instruction": "Đun nhẹ cho riêu kết lại rồi vớt riêng. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9880,
+    "recipe_id": 9214,
+    "step_number": 3,
+    "instruction": "chiên đậu hũ. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9881,
+    "recipe_id": 9214,
+    "step_number": 4,
+    "instruction": "Xào cà chua với hành và dầu, thêm vào nước cua. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9882,
+    "recipe_id": 9214,
+    "step_number": 5,
+    "instruction": "Cho trứng đánh tan, đậu, riêu vào nấu chín, nêm nước mắm, chan lên bún. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9653,
+    "recipe_id": 9215,
+    "step_number": 1,
+    "instruction": "Ướp thịt với tỏi, một phần nước mắm, đường và dầu 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9654,
+    "recipe_id": 9215,
+    "step_number": 2,
+    "instruction": "Thái mỏng đu đủ, cà rốt và ngâm giấm đường. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9883,
+    "recipe_id": 9215,
+    "step_number": 3,
+    "instruction": "Nướng thịt ở 190°C 20–25 phút, trở mặt đến chín. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9884,
+    "recipe_id": 9215,
+    "step_number": 4,
+    "instruction": "Pha nước mắm còn lại với nước, giấm, đường. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9885,
+    "recipe_id": 9215,
+    "step_number": 5,
+    "instruction": "ăn cùng bún và rau rửa sạch. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9655,
+    "recipe_id": 9216,
+    "step_number": 1,
+    "instruction": "Ướp thịt với sả, tỏi, dầu và một phần nước mắm trong 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9656,
+    "recipe_id": 9216,
+    "step_number": 2,
+    "instruction": "rang chín đậu phộng. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9886,
+    "recipe_id": 9216,
+    "step_number": 3,
+    "instruction": "Nướng thịt ở 190°C 20–25 phút đến chín. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9887,
+    "recipe_id": 9216,
+    "step_number": 4,
+    "instruction": "Pha nước mắm, đường, chanh với nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9888,
+    "recipe_id": 9216,
+    "step_number": 5,
+    "instruction": "xếp bún, rau, thịt, đậu phộng rồi rưới nước chấm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9657,
+    "recipe_id": 9217,
+    "step_number": 1,
+    "instruction": "Lọc cá lấy thịt, kiểm tra bỏ xương. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9658,
+    "recipe_id": 9217,
+    "step_number": 2,
+    "instruction": "ninh xương cá với 600 ml nước 20 phút rồi lọc kỹ. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9889,
+    "recipe_id": 9217,
+    "step_number": 3,
+    "instruction": "Chiên cá chín. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9890,
+    "recipe_id": 9217,
+    "step_number": 4,
+    "instruction": "xào cà chua, thêm nước dùng và nước mắm, đun sôi. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9891,
+    "recipe_id": 9217,
+    "step_number": 5,
+    "instruction": "Chan lên bún, thêm cá, thì là và hành. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9659,
+    "recipe_id": 9218,
+    "step_number": 1,
+    "instruction": "Luộc măng trong nhiều nước, đổ bỏ nước luộc rồi rửa lại. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 45
+  },
+  {
+    "step_id": 9660,
+    "recipe_id": 9218,
+    "step_number": 2,
+    "instruction": "Làm sạch vịt, luộc với gừng và 700 ml nước đến chín. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9892,
+    "recipe_id": 9218,
+    "step_number": 3,
+    "instruction": "Thêm măng vào nước vịt nấu 15 phút, nêm muối và nước mắm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9893,
+    "recipe_id": 9218,
+    "step_number": 4,
+    "instruction": "chặt vịt, dọn cùng bún và hành. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9661,
+    "recipe_id": 9219,
+    "step_number": 1,
+    "instruction": "Cắt đậu, nấm và rau củ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9662,
+    "recipe_id": 9219,
+    "step_number": 2,
+    "instruction": "chiên đậu vàng, xào cà rốt và nấm đến chín. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9894,
+    "recipe_id": 9219,
+    "step_number": 3,
+    "instruction": "Cho bún, cải thìa và nước tương vào đảo nhẹ, thêm một ít nước nếu khô. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9895,
+    "recipe_id": 9219,
+    "step_number": 4,
+    "instruction": "xào đến nóng đều và cải chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9663,
+    "recipe_id": 9220,
+    "step_number": 1,
+    "instruction": "Ngâm miến và nấm riêng, rửa sạch. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9664,
+    "recipe_id": 9220,
+    "step_number": 2,
+    "instruction": "Luộc gà với gừng, muối và 650 ml nước đến chín rồi xé. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9896,
+    "recipe_id": 9220,
+    "step_number": 3,
+    "instruction": "Thêm nấm vào nước dùng nấu chín, nêm nước mắm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9897,
+    "recipe_id": 9220,
+    "step_number": 4,
+    "instruction": "Cho miến vào nấu vừa mềm, dọn cùng gà và hành. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9665,
+    "recipe_id": 9221,
+    "step_number": 1,
+    "instruction": "Chần xương, ninh với 800 ml nước 60 phút. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 75
+  },
+  {
+    "step_id": 9666,
+    "recipe_id": 9221,
+    "step_number": 2,
+    "instruction": "Luộc thịt và tôm trong nước dùng đến chín, vớt ra thái thịt. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9898,
+    "recipe_id": 9221,
+    "step_number": 3,
+    "instruction": "Lọc và nêm nước dùng. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9899,
+    "recipe_id": 9221,
+    "step_number": 4,
+    "instruction": "Trụng hủ tiếu, nấu chín giá đỗ. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9900,
+    "recipe_id": 9221,
+    "step_number": 5,
+    "instruction": "xếp thịt tôm, thêm hành rồi chan nước dùng. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9667,
+    "recipe_id": 9222,
+    "step_number": 1,
+    "instruction": "Ướp gà với nghệ, hành và nước mắm 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9668,
+    "recipe_id": 9222,
+    "step_number": 2,
+    "instruction": "rang chín đậu phộng, rửa rau. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9901,
+    "recipe_id": 9222,
+    "step_number": 3,
+    "instruction": "Xào săn gà với dầu, thêm 350 ml nước, om đến chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9902,
+    "recipe_id": 9222,
+    "step_number": 4,
+    "instruction": "Trụng mì, xếp gà, rau, đậu phộng rồi chan ít nước dùng. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9669,
+    "recipe_id": 9223,
+    "step_number": 1,
+    "instruction": "Luộc mì theo hướng dẫn trên gói rồi để ráo. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 9670,
+    "recipe_id": 9223,
+    "step_number": 2,
+    "instruction": "Thái bò mỏng, cắt cải. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9903,
+    "recipe_id": 9223,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào bò đến chín rồi để riêng. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9904,
+    "recipe_id": 9223,
+    "step_number": 4,
+    "instruction": "Xào cải, thêm mì, bò và nước tương. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9905,
+    "recipe_id": 9223,
+    "step_number": 5,
+    "instruction": "đảo nóng đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9671,
+    "recipe_id": 9224,
+    "step_number": 1,
+    "instruction": "Luộc mì rồi để ráo. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9672,
+    "recipe_id": 9224,
+    "step_number": 2,
+    "instruction": "Làm sạch tôm, mực, cắt rau củ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9906,
+    "recipe_id": 9224,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào tôm mực đến chín, thêm rau củ và chút nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9907,
+    "recipe_id": 9224,
+    "step_number": 4,
+    "instruction": "khi rau chín cho mì, nước tương vào đảo đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9673,
+    "recipe_id": 9225,
+    "step_number": 1,
+    "instruction": "Luộc gà với gừng và 700 ml nước đến chín rồi xé thịt. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9674,
+    "recipe_id": 9225,
+    "step_number": 2,
+    "instruction": "Cho gạo vào nước luộc nấu nhỏ lửa, khuấy thường xuyên đến nhừ. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9908,
+    "recipe_id": 9225,
+    "step_number": 3,
+    "instruction": "Thêm gà, nước mắm, muối và hành, đun sôi lại. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9675,
+    "recipe_id": 9226,
+    "step_number": 1,
+    "instruction": "Nấu gạo với 700 ml nước đến nhừ. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9676,
+    "recipe_id": 9226,
+    "step_number": 2,
+    "instruction": "Băm thịt và hành tím. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9909,
+    "recipe_id": 9226,
+    "step_number": 3,
+    "instruction": "Phi hành với dầu, xào thịt chín rồi cho vào cháo, nêm nước mắm và nấu thêm 5 phút. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9910,
+    "recipe_id": 9226,
+    "step_number": 4,
+    "instruction": "thêm hành lá. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9677,
+    "recipe_id": 9227,
+    "step_number": 1,
+    "instruction": "Nấu gạo với 650 ml nước đến nhừ. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9678,
+    "recipe_id": 9227,
+    "step_number": 2,
+    "instruction": "Thái nhỏ cà rốt, lọc hết xương cá. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9911,
+    "recipe_id": 9227,
+    "step_number": 3,
+    "instruction": "Thêm cà rốt vào cháo nấu mềm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9912,
+    "recipe_id": 9227,
+    "step_number": 4,
+    "instruction": "cho cá và gừng vào nấu 8–10 phút đến cá chín, dằm nhỏ và nêm muối. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9679,
+    "recipe_id": 9228,
+    "step_number": 1,
+    "instruction": "Ngâm đậu xanh 2 giờ, vo gạo và rửa đậu. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 125
+  },
+  {
+    "step_id": 9680,
+    "recipe_id": 9228,
+    "step_number": 2,
+    "instruction": "Nấu gạo, đậu với 750 ml nước đến mềm nhừ, khuấy tránh bén đáy, nêm muối và thêm nước nếu cần. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 40
+  },
+  {
+    "step_id": 9681,
+    "recipe_id": 9229,
+    "step_number": 1,
+    "instruction": "Rửa rau, thái dưa leo. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9682,
+    "recipe_id": 9229,
+    "step_number": 2,
+    "instruction": "làm nóng bánh mì. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 8
+  },
+  {
+    "step_id": 9913,
+    "recipe_id": 9229,
+    "step_number": 3,
+    "instruction": "Chiên trứng với dầu đến lòng trắng và lòng đỏ chín, kẹp vào bánh cùng rau, thêm nước tương. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9683,
+    "recipe_id": 9230,
+    "step_number": 1,
+    "instruction": "Ướp thịt với sả, tỏi, nước mắm và dầu 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9684,
+    "recipe_id": 9230,
+    "step_number": 2,
+    "instruction": "Ngâm cà rốt thái sợi với giấm, đường. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9914,
+    "recipe_id": 9230,
+    "step_number": 3,
+    "instruction": "Nướng thịt ở 190°C khoảng 20 phút đến chín, thái miếng. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9915,
+    "recipe_id": 9230,
+    "step_number": 4,
+    "instruction": "kẹp vào bánh mì nóng cùng dưa leo, cà rốt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9685,
+    "recipe_id": 9231,
+    "step_number": 1,
+    "instruction": "Ngâm, rửa, thái mộc nhĩ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9686,
+    "recipe_id": 9231,
+    "step_number": 2,
+    "instruction": "băm thịt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9916,
+    "recipe_id": 9231,
+    "step_number": 3,
+    "instruction": "Xào thịt, mộc nhĩ, hành với một ít dầu và nước mắm đến chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9917,
+    "recipe_id": 9231,
+    "step_number": 4,
+    "instruction": "Hòa hai loại bột với 250 ml nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9918,
+    "recipe_id": 9231,
+    "step_number": 5,
+    "instruction": "Tráng lớp mỏng trên chảo chống dính có dầu, đậy đến bột trong, lấy ra thêm nhân và cuộn. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9687,
+    "recipe_id": 9232,
+    "step_number": 1,
+    "instruction": "Hòa bột, nghệ, nước cốt dừa và 100 ml nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9688,
+    "recipe_id": 9232,
+    "step_number": 2,
+    "instruction": "Xào tôm và thịt thái mỏng đến chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9919,
+    "recipe_id": 9232,
+    "step_number": 3,
+    "instruction": "Láng dầu chảo nóng, đổ lớp bột mỏng, thêm nhân và giá, đậy cho giá chín rồi mở nắp chiên giòn. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9920,
+    "recipe_id": 9232,
+    "step_number": 4,
+    "instruction": "gập bánh, ăn với rau và nước mắm pha nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9689,
+    "recipe_id": 9233,
+    "step_number": 1,
+    "instruction": "Hòa bột, nước cốt dừa và 80 ml nước, thêm hành thái nhỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9690,
+    "recipe_id": 9233,
+    "step_number": 2,
+    "instruction": "làm sạch tôm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9921,
+    "recipe_id": 9233,
+    "step_number": 3,
+    "instruction": "Làm nóng khuôn bánh khọt với dầu, đổ bột và đặt tôm lên. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9922,
+    "recipe_id": 9233,
+    "step_number": 4,
+    "instruction": "Đậy đến tôm, bột chín rồi mở cho giòn. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9923,
+    "recipe_id": 9233,
+    "step_number": 5,
+    "instruction": "ăn cùng rau và nước mắm pha loãng. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9691,
+    "recipe_id": 9234,
+    "step_number": 1,
+    "instruction": "Luộc chín thịt và tôm, thái thịt, bóc tôm. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9692,
+    "recipe_id": 9234,
+    "step_number": 2,
+    "instruction": "rửa rau và thái dưa leo. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9924,
+    "recipe_id": 9234,
+    "step_number": 3,
+    "instruction": "Làm ẩm bánh tráng, xếp rau, bún, thịt tôm rồi cuốn chặt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9925,
+    "recipe_id": 9234,
+    "step_number": 4,
+    "instruction": "Pha nước mắm với đường, chanh và nước để chấm. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9693,
+    "recipe_id": 9235,
+    "step_number": 1,
+    "instruction": "Ngâm miến, mộc nhĩ rồi cắt nhỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9694,
+    "recipe_id": 9235,
+    "step_number": 2,
+    "instruction": "trộn với thịt băm, cà rốt bào, trứng và nước mắm. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9926,
+    "recipe_id": 9235,
+    "step_number": 3,
+    "instruction": "Cuốn nhân trong bánh tráng, gấp kín. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9927,
+    "recipe_id": 9235,
+    "step_number": 4,
+    "instruction": "Chiên lửa vừa khoảng 12–15 phút, trở đều đến nhân chín, vỏ giòn. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9928,
+    "recipe_id": 9235,
+    "step_number": 5,
+    "instruction": "để ráo dầu. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9695,
+    "recipe_id": 9236,
+    "step_number": 1,
+    "instruction": "Thái thịt ba chỉ mỏng vừa, băm hành tím. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9696,
+    "recipe_id": 9236,
+    "step_number": 2,
+    "instruction": "pha nước mắm với đường. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9929,
+    "recipe_id": 9236,
+    "step_number": 3,
+    "instruction": "Rang thịt trên chảo đến ra mỡ và cạnh vàng, chắt bớt mỡ. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9930,
+    "recipe_id": 9236,
+    "step_number": 4,
+    "instruction": "Thêm hành và nước mắm, đảo nhỏ lửa đến thịt chín, thêm hành lá. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9697,
+    "recipe_id": 9237,
+    "step_number": 1,
+    "instruction": "Ướp thịt với nước mắm, tiêu, hành 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9698,
+    "recipe_id": 9237,
+    "step_number": 2,
+    "instruction": "Thắng đường với dầu, thêm thịt đảo săn rồi thêm 150 ml nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9931,
+    "recipe_id": 9237,
+    "step_number": 3,
+    "instruction": "Kho nhỏ lửa khoảng 30 phút đến thịt mềm, nước sánh. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9699,
+    "recipe_id": 9238,
+    "step_number": 1,
+    "instruction": "Chần thịt, luộc trứng chín rồi bóc vỏ. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9700,
+    "recipe_id": 9238,
+    "step_number": 2,
+    "instruction": "Ướp thịt với hành, nước mắm và đường 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 50
+  },
+  {
+    "step_id": 9932,
+    "recipe_id": 9238,
+    "step_number": 3,
+    "instruction": "Cho thịt, nước dừa vào nồi kho nhỏ lửa 35 phút. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9933,
+    "recipe_id": 9238,
+    "step_number": 4,
+    "instruction": "thêm trứng kho tiếp 15 phút đến thịt mềm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9701,
+    "recipe_id": 9239,
+    "step_number": 1,
+    "instruction": "Chần sườn, rửa sạch, để ráo. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9702,
+    "recipe_id": 9239,
+    "step_number": 2,
+    "instruction": "áp chảo với dầu cho vàng hai mặt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9934,
+    "recipe_id": 9239,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào cà chua, thêm giấm, đường, nước mắm và 100 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9935,
+    "recipe_id": 9239,
+    "step_number": 4,
+    "instruction": "Cho sườn vào om 20 phút đến chín mềm, sốt sánh. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9703,
+    "recipe_id": 9240,
+    "step_number": 1,
+    "instruction": "Ướp sườn với mật ong, nước tương, tỏi và dầu ít nhất 30 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9704,
+    "recipe_id": 9240,
+    "step_number": 2,
+    "instruction": "Nướng ở 180°C khoảng 30 phút, trở mặt giữa chừng. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9936,
+    "recipe_id": 9240,
+    "step_number": 3,
+    "instruction": "kiểm tra phần sát xương chín hoàn toàn trước khi dọn. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9705,
+    "recipe_id": 9241,
+    "step_number": 1,
+    "instruction": "Luộc thịt với nước vừa ngập đến chín, vớt ráo và thái mỏng. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9706,
+    "recipe_id": 9241,
+    "step_number": 2,
+    "instruction": "Rửa rau, thái dưa leo. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9937,
+    "recipe_id": 9241,
+    "step_number": 3,
+    "instruction": "Làm ẩm bánh tráng, cuốn thịt và rau. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9938,
+    "recipe_id": 9241,
+    "step_number": 4,
+    "instruction": "Pha nước mắm với tỏi, đường, chanh và nước để chấm. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9707,
+    "recipe_id": 9242,
+    "step_number": 1,
+    "instruction": "Thái thịt mỏng, băm sả, tỏi, ớt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9708,
+    "recipe_id": 9242,
+    "step_number": 2,
+    "instruction": "ướp thịt với nước mắm, đường 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9939,
+    "recipe_id": 9242,
+    "step_number": 3,
+    "instruction": "Phi sả, tỏi với dầu rồi xào thịt lửa vừa đến chín. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9940,
+    "recipe_id": 9242,
+    "step_number": 4,
+    "instruction": "thêm ớt, đảo đến thịt săn và thơm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9709,
+    "recipe_id": 9243,
+    "step_number": 1,
+    "instruction": "Cắt bò khối, ướp nước mắm, đường, tỏi 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9710,
+    "recipe_id": 9243,
+    "step_number": 2,
+    "instruction": "cắt cà rốt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 85
+  },
+  {
+    "step_id": 9941,
+    "recipe_id": 9243,
+    "step_number": 3,
+    "instruction": "Xào săn bò với dầu, thêm sả, quế, hồi và 600 ml nước, hầm 70 phút. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9942,
+    "recipe_id": 9243,
+    "step_number": 4,
+    "instruction": "Thêm cà rốt nấu đến bò và cà rốt mềm, gắp bỏ quế hồi. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9711,
+    "recipe_id": 9244,
+    "step_number": 1,
+    "instruction": "Cắt bò khối, ướp muối và rượu vang 20 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9712,
+    "recipe_id": 9244,
+    "step_number": 2,
+    "instruction": "Cắt cà chua, cà rốt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 85
+  },
+  {
+    "step_id": 9943,
+    "recipe_id": 9244,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào bò và cà chua, thêm 500 ml nước, hầm nhỏ lửa 70 phút. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9944,
+    "recipe_id": 9244,
+    "step_number": 4,
+    "instruction": "Thêm cà rốt nấu mềm, mở nắp đun thêm cho sốt sánh. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9713,
+    "recipe_id": 9245,
+    "step_number": 1,
+    "instruction": "Thái bò mỏng, ướp nước tương, tiêu 10 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9714,
+    "recipe_id": 9245,
+    "step_number": 2,
+    "instruction": "bổ múi hành tây. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9945,
+    "recipe_id": 9245,
+    "step_number": 3,
+    "instruction": "Phi tỏi với dầu, xào bò nhanh rồi để riêng. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9946,
+    "recipe_id": 9245,
+    "step_number": 4,
+    "instruction": "Xào hành đến vừa chín, cho bò lại chảo đảo chín đều. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9715,
+    "recipe_id": 9246,
+    "step_number": 1,
+    "instruction": "Thái bò mỏng, ướp nước tương 10 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9716,
+    "recipe_id": 9246,
+    "step_number": 2,
+    "instruction": "cắt khúc cần tây. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9947,
+    "recipe_id": 9246,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào bò đến chín rồi để riêng. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9948,
+    "recipe_id": 9246,
+    "step_number": 4,
+    "instruction": "Xào cần tây vừa chín, thêm bò, đảo đều rồi tắt bếp. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9717,
+    "recipe_id": 9247,
+    "step_number": 1,
+    "instruction": "Băm bò, trộn sả, tỏi, nước mắm và tiêu. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9718,
+    "recipe_id": 9247,
+    "step_number": 2,
+    "instruction": "Rửa, thấm khô lá lốt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9949,
+    "recipe_id": 9247,
+    "step_number": 3,
+    "instruction": "Cuốn thịt vào lá, phết dầu và nướng ở 180°C khoảng 12–15 phút, trở mặt đến phần nhân chín hoàn toàn. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9719,
+    "recipe_id": 9248,
+    "step_number": 1,
+    "instruction": "Cắt bò và rau củ thành khối. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9720,
+    "recipe_id": 9248,
+    "step_number": 2,
+    "instruction": "Phi tỏi, xào bò săn với dầu và muối. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": 90
+  },
+  {
+    "step_id": 9950,
+    "recipe_id": 9248,
+    "step_number": 3,
+    "instruction": "Thêm 600 ml nước hầm nhỏ lửa 65 phút. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9951,
+    "recipe_id": 9248,
+    "step_number": 4,
+    "instruction": "Cho khoai, cà rốt, hành vào hầm thêm 20–25 phút đến mềm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9721,
+    "recipe_id": 9249,
+    "step_number": 1,
+    "instruction": "Chặt gà miếng vừa, thái gừng, ướp gà với nước mắm, đường và hành 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9722,
+    "recipe_id": 9249,
+    "step_number": 2,
+    "instruction": "Xào gà với dầu và gừng, thêm 120 ml nước, kho nhỏ lửa 25–30 phút đến gà chín, sốt sánh. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9723,
+    "recipe_id": 9250,
+    "step_number": 1,
+    "instruction": "Thấm khô gà, chiên lửa vừa khoảng 20 phút, trở đều đến chín bên trong rồi để ráo. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9724,
+    "recipe_id": 9250,
+    "step_number": 2,
+    "instruction": "Chắt dầu còn ít, phi tỏi. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9952,
+    "recipe_id": 9250,
+    "step_number": 3,
+    "instruction": "thêm nước mắm, đường và 30 ml nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9953,
+    "recipe_id": 9250,
+    "step_number": 4,
+    "instruction": "Cho gà vào đảo cho sốt bám đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9725,
+    "recipe_id": 9251,
+    "step_number": 1,
+    "instruction": "Ướp gà với muối, xếp gừng và một nửa hành dưới xửng. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9726,
+    "recipe_id": 9251,
+    "step_number": 2,
+    "instruction": "Hấp gà 30–35 phút đến chín, thêm hành còn lại trong 3 phút cuối. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9954,
+    "recipe_id": 9251,
+    "step_number": 3,
+    "instruction": "Chặt miếng, rưới nước hấp lên trên. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9727,
+    "recipe_id": 9252,
+    "step_number": 1,
+    "instruction": "Băm sả tỏi, trộn nước mắm, đường, dầu và ướp gà 30 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9728,
+    "recipe_id": 9252,
+    "step_number": 2,
+    "instruction": "Nướng gà ở 180°C khoảng 30 phút, trở mặt đến chín bên trong. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9955,
+    "recipe_id": 9252,
+    "step_number": 3,
+    "instruction": "tránh để sả cháy đen. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9729,
+    "recipe_id": 9253,
+    "step_number": 1,
+    "instruction": "Thái gà mỏng, ướp nước tương 10 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9730,
+    "recipe_id": 9253,
+    "step_number": 2,
+    "instruction": "thái nấm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9956,
+    "recipe_id": 9253,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào gà đến chín, thêm nấm và 30 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9957,
+    "recipe_id": 9253,
+    "step_number": 4,
+    "instruction": "đảo đến nấm chín và nước cạn bớt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9731,
+    "recipe_id": 9254,
+    "step_number": 1,
+    "instruction": "Bỏ tâm sen nếu còn, ngâm và rửa nấm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9732,
+    "recipe_id": 9254,
+    "step_number": 2,
+    "instruction": "chần gà rồi rửa sạch. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 45
+  },
+  {
+    "step_id": 9958,
+    "recipe_id": 9254,
+    "step_number": 3,
+    "instruction": "Hầm gà, sen, gừng với 650 ml nước 35 phút. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9959,
+    "recipe_id": 9254,
+    "step_number": 4,
+    "instruction": "thêm nấm và muối, hầm tiếp đến gà chín mềm, sen bở. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9733,
+    "recipe_id": 9255,
+    "step_number": 1,
+    "instruction": "Thấm khô cá, chiên với dầu đến vàng hai mặt. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9734,
+    "recipe_id": 9255,
+    "step_number": 2,
+    "instruction": "Phi tỏi, xào cà chua, thêm nước mắm, đường và 100 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9960,
+    "recipe_id": 9255,
+    "step_number": 3,
+    "instruction": "Cho cá vào om 10–15 phút đến chín, sốt sánh. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9735,
+    "recipe_id": 9256,
+    "step_number": 1,
+    "instruction": "Ướp cá với nước mắm, hành và tiêu 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9736,
+    "recipe_id": 9256,
+    "step_number": 2,
+    "instruction": "Thắng đường với dầu, thêm cá và 150 ml nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9961,
+    "recipe_id": 9256,
+    "step_number": 3,
+    "instruction": "Kho nhỏ lửa 25–30 phút đến cá chín, nước sánh. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9737,
+    "recipe_id": 9257,
+    "step_number": 1,
+    "instruction": "Làm sạch cá, khứa nhẹ thân, xếp trên gừng trong đĩa sâu. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9738,
+    "recipe_id": 9257,
+    "step_number": 2,
+    "instruction": "Rưới nước tương và dầu, hấp 20–25 phút đến thịt chín tách xương. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": 27
+  },
+  {
+    "step_id": 9962,
+    "recipe_id": 9257,
+    "step_number": 3,
+    "instruction": "thêm hành hấp tiếp 2 phút. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9739,
+    "recipe_id": 9258,
+    "step_number": 1,
+    "instruction": "Làm sạch cá, khứa thân và thấm thật khô. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9740,
+    "recipe_id": 9258,
+    "step_number": 2,
+    "instruction": "rửa rau. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9963,
+    "recipe_id": 9258,
+    "step_number": 3,
+    "instruction": "Chiên cá lửa vừa 15–20 phút, trở mặt đến chín giòn rồi để ráo. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9964,
+    "recipe_id": 9258,
+    "step_number": 4,
+    "instruction": "Ăn với rau và nước mắm pha chanh, nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9741,
+    "recipe_id": 9259,
+    "step_number": 1,
+    "instruction": "Làm sạch cá, ướp nước mắm và hành 15 phút. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9742,
+    "recipe_id": 9259,
+    "step_number": 2,
+    "instruction": "cắt cà chua. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 40
+  },
+  {
+    "step_id": 9965,
+    "recipe_id": 9259,
+    "step_number": 3,
+    "instruction": "Xào cà chua với dầu, thêm cá, đường và 180 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9966,
+    "recipe_id": 9259,
+    "step_number": 4,
+    "instruction": "kho nhỏ lửa 30–35 phút đến cá chín mềm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9743,
+    "recipe_id": 9260,
+    "step_number": 1,
+    "instruction": "Lọc chanh dây lấy nước. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9744,
+    "recipe_id": 9260,
+    "step_number": 2,
+    "instruction": "ướp cá với muối và thấm khô. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9967,
+    "recipe_id": 9260,
+    "step_number": 3,
+    "instruction": "Áp chảo cá với dầu 4–5 phút mỗi mặt tùy độ dày đến chín. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9968,
+    "recipe_id": 9260,
+    "step_number": 4,
+    "instruction": "Nấu nước chanh dây, đường và 30 ml nước thành sốt, rưới lên cá. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9745,
+    "recipe_id": 9261,
+    "step_number": 1,
+    "instruction": "Cắt rau củ vừa ăn, trộn dầu, tỏi, muối rồi xếp cùng cá lên khay. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9746,
+    "recipe_id": 9261,
+    "step_number": 2,
+    "instruction": "Nướng ở 190°C 18–20 phút đến cá và rau chín. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9969,
+    "recipe_id": 9261,
+    "step_number": 3,
+    "instruction": "nếu rau chưa mềm, lấy cá ra và nướng rau thêm. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9747,
+    "recipe_id": 9262,
+    "step_number": 1,
+    "instruction": "Làm sạch tôm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9748,
+    "recipe_id": 9262,
+    "step_number": 2,
+    "instruction": "Dầm me với 80 ml nước ấm rồi lọc bỏ hạt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9970,
+    "recipe_id": 9262,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào tôm, thêm nước me, đường, nước mắm. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9971,
+    "recipe_id": 9262,
+    "step_number": 4,
+    "instruction": "đảo đến tôm chín và sốt sánh. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9749,
+    "recipe_id": 9263,
+    "step_number": 1,
+    "instruction": "Làm sạch tôm, để ráo. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9750,
+    "recipe_id": 9263,
+    "step_number": 2,
+    "instruction": "băm tỏi. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 9972,
+    "recipe_id": 9263,
+    "step_number": 3,
+    "instruction": "Phi tỏi với dầu, cho tôm vào đảo. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9973,
+    "recipe_id": 9263,
+    "step_number": 4,
+    "instruction": "thêm nước mắm, đường và 40 ml nước, rim đến tôm chín, sốt bám đều. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9751,
+    "recipe_id": 9264,
+    "step_number": 1,
+    "instruction": "Làm sạch tôm, đập dập sả và thái gừng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9752,
+    "recipe_id": 9264,
+    "step_number": 2,
+    "instruction": "Xếp sả, gừng với 80 ml nước, thêm tôm và muối. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9974,
+    "recipe_id": 9264,
+    "step_number": 3,
+    "instruction": "đậy hấp 8–10 phút đến tôm chuyển màu và chín đều. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9753,
+    "recipe_id": 9265,
+    "step_number": 1,
+    "instruction": "Bóc tôm, bỏ chỉ lưng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9754,
+    "recipe_id": 9265,
+    "step_number": 2,
+    "instruction": "chần bông cải, cà rốt 2–3 phút. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9975,
+    "recipe_id": 9265,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào tôm đến chín, thêm rau và nước tương. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9976,
+    "recipe_id": 9265,
+    "step_number": 4,
+    "instruction": "đảo thêm 2–3 phút cho rau chín vừa. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9755,
+    "recipe_id": 9266,
+    "step_number": 1,
+    "instruction": "Làm sạch, cắt mực, chần nhanh rồi để ráo. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9756,
+    "recipe_id": 9266,
+    "step_number": 2,
+    "instruction": "thái rau củ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9977,
+    "recipe_id": 9266,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào cà chua, dứa và hành, thêm mực, nước mắm, đường. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9978,
+    "recipe_id": 9266,
+    "step_number": 4,
+    "instruction": "đảo đến mực chín, rau vừa mềm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9757,
+    "recipe_id": 9267,
+    "step_number": 1,
+    "instruction": "Làm sạch mực, để ráo. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9758,
+    "recipe_id": 9267,
+    "step_number": 2,
+    "instruction": "thái gừng và hành. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 9979,
+    "recipe_id": 9267,
+    "step_number": 3,
+    "instruction": "Hấp mực cùng gừng, hành khoảng 8–10 phút đến chín. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9980,
+    "recipe_id": 9267,
+    "step_number": 4,
+    "instruction": "Pha nước mắm với chanh và nước để chấm. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9759,
+    "recipe_id": 9268,
+    "step_number": 1,
+    "instruction": "Làm sạch mực, cắt khoanh và thấm khô. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9760,
+    "recipe_id": 9268,
+    "step_number": 2,
+    "instruction": "Đánh trứng với muối. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9981,
+    "recipe_id": 9268,
+    "step_number": 3,
+    "instruction": "Nhúng mực qua trứng, áo bột mì rồi chiên lửa vừa đến mực chín, lớp bột vàng giòn. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9982,
+    "recipe_id": 9268,
+    "step_number": 4,
+    "instruction": "vớt ráo dầu. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9761,
+    "recipe_id": 9269,
+    "step_number": 1,
+    "instruction": "Ngâm nghêu trong nước sạch để nhả cát, chà rửa và loại bỏ con hỏng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 65
+  },
+  {
+    "step_id": 9762,
+    "recipe_id": 9269,
+    "step_number": 2,
+    "instruction": "đập dập sả. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9983,
+    "recipe_id": 9269,
+    "step_number": 3,
+    "instruction": "Đun 100 ml nước với sả, gừng, ớt, thêm nghêu và đậy hấp đến mở miệng. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9984,
+    "recipe_id": 9269,
+    "step_number": 4,
+    "instruction": "bỏ con không mở sau khi nấu. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9763,
+    "recipe_id": 9270,
+    "step_number": 1,
+    "instruction": "Làm sạch cá, cắt rau củ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9764,
+    "recipe_id": 9270,
+    "step_number": 2,
+    "instruction": "dầm me với nước ấm rồi lọc bỏ hạt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9985,
+    "recipe_id": 9270,
+    "step_number": 3,
+    "instruction": "Đun 600 ml nước với me, cà chua, dứa, thêm cá nấu chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9986,
+    "recipe_id": 9270,
+    "step_number": 4,
+    "instruction": "Thêm đậu bắp, giá, nêm nước mắm, đường, nấu rau chín rồi thêm rau ngổ. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9765,
+    "recipe_id": 9271,
+    "step_number": 1,
+    "instruction": "Tuốt, rửa và vò nhẹ rau ngót. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9766,
+    "recipe_id": 9271,
+    "step_number": 2,
+    "instruction": "băm thịt, hành. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 9987,
+    "recipe_id": 9271,
+    "step_number": 3,
+    "instruction": "Phi hành, xào thịt chín rồi thêm 500 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9988,
+    "recipe_id": 9271,
+    "step_number": 4,
+    "instruction": "Khi sôi cho rau vào nấu 5–7 phút, nêm nước mắm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9767,
+    "recipe_id": 9272,
+    "step_number": 1,
+    "instruction": "Rửa cắt cải, băm thịt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9768,
+    "recipe_id": 9272,
+    "step_number": 2,
+    "instruction": "thái gừng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 9989,
+    "recipe_id": 9272,
+    "step_number": 3,
+    "instruction": "Đun 500 ml nước, cho thịt vào khuấy tơi và nấu chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9990,
+    "recipe_id": 9272,
+    "step_number": 4,
+    "instruction": "Thêm cải, gừng, nước mắm, nấu đến rau mềm vừa. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9769,
+    "recipe_id": 9273,
+    "step_number": 1,
+    "instruction": "Gọt bí, bỏ ruột già, thái lát. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9770,
+    "recipe_id": 9273,
+    "step_number": 2,
+    "instruction": "bóc tôm bỏ chỉ, băm sơ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9991,
+    "recipe_id": 9273,
+    "step_number": 3,
+    "instruction": "Phi hành, xào tôm với dầu rồi thêm 550 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9992,
+    "recipe_id": 9273,
+    "step_number": 4,
+    "instruction": "Cho bí vào nấu chín trong, nêm nước mắm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9771,
+    "recipe_id": 9274,
+    "step_number": 1,
+    "instruction": "Làm sạch, giã cua và lọc với 550 ml nước, bỏ hết vỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9772,
+    "recipe_id": 9274,
+    "step_number": 2,
+    "instruction": "rửa và thái rau. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9993,
+    "recipe_id": 9274,
+    "step_number": 3,
+    "instruction": "Đun nước cua lửa nhỏ để riêu kết lại, thêm muối rồi cho rau vào nấu 4–5 phút đến chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9773,
+    "recipe_id": 9275,
+    "step_number": 1,
+    "instruction": "Ngâm mộc nhĩ, băm cùng thịt và hành. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9774,
+    "recipe_id": 9275,
+    "step_number": 2,
+    "instruction": "trộn nước mắm, tiêu. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9994,
+    "recipe_id": 9275,
+    "step_number": 3,
+    "instruction": "Bỏ ruột khổ qua, nhồi nhân. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9995,
+    "recipe_id": 9275,
+    "step_number": 4,
+    "instruction": "Cho khổ qua vào 600 ml nước sôi, hạ lửa nấu 25–30 phút đến nhân chín và khổ qua mềm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9775,
+    "recipe_id": 9276,
+    "step_number": 1,
+    "instruction": "Ngâm rong biển theo hướng dẫn trên gói, rửa và cắt nhỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9776,
+    "recipe_id": 9276,
+    "step_number": 2,
+    "instruction": "cắt đậu hũ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9996,
+    "recipe_id": 9276,
+    "step_number": 3,
+    "instruction": "Đun 500 ml nước cùng gừng, cho đậu và rong biển vào nấu 5–7 phút. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9997,
+    "recipe_id": 9276,
+    "step_number": 4,
+    "instruction": "nêm muối, dầu mè. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9777,
+    "recipe_id": 9277,
+    "step_number": 1,
+    "instruction": "Ngâm nấm hương, rửa các loại nấm, bỏ gốc và thái vừa ăn. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9778,
+    "recipe_id": 9277,
+    "step_number": 2,
+    "instruction": "cắt cà rốt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9998,
+    "recipe_id": 9277,
+    "step_number": 3,
+    "instruction": "Nấu cà rốt với 550 ml nước 7 phút, thêm nấm, nêm muối và nấu thêm 5–7 phút đến chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9779,
+    "recipe_id": 9278,
+    "step_number": 1,
+    "instruction": "Gọt khoai, rửa rồi băm hoặc nạo nhỏ. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9780,
+    "recipe_id": 9278,
+    "step_number": 2,
+    "instruction": "băm thịt và hành tím. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 9999,
+    "recipe_id": 9278,
+    "step_number": 3,
+    "instruction": "Phi hành, xào thịt chín, thêm 550 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10000,
+    "recipe_id": 9278,
+    "step_number": 4,
+    "instruction": "Cho khoai vào khuấy đều, nấu 15 phút đến sánh chín, nêm nước mắm và hành lá. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9781,
+    "recipe_id": 9279,
+    "step_number": 1,
+    "instruction": "Nhặt, rửa rau, cắt khúc. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9782,
+    "recipe_id": 9279,
+    "step_number": 2,
+    "instruction": "đập dập tỏi. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 8
+  },
+  {
+    "step_id": 10001,
+    "recipe_id": 9279,
+    "step_number": 3,
+    "instruction": "Phi tỏi với dầu, cho rau cùng 30 ml nước vào đảo lửa lớn đến chín, nêm muối rồi dọn ngay. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9783,
+    "recipe_id": 9280,
+    "step_number": 1,
+    "instruction": "Rửa cải, bổ đôi cây lớn. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9784,
+    "recipe_id": 9280,
+    "step_number": 2,
+    "instruction": "thái nấm và băm tỏi. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10002,
+    "recipe_id": 9280,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào nấm 4–5 phút, thêm cải và 30 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10003,
+    "recipe_id": 9280,
+    "step_number": 4,
+    "instruction": "Nêm nước tương, đảo đến cải chín. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9785,
+    "recipe_id": 9281,
+    "step_number": 1,
+    "instruction": "Cắt bông cải thành nhánh đều, rửa kỹ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9786,
+    "recipe_id": 9281,
+    "step_number": 2,
+    "instruction": "Luộc trong nước sôi 4–6 phút đến chín vừa, vớt ráo và dùng nước tương để chấm. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 6
+  },
+  {
+    "step_id": 9787,
+    "recipe_id": 9282,
+    "step_number": 1,
+    "instruction": "Tước xơ, rửa và cắt đậu que. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9788,
+    "recipe_id": 9282,
+    "step_number": 2,
+    "instruction": "băm tỏi. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 12
+  },
+  {
+    "step_id": 10004,
+    "recipe_id": 9282,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào đậu với muối và 60 ml nước, đậy 5–7 phút rồi đảo đến đậu chín hoàn toàn. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9789,
+    "recipe_id": 9283,
+    "step_number": 1,
+    "instruction": "Rửa cà tím, để nguyên quả, khía vài đường nhỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 9790,
+    "recipe_id": 9283,
+    "step_number": 2,
+    "instruction": "Nướng ở 200°C khoảng 25 phút đến mềm, bóc vỏ. Làm nóng lò trước và xếp nguyên liệu thành một lớp; kiểm tra phần dày nhất đã chín trước khi lấy ra.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 10005,
+    "recipe_id": 9283,
+    "step_number": 3,
+    "instruction": "Làm nóng dầu rồi cho hành vào. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10006,
+    "recipe_id": 9283,
+    "step_number": 4,
+    "instruction": "rưới lên cà cùng nước mắm pha đường và nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9791,
+    "recipe_id": 9284,
+    "step_number": 1,
+    "instruction": "Thấm khô đậu, cắt miếng. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9792,
+    "recipe_id": 9284,
+    "step_number": 2,
+    "instruction": "băm sả, ớt. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 10007,
+    "recipe_id": 9284,
+    "step_number": 3,
+    "instruction": "Chiên đậu vàng đều rồi để riêng. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10008,
+    "recipe_id": 9284,
+    "step_number": 4,
+    "instruction": "Chừa ít dầu, đảo sả ớt với muối đến thơm. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10009,
+    "recipe_id": 9284,
+    "step_number": 5,
+    "instruction": "thêm đậu đảo cho gia vị bám đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9793,
+    "recipe_id": 9285,
+    "step_number": 1,
+    "instruction": "Cắt đậu và nấm vừa ăn, băm tỏi. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9794,
+    "recipe_id": 9285,
+    "step_number": 2,
+    "instruction": "áp chảo đậu cho vàng. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 10010,
+    "recipe_id": 9285,
+    "step_number": 3,
+    "instruction": "Phi tỏi, xào nấm, thêm đậu, nước tương, đường và 120 ml nước. Làm nóng chảo trước, cho nguyên liệu vào theo thứ tự trong công thức và đảo đều để chín tới mà không bị khô.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10011,
+    "recipe_id": 9285,
+    "step_number": 4,
+    "instruction": "Kho 15 phút đến chín thấm vị. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9795,
+    "recipe_id": 9286,
+    "step_number": 1,
+    "instruction": "Thái nấm dọc thành lát dày khoảng 1 cm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9796,
+    "recipe_id": 9286,
+    "step_number": 2,
+    "instruction": "băm tỏi. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10012,
+    "recipe_id": 9286,
+    "step_number": 3,
+    "instruction": "Áp chảo nấm với dầu 3–4 phút mỗi mặt. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10013,
+    "recipe_id": 9286,
+    "step_number": 4,
+    "instruction": "Thêm tỏi, nước tương, tiêu và 20 ml nước, đảo đến nấm chín, sốt bám đều. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9797,
+    "recipe_id": 9287,
+    "step_number": 1,
+    "instruction": "Luộc gà chín rồi xé. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 35
+  },
+  {
+    "step_id": 9798,
+    "recipe_id": 9287,
+    "step_number": 2,
+    "instruction": "thái mỏng bắp cải, cà rốt và rửa rau răm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 10014,
+    "recipe_id": 9287,
+    "step_number": 3,
+    "instruction": "Pha nước mắm, đường, chanh và 20 ml nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10015,
+    "recipe_id": 9287,
+    "step_number": 4,
+    "instruction": "Trộn rau với gà, rưới nước trộn, đảo đều rồi dùng ngay. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9799,
+    "recipe_id": 9288,
+    "step_number": 1,
+    "instruction": "Bào xoài, rửa rau răm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9800,
+    "recipe_id": 9288,
+    "step_number": 2,
+    "instruction": "ngâm tôm khô rồi hấp chín, rang chín đậu phộng. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 10016,
+    "recipe_id": 9288,
+    "step_number": 3,
+    "instruction": "Pha nước mắm, đường, chanh với một ít nước. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10017,
+    "recipe_id": 9288,
+    "step_number": 4,
+    "instruction": "Trộn xoài, tôm và rau với nước trộn, rắc đậu phộng. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9801,
+    "recipe_id": 9289,
+    "step_number": 1,
+    "instruction": "Rửa sạch rau, để ráo và cắt vừa ăn. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9802,
+    "recipe_id": 9289,
+    "step_number": 2,
+    "instruction": "mở cá ngừ đóng hộp, để ráo. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 10018,
+    "recipe_id": 9289,
+    "step_number": 3,
+    "instruction": "Pha dầu ô liu, chanh và muối. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10019,
+    "recipe_id": 9289,
+    "step_number": 4,
+    "instruction": "trộn với rau rồi thêm cá ngừ, đảo nhẹ và dùng ngay. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9803,
+    "recipe_id": 9290,
+    "step_number": 1,
+    "instruction": "Ướp gà với nửa phần muối. Trộn kỹ để gia vị phủ đều; giữ đúng thời gian ướp đã nêu và bảo quản lạnh nếu phải chờ.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9804,
+    "recipe_id": 9290,
+    "step_number": 2,
+    "instruction": "Rửa sạch và cắt rau. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 10020,
+    "recipe_id": 9290,
+    "step_number": 3,
+    "instruction": "Áp chảo gà với nửa phần dầu đến chín hoàn toàn, thái lát. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10021,
+    "recipe_id": 9290,
+    "step_number": 4,
+    "instruction": "Pha dầu còn lại, chanh, muối rồi trộn cùng rau và gà. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9805,
+    "recipe_id": 9291,
+    "step_number": 1,
+    "instruction": "Gọt và cắt khoai, cà rốt. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9806,
+    "recipe_id": 9291,
+    "step_number": 2,
+    "instruction": "luộc đến mềm rồi để nguội. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 10022,
+    "recipe_id": 9291,
+    "step_number": 3,
+    "instruction": "Luộc trứng chín, bóc vỏ và thái miếng. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10023,
+    "recipe_id": 9291,
+    "step_number": 4,
+    "instruction": "Trộn khoai, cà rốt, trứng với mayonnaise và muối, giữ lạnh nếu chưa dùng ngay. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9807,
+    "recipe_id": 9292,
+    "step_number": 1,
+    "instruction": "Đánh trứng với nước mắm và hành thái nhỏ. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9808,
+    "recipe_id": 9292,
+    "step_number": 2,
+    "instruction": "cắt cà chua. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10024,
+    "recipe_id": 9292,
+    "step_number": 3,
+    "instruction": "Xào cà chua với dầu đến mềm, cho trứng vào, dàn đều và chiên lửa nhỏ đến chín cả hai mặt. Làm nóng dầu ở lửa vừa, chiên từng lượt để chảo không quá đầy; trở khi mặt dưới đã se vàng rồi để ráo dầu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9809,
+    "recipe_id": 9293,
+    "step_number": 1,
+    "instruction": "Đánh trứng với 60 ml nước, trộn thịt băm, hành, nước mắm và tiêu. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9810,
+    "recipe_id": 9293,
+    "step_number": 2,
+    "instruction": "Cho hỗn hợp vào bát chịu nhiệt, hấp 20–25 phút đến trứng đông và thịt chín hoàn toàn ở giữa. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9811,
+    "recipe_id": 9294,
+    "step_number": 1,
+    "instruction": "Luộc trứng chín, làm nguội và bóc vỏ. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9812,
+    "recipe_id": 9294,
+    "step_number": 2,
+    "instruction": "Đun nước tương, đường, hành và 150 ml nước. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 20
+  },
+  {
+    "step_id": 10025,
+    "recipe_id": 9294,
+    "step_number": 3,
+    "instruction": "Cho trứng vào kho nhỏ lửa 15 phút, trở đều cho thấm. Khi nồi sôi, hạ lửa nhỏ và đậy hé nắp; kiểm tra nước không cạn, trở nguyên liệu nhẹ nhàng để thấm đều.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9813,
+    "recipe_id": 9295,
+    "step_number": 1,
+    "instruction": "Gọt khoai, cắt khối và luộc 15–20 phút đến mềm, chắt ráo. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9814,
+    "recipe_id": 9295,
+    "step_number": 2,
+    "instruction": "Nghiền khi còn nóng, thêm bơ và sữa làm ấm từng ít một. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 5
+  },
+  {
+    "step_id": 10026,
+    "recipe_id": 9295,
+    "step_number": 3,
+    "instruction": "trộn mịn và nêm muối. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9815,
+    "recipe_id": 9296,
+    "step_number": 1,
+    "instruction": "Gọt vỏ, bỏ hạt và cắt bí thành miếng đều. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 9816,
+    "recipe_id": 9296,
+    "step_number": 2,
+    "instruction": "Hấp trên nước sôi 12–15 phút đến mềm, thử bằng nĩa rồi lấy ra dùng nóng. Chỉ bắt đầu tính thời gian khi hơi nước đã lên đều; giữ nắp kín và kiểm tra độ chín ở phần dày nhất.",
+    "image_url": null,
+    "duration_minutes": 15
+  },
+  {
+    "step_id": 9817,
+    "recipe_id": 9297,
+    "step_number": 1,
+    "instruction": "Luộc gà trong 500 ml nước đến chín rồi xé. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 30
+  },
+  {
+    "step_id": 9818,
+    "recipe_id": 9297,
+    "step_number": 2,
+    "instruction": "Cắt nhỏ ngô non, cho vào nước luộc nấu mềm. Cho nguyên liệu vào khi nước sôi, giữ mức sôi vừa và kiểm tra độ chín trước khi vớt; để ráo trước bước tiếp theo.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10027,
+    "recipe_id": 9297,
+    "step_number": 3,
+    "instruction": "Thêm gà, muối. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10028,
+    "recipe_id": 9297,
+    "step_number": 4,
+    "instruction": "hòa bột năng với 30 ml nước, khuấy vào nồi. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10029,
+    "recipe_id": 9297,
+    "step_number": 5,
+    "instruction": "Rót trứng đánh tan thành dòng, khuấy đến chín, thêm hành. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9819,
+    "recipe_id": 9298,
+    "step_number": 1,
+    "instruction": "Ngâm và thái nấm. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 25
+  },
+  {
+    "step_id": 9820,
+    "recipe_id": 9298,
+    "step_number": 2,
+    "instruction": "kiểm tra thịt cua bỏ hết mảnh vỏ. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10030,
+    "recipe_id": 9298,
+    "step_number": 3,
+    "instruction": "Đun nấm, ngô trong 500 ml nước đến chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10031,
+    "recipe_id": 9298,
+    "step_number": 4,
+    "instruction": "Thêm cua nấu chín, nêm muối. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10032,
+    "recipe_id": 9298,
+    "step_number": 5,
+    "instruction": "Hòa bột năng với 30 ml nước, khuấy vào nồi, rót trứng đánh tan và đun đến chín. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10033,
+    "recipe_id": 9298,
+    "step_number": 6,
+    "instruction": "thêm hành. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9821,
+    "recipe_id": 9299,
+    "step_number": 1,
+    "instruction": "Ngâm đậu xanh 2 giờ, rửa sạch rồi nấu với 500 ml nước đến mềm. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 150
+  },
+  {
+    "step_id": 9822,
+    "recipe_id": 9299,
+    "step_number": 2,
+    "instruction": "Thêm đường phèn, khuấy tan, nấu thêm 5 phút. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": 10
+  },
+  {
+    "step_id": 10034,
+    "recipe_id": 9299,
+    "step_number": 3,
+    "instruction": "Đun nóng nước cốt dừa riêng rồi rưới lên chè khi dùng. Khuấy hoặc hớt bọt khi cần, giữ lửa vừa để không trào; nếm và kiểm tra độ mềm trước khi tắt bếp.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 9823,
+    "recipe_id": 9300,
+    "step_number": 1,
+    "instruction": "Rửa sạch dâu, gọt chuối và xoài. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 7
+  },
+  {
+    "step_id": 9824,
+    "recipe_id": 9300,
+    "step_number": 2,
+    "instruction": "cắt trái cây vừa ăn. Sơ chế trên dụng cụ sạch, giữ các miếng có kích thước gần bằng nhau và để riêng từng nhóm nguyên liệu.",
+    "image_url": null,
+    "duration_minutes": 3
+  },
+  {
+    "step_id": 10035,
+    "recipe_id": 9300,
+    "step_number": 3,
+    "instruction": "Cho sữa chua ra bát, thêm trái cây và trộn nhẹ. Cho phần gia vị lỏng từ từ, trộn nhẹ và nếm lại để điều chỉnh trước khi dùng.",
+    "image_url": null,
+    "duration_minutes": null
+  },
+  {
+    "step_id": 10036,
+    "recipe_id": 9300,
+    "step_number": 4,
+    "instruction": "Dùng ngay hoặc đậy kín và bảo quản trong ngăn mát. Chuẩn bị dụng cụ và nguyên liệu của bước kế tiếp, nếm lại trước khi hoàn tất món.",
+    "image_url": null,
+    "duration_minutes": null
+  }
+]

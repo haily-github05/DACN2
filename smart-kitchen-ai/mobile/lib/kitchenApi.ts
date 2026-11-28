@@ -29,6 +29,7 @@ export type KitchenRecipe = {
     name: string;
     amount: number;
     unit: string;
+    availableQuantity?: number;
     available: boolean;
   }[];
   preferenceInfo?: {
