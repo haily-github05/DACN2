@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+ultralytics
+python-multipart
+pillow
+timm==1.0.9

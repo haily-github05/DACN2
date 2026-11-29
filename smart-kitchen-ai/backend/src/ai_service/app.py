@@ -4,6 +4,7 @@ import os
 import time
 import threading
 import urllib.request
+import unicodedata
 from collections import defaultdict
 from io import BytesIO
 from pathlib import Path
@@ -18,6 +19,7 @@ from .detection_counts import deduplicate_detections, intersection_over_union
 # Model giữ nguyên nhãn gốc; chỉ đổi tên trả về cho giao diện.
 MODEL_PATH = Path(__file__).resolve().parents[2] / "model" / "best.pt"
 LEGACY_SCAN_MODEL_PATH = MODEL_PATH.with_name("best-scan.pt")
+CONVNEXT_MODEL_PATH = MODEL_PATH.with_name("convnext_food_75.pth.tar")
 LABELS_PATH = Path(__file__).with_name("ingredient_labels_vi.json")
 with LABELS_PATH.open(encoding="utf-8") as labels_file:
     LABELS_VI = json.load(labels_file)
@@ -33,6 +35,18 @@ LEGACY_CONFIDENCE_FLOORS = {
     "Thịt heo": 0.72,
     "Thịt": 0.75,
     "Xúc xích": 0.75,
+}
+CONVNEXT_PROTEIN_LABELS = {
+    "chicken duck": ("Thịt gia cầm", "chicken"),
+    "fish": ("Cá", "fish"),
+    "meat": ("Thịt", "meat"),
+    "pork": ("Thịt heo", "pork"),
+    "sausage": ("Xúc xích", "sausage"),
+    "shrimp": ("Tôm", "shrimp"),
+    "crab": ("Cua", "crab"),
+    "shellfish": ("Hải sản có vỏ", "shellfish"),
+    "lamb": ("Thịt cừu", "lamb"),
+    "steak": ("Thịt bò", "beef"),
 }
 
 
@@ -51,6 +65,16 @@ try:
         legacy_scan_model = YOLO(str(LEGACY_SCAN_MODEL_PATH))
 except Exception as error:
     print(f"Không nạp được model bổ sung {LEGACY_SCAN_MODEL_PATH.name}: {error}")
+
+# ConvNeXt nhận diện nhiều nhãn trên toàn ảnh nhưng không tạo bounding box.
+# Các nhãn của nó chỉ được trả về như gợi ý chưa chọn, không tự lưu vào kho.
+convnext_model = None
+try:
+    if CONVNEXT_MODEL_PATH.is_file() and CONVNEXT_MODEL_PATH.stat().st_size > 1_000_000:
+        from .convnext_classifier import ConvNeXtFoodClassifier
+        convnext_model = ConvNeXtFoodClassifier(CONVNEXT_MODEL_PATH)
+except Exception as error:
+    print(f"Không nạp được model gợi ý {CONVNEXT_MODEL_PATH.name}: {error}")
 
 
 def crop_image_data_uri(image, box):
@@ -73,6 +97,36 @@ def crop_image_data_uri(image, box):
     crop.save(output, format="JPEG", quality=74, optimize=True)
     encoded = base64.b64encode(output.getvalue()).decode("ascii")
     return f"data:image/jpeg;base64,{encoded}"
+
+
+def detected_protein_family(name):
+    """Map scan labels to coarse food families to avoid duplicate suggestions."""
+    normalized = " ".join(str(name).strip().lower().split())
+    ascii_name = "".join(
+        char for char in unicodedata.normalize("NFD", normalized.replace("đ", "d"))
+        if unicodedata.category(char) != "Mn"
+    )
+    if (ascii_name == "ca" or ascii_name.startswith("ca ")) and ascii_name not in {"ca chua", "ca tim", "ca rot"}:
+        return "fish"
+    if ascii_name.startswith("tom ") or ascii_name == "tom":
+        return "shrimp"
+    if ascii_name.startswith(("cua", "ghe")):
+        return "crab"
+    if any(word in ascii_name for word in ("ngheu", "hen", "so ", "hau", "bach tuoc", "muc")):
+        return "shellfish"
+    if any(word in ascii_name for word in ("uc ga", "thit ga", "chicken", "pollo")):
+        return "chicken"
+    if any(word in ascii_name for word in ("thit bo", "steak", "beef")):
+        return "beef"
+    if any(word in ascii_name for word in ("thit heo", "thit lon", "pork")):
+        return "pork"
+    if "xuc xich" in ascii_name or "sausage" in ascii_name:
+        return "sausage"
+    if "thit" in ascii_name or ascii_name == "meat":
+        return "meat"
+    if "hai san" in ascii_name:
+        return "shellfish"
+    return None
 
 
 def setting(name, default=""):
@@ -129,7 +183,11 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    return {"success": True, "model": str(MODEL_PATH)}
+    return {
+        "success": True,
+        "model": str(MODEL_PATH),
+        "convnextSuggestions": convnext_model is not None,
+    }
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...), authorization: Optional[str] = Header(default=None)):
@@ -223,6 +281,42 @@ async def predict(file: UploadFile = File(...), authorization: Optional[str] = H
         }
         for name, value in grouped.items()
     ]
+
+    if convnext_model is not None:
+        try:
+            probabilities = convnext_model.predict(image)
+            present_families = {
+                family for item in detections
+                if (family := detected_protein_family(item["name"])) is not None
+            }
+            suggestions = []
+            for english_name, (vietnamese_label, family) in CONVNEXT_PROTEIN_LABELS.items():
+                confidence = float(probabilities.get(english_name, 0.0))
+                if confidence < 0.50 or family == "meat":
+                    continue
+                # Suppress labels already found by YOLO and broad "meat" labels
+                # when YOLO has already identified a specific meat.
+                meat_families = {"chicken", "beef", "pork", "lamb", "sausage", "meat"}
+                if family in present_families or (family == "meat" and present_families & meat_families):
+                    continue
+                if family in meat_families and "meat" in present_families:
+                    continue
+                if family == "shellfish" and present_families & {"shrimp", "crab"}:
+                    continue
+                suggestions.append({
+                    "name": vietnamese_label,
+                    "count": 1,
+                    "confidence": round(confidence, 4),
+                    "suggested": True,
+                    # No per-object box is available from ConvNeXt. This full-photo
+                    # thumbnail is shown with an explicit review label in mobile.
+                    **({"image": crop_image_data_uri(image, [0, 0, image.width, image.height])}
+                       if image.width and image.height else {}),
+                })
+                present_families.add(family)
+            detections.extend(suggestions)
+        except Exception as error:
+            print(f"ConvNeXt không tạo được gợi ý cho ảnh này: {error}")
 
     log_scan("SUCCESS", started_at, authorization=authorization)
     return {"success": True, "detections": detections}

@@ -41,11 +41,13 @@ Admin Web yêu cầu tài khoản có `users.role = 'ADMIN'` và đang hoạt đ
 Đặt model đã train tại `model/best.pt`, sau đó:
 
 ```sh
-python3 -m pip install fastapi uvicorn ultralytics python-multipart pillow
+python3 -m pip install -r requirements-ai.txt
 python3 -m uvicorn src.ai_service.app:app --host 0.0.0.0 --port 8000
 ```
 
 Giữ terminal AI chạy riêng với API Node.js. Để khởi động lại, nhấn **Ctrl + C** rồi chạy lại lệnh `python3 -m uvicorn ...` ở trên.
+
+`model/best.pt` phát hiện và khoanh vùng nguyên liệu. Nếu có `model/convnext_food_75.pth.tar`, ConvNeXt bổ sung gợi ý thịt/hải sản từ toàn ảnh; các gợi ý này không có khung riêng và mặc định không được chọn để lưu. Cài `requirements-ai.txt` để bật model bổ trợ. Nếu thiếu `timm` hoặc checkpoint, YOLO vẫn chạy như trước.
 
 - Kiểm tra AI: `http://localhost:8000/health`.
 - Thử nhận diện: mở `http://localhost:8000/docs` → **POST /predict → Try it out** → chọn ảnh → **Execute**.

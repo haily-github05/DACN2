@@ -25,51 +25,87 @@ EXPO_PUBLIC_AI_URL=http://IP_MAY_TINH:8000
 
 Lấy IP Wi-Fi trên Mac bằng `ipconfig getifaddr en0`. Chỉ cần `EXPO_PUBLIC_AI_URL` nếu dùng chức năng nhận diện ảnh.
 
-### Mỗi lần chạy Mobile
+### Cài ngrok một lần (tùy chọn)
 
-Đảm bảo MySQL đang chạy, sau đó mở hai terminal tại thư mục dự án:
+Dùng ngrok nếu iPhone không truy cập được máy tính qua Wi-Fi/LAN hoặc cần HTTPS cho đăng nhập Google trong Expo Go. Không mở tunnel cho MySQL cổng `3306`. Cài và liên kết tài khoản theo [hướng dẫn ngrok](https://ngrok.com/docs/start):
 
-**Terminal 1 – API backend:**
+```bash
+brew install ngrok
+ngrok config add-authtoken <NGROK_AUTHTOKEN>
+```
+
+### Mỗi lần chạy ứng dụng
+
+Thực hiện theo thứ tự dưới đây. Mỗi terminal phải tiếp tục chạy; không đóng terminal của backend, AI hoặc ngrok khi app còn sử dụng dịch vụ đó.
+
+**Bước 1 – Khởi động MySQL**
+
+Khởi động MySQL bằng ứng dụng/dịch vụ đã cài trên máy. Backend cần MySQL hoạt động trước khi chạy.
+
+**Bước 2 – Terminal 1: chạy API backend**
 
 ```bash
 cd backend
 npm start
 ```
 
-API mặc định chạy ở `http://localhost:3000`. Kiểm tra tại `http://localhost:3000/api/health`.
+API chạy ở `http://localhost:3000`. Kiểm tra `http://localhost:3000/api/health`.
 
-**Terminal 2 – ứng dụng Expo:**
+**Bước 3 – Terminal 2: chạy AI (chỉ cần khi quét ảnh)**
 
-```bash
-cd mobile
-npx expo start
-```
-
-Quét QR bằng Expo Go trên iPhone (cùng Wi-Fi với máy tính) hoặc nhấn `w` trong terminal để mở web. Nếu mạng nội bộ không kết nối được, thử `npx expo start --tunnel`.
-
-Để dùng quét/nhận diện nguyên liệu, hãy khởi động thêm dịch vụ AI như phần bên dưới. Các chức năng khác không cần dịch vụ này.
-
-### Mỗi lần chạy dịch vụ AI nhận diện (tùy chọn)
-
-Model đã train phải có tại `backend/model/best.pt`. Cài thư viện Python một lần:
+Model đã train cần có tại `backend/model/best.pt`. Cài thư viện Python một lần:
 
 ```bash
 cd backend
-python3 -m pip install fastapi uvicorn ultralytics python-multipart pillow
+python3 -m pip install -r requirements-ai.txt
 ```
 
-Mở terminal riêng và chạy:
+Sau đó chạy dịch vụ AI trong Terminal 2:
 
 ```bash
 cd backend
 python3 -m uvicorn src.ai_service.app:app --host 0.0.0.0 --port 8000
 ```
 
-Giữ terminal này mở trong khi dùng chức năng quét. Kiểm tra dịch vụ tại `http://localhost:8000/health`; tài liệu thử API ở `http://localhost:8000/docs`. Khi đổi `mobile/.env`, khởi động lại Expo để nạp cấu hình mới.
+Chỉ cần giữ terminal này mở khi dùng chức năng quét. Kiểm tra tại `http://localhost:8000/health`; thử API tại `http://localhost:8000/docs`.
+YOLO khoanh vùng nguyên liệu; nếu có `backend/model/convnext_food_75.pth.tar`, ConvNeXt đưa thêm gợi ý thịt/hải sản chưa được khoanh vùng. Các gợi ý này mặc định không được chọn để lưu vào kho.
+
+**Bước 4 – mở tunnel ngrok (tùy chọn, nếu iPhone không dùng được LAN)**
+
+Mở Terminal 3 để đưa backend cổng `3000` ra HTTPS:
+
+```bash
+ngrok http 3000
+```
+
+Chép địa chỉ HTTPS ngrok hiển thị (ví dụ `https://ten-duoc-cap.ngrok-free.dev`), kiểm tra địa chỉ đó cộng `/api/health`, rồi đặt URL thật vào `mobile/.env`:
+
+```env
+EXPO_PUBLIC_API_URL=https://ten-duoc-cap.ngrok-free.dev
+```
+
+Nếu dùng đăng nhập Google trong Expo Go, đặt cùng origin vào `backend/.env` và thêm origin đó vào **Authorized JavaScript origins** của Google OAuth Web Client:
+
+```env
+GOOGLE_EXPO_WEB_ORIGIN=https://ten-duoc-cap.ngrok-free.dev
+```
+
+Nếu cần quét ảnh qua ngrok thay vì LAN, mở Terminal 4 và chạy `ngrok http 8000`; đặt URL HTTPS thứ hai vào `EXPO_PUBLIC_AI_URL` trong `mobile/.env`. Nếu sửa `GOOGLE_EXPO_WEB_ORIGIN`, khởi động lại backend. Mỗi khi đổi `.env`, cần khởi động lại Expo.
+
+**Bước 5 – Terminal cuối: chạy ứng dụng Expo**
+
+Chỉ chạy Expo sau khi đã chọn URL LAN/ngrok và cập nhật xong `mobile/.env`:
+
+```bash
+cd mobile
+npx expo start -c
+```
+
+Quét QR bằng Expo Go trên iPhone. Dùng LAN thì iPhone và máy tính cần cùng Wi-Fi; không dùng `localhost` làm địa chỉ API trên điện thoại. Nếu chỉ chạy web, nhấn `w` trong terminal Expo. Giữ các terminal ngrok mở khi đang dùng tunnel; dừng dịch vụ bằng **Ctrl + C**.
 
 ### Chạy Admin Web (tùy chọn)
 
-Backend phải đang chạy. Mở terminal khác:
+Sau khi backend đã chạy, mở terminal khác:
 
 ```bash
 cd admin-web

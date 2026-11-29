@@ -56,6 +56,7 @@ type Ingredient = {
   quantity: string;
   unit: string;
   confidence: number | null;
+  suggested?: boolean;
   selected: boolean;
   category: string;
   location: string;
@@ -81,10 +82,13 @@ function suggestStorage(name: string) {
   let location = "Ngăn mát";
   let shelfLifeDays = 7;
 
-  const fishName = /(^ca$|^ca (hoi|basa|thu|loc|chim|ngu|ro phi)$)/.test(normalized);
+  const fishName = /^ca(\s|$)/.test(normalized) && !/^(ca chua|ca tim|ca rot)$/.test(normalized);
   const poultryName = /(^| )uc ga( |$)|(^| )ga tuoi( |$)/.test(normalized);
   const beefName = /(^| )bo( |$)/.test(normalized);
-  if (includesAny(["thit", "heo", "lon", "tom", "muc", "hai san", "xuc xich"]) || fishName || poultryName || beefName) {
+  if (includesAny([
+    "thit", "heo", "lon", "tom", "muc", "hai san", "xuc xich",
+    "cua", "ghe", "ngheu", "hen", "hau", "bach tuoc", "hai san co vo",
+  ]) || fishName || poultryName || beefName) {
     category = "Thịt cá";
     shelfLifeDays = 2;
   } else if (includesAny(["sua", "trung", "pho mai", "sua chua", "yogurt", "bo sua"])) {
@@ -171,17 +175,18 @@ function suggestedUnit(name: string, catalogUnit?: string) {
 }
 
 // Chuyển JSON model thành danh sách có thể chỉnh sửa; confidence model là 0..1.
-function parseDetections(raw: string | string[] | undefined): Ingredient[] {
+function parseDetections(raw: string | string[] | undefined, photoUri?: string): Ingredient[] {
   try {
     const parsed = JSON.parse((Array.isArray(raw) ? raw[0] : raw) || "[]");
     return normalizeDetections(parsed).map((item, index) => ({
       ...suggestStorage(item.name),
       id: `${index}-${item.name}`,
       name: item.name,
-      cropImage: item.image,
+      cropImage: item.image || (item.suggested ? photoUri : undefined),
       quantity: String(item.count),
       unit: "cái",
-      selected: true,
+      suggested: item.suggested === true,
+      selected: item.suggested !== true,
       confidence:
         item.confidence === null ? null : Math.round(item.confidence * 100),
     }));
@@ -201,7 +206,7 @@ function ScanResultScreen() {
   const detectionKey = Array.isArray(params.detectionKey) ? params.detectionKey[0] : params.detectionKey;
 
   const [ingredients, setIngredients] = useState<Ingredient[]>(() =>
-    parseDetections(params.detections),
+    parseDetections(params.detections, photoUri),
   );
 
   useEffect(() => {
@@ -215,7 +220,7 @@ function ScanResultScreen() {
     ])
       .then(([items, raw]) => {
         if (!active) return;
-        const detected = parseDetections(raw || params.detections);
+        const detected = parseDetections(raw || params.detections, photoUri);
         setIngredients(
           detected.map((item) => {
             const catalogItem = findCatalogIngredient(item.name, items);
@@ -238,7 +243,7 @@ function ScanResultScreen() {
     return () => {
       active = false;
     };
-  }, [detectionKey, params.detections]);
+  }, [detectionKey, params.detections, photoUri]);
 
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -371,7 +376,7 @@ function ScanResultScreen() {
     try {
       const items = await Promise.all(selectedIngredients.map(async (item) => {
         let image = item.image?.trim() || "";
-        if (!image && item.cropImage?.startsWith("data:image/jpeg;base64,")) {
+        if (!image && !item.suggested && item.cropImage?.startsWith("data:image/jpeg;base64,")) {
           const uploaded = await kitchenRequest<{ url: string }>("pantry/image", "POST", { image: item.cropImage });
           image = uploaded.url;
         }
@@ -453,12 +458,12 @@ function ScanResultScreen() {
           <View style={styles.aiHeading}>
 
             <Text style={styles.aiTitle}>
-              AI đã tìm thấy {ingredients.length} nguyên liệu
+              AI nhận diện hoặc gợi ý {ingredients.length} nguyên liệu
             </Text>
           </View>
 
           <Text style={styles.aiDescription}>
-            Đã chọn {ingredients.filter((item) => item.selected).length}/{ingredients.length} nguyên liệu. Danh mục, bảo quản và ngày tháng đã được gợi ý sẵn; chạm bút để chỉnh.
+            Đã chọn {ingredients.filter((item) => item.selected).length}/{ingredients.length}. Gợi ý ConvNeXt không khoanh vị trí hoặc đếm số lượng nên được bỏ chọn sẵn; hãy kiểm tra ảnh và sửa lượng trước khi lưu.
           </Text>
         </View>
 
@@ -517,6 +522,11 @@ function ScanResultScreen() {
                           {item.confidence !== null && (
                             <View style={styles.confidencePill}>
                               <Text style={styles.confidencePillText}>✦ {item.confidence}%</Text>
+                            </View>
+                          )}
+                          {item.suggested && (
+                            <View style={styles.suggestionPill}>
+                              <Text style={styles.suggestionPillText}>Gợi ý · kiểm tra ảnh</Text>
                             </View>
                           )}
                         </View>
@@ -646,7 +656,9 @@ function ScanResultScreen() {
                       </View>
                     )}
                     <Text style={styles.editorDescription}>
-                      Nhận diện từ ảnh đã quét. Bạn có thể sửa thông tin trước khi lưu vào kho.
+                      {editingIngredient.suggested
+                        ? "Gợi ý từ ảnh toàn cảnh; AI chưa xác định vị trí hoặc số lượng. Hãy kiểm tra và sửa trước khi lưu."
+                        : "Nhận diện từ ảnh đã quét. Bạn có thể sửa thông tin trước khi lưu vào kho."}
                     </Text>
                   </View>
                 </View>
@@ -923,6 +935,13 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   confidencePillText: { fontSize: 10, color: C.green, fontWeight: "700" },
+  suggestionPill: {
+    backgroundColor: "#FFF1DA",
+    borderRadius: 20,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
+  suggestionPillText: { fontSize: 9, color: "#875000", fontWeight: "700" },
   badgeRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 4 },
   itemActions: { flexDirection: "row", alignItems: "center", gap: 1 },
   smallIconButton: {
