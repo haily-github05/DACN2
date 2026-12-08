@@ -130,7 +130,7 @@ Migration cập nhật cấu trúc database hiện có, không tạo toàn bộ 
 
 Expo hỗ trợ chạy web bằng `npx expo start --web` trong thư mục `mobile`. Nếu báo thiếu gói web:
 
-```bash
+```bash192.168.11.25
 cd mobile
 npx expo install react-native-web react-dom @expo/metro-runtime
 npx expo start --web
