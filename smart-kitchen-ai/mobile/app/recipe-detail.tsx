@@ -545,6 +545,7 @@ const styles = StyleSheet.create({
   },
   matchBadge: {
     position: "absolute",
+    maxWidth: "85%",
     bottom: 12,
     right: 12,
     backgroundColor: C.mint,
@@ -556,6 +557,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   matchBadgeText: {
+    flexShrink: 1,
     color: C.green,
     fontSize: 10,
     fontWeight: "800",

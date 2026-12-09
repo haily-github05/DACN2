@@ -1,6 +1,6 @@
 // Thành phần: Thanh điều hướng dưới — Trang chủ, Kho, Khám phá, Thực đơn và Cá nhân.
 import React from "react";
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, Pressable, StyleSheet, type LayoutChangeEvent } from "react-native";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePathname, useRouter } from "expo-router";
@@ -63,7 +63,7 @@ const pageGroups = {
   profile: ['/profile','/preferences','/notifications','/my-activity'],
 };
 
-export default function BottomNav() {
+export default function BottomNav({ onLayout }: { onLayout?: (event: LayoutChangeEvent) => void }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
@@ -82,7 +82,7 @@ export default function BottomNav() {
   };
 
   return (
-    <View style={[styles.container, { height: 60 + insets.bottom, paddingBottom: insets.bottom }]}>
+    <View onLayout={onLayout} style={[styles.container, { paddingBottom: insets.bottom }]}>
       {items.map((item) => {
         const active = item.key === activeKey;
         const Icon = item.icon;
@@ -93,6 +93,7 @@ export default function BottomNav() {
             style={styles.item}
             onPress={() => handleNavigate(item.route)}
             accessibilityRole="tab"
+            accessibilityLabel={item.label}
             accessibilityState={{ selected: active }}
           >
             <Icon
@@ -101,7 +102,7 @@ export default function BottomNav() {
               strokeWidth={active ? 2.7 : 1.8}
             />
 
-            <Text style={[styles.label, active && styles.activeLabel]}>
+            <Text numberOfLines={2} style={[styles.label, active && styles.activeLabel]}>
               {item.label}
             </Text>
           </Pressable>
@@ -118,8 +119,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
+    alignItems: "stretch",
   },
 
   item: {
@@ -127,11 +127,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    height: 60,
+    minWidth: 0,
+    minHeight: 60,
+    paddingVertical: 6,
+    paddingHorizontal: 2,
   },
 
   label: {
     fontSize: 10,
+    textAlign: "center",
     fontWeight: "400",
     color: COLORS.inactive,
   },

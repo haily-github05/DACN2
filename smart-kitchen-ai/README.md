@@ -20,10 +20,9 @@ cd ../admin-web && npm install
 
 ```env
 EXPO_PUBLIC_API_URL=http://IP_MAY_TINH:3000
-EXPO_PUBLIC_AI_URL=http://IP_MAY_TINH:8000
 ```
 
-Lấy IP Wi-Fi trên Mac bằng `ipconfig getifaddr en0`. Chỉ cần `EXPO_PUBLIC_AI_URL` nếu dùng chức năng nhận diện ảnh.
+Lấy IP Wi-Fi trên Mac bằng `ipconfig getifaddr en0`. App gửi ảnh qua cùng URL backend.
 
 ### Cài ngrok một lần (tùy chọn)
 
@@ -90,7 +89,7 @@ Nếu dùng đăng nhập Google trong Expo Go, đặt cùng origin vào `backen
 GOOGLE_EXPO_WEB_ORIGIN=https://ten-duoc-cap.ngrok-free.dev
 ```
 
-Nếu cần quét ảnh qua ngrok thay vì LAN, mở Terminal 4 và chạy `ngrok http 8000`; đặt URL HTTPS thứ hai vào `EXPO_PUBLIC_AI_URL` trong `mobile/.env`. Nếu sửa `GOOGLE_EXPO_WEB_ORIGIN`, khởi động lại backend. Mỗi khi đổi `.env`, cần khởi động lại Expo.
+Quét ảnh dùng cùng tunnel cổng `3000`. Backend chuyển ảnh sang dịch vụ AI ở cổng `8000` trên cùng máy. Để build APK, đặt cùng URL HTTPS vào `EXPO_PUBLIC_API_URL` trong môi trường EAS `preview`. Nếu sửa `GOOGLE_EXPO_WEB_ORIGIN`, khởi động lại backend. Mỗi khi đổi `mobile/.env`, khởi động lại Expo.
 
 **Bước 5 – Terminal cuối: chạy ứng dụng Expo**
 
@@ -128,12 +127,21 @@ Migration cập nhật cấu trúc database hiện có, không tạo toàn bộ 
 
 ## Web trên trình duyệt
 
-Expo hỗ trợ chạy web bằng `npx expo start --web` trong thư mục `mobile`. Nếu báo thiếu gói web:
+Khởi động MySQL và backend trước. Khi chạy web trên cùng máy với backend, dùng `http://localhost:3000` cho phiên Expo Web. Nếu đang chạy Expo Go trên điện thoại, giữ terminal đó mở và giữ URL LAN hoặc HTTPS trong `mobile/.env`.
 
-```bash192.168.11.25
+Từ thư mục gốc, mở terminal riêng cho web:
+
+```bash
 cd mobile
+EXPO_PUBLIC_API_URL=http://localhost:3000 npx expo start --web --port 8082
+```
+
+Mở [http://localhost:8082](http://localhost:8082). Cổng `8082` cho phép chạy web song song với Expo Go trên cổng `8081`.
+
+Nếu Expo báo thiếu gói web, cài trong thư mục `mobile` rồi chạy lại lệnh trên:
+
+```bash
 npx expo install react-native-web react-dom @expo/metro-runtime
-npx expo start --web
 ```
 
 Một số tính năng dựa vào camera, thông báo hoặc module native có thể khác trên web so với iPhone.
@@ -141,7 +149,7 @@ Một số tính năng dựa vào camera, thông báo hoặc module native có t
 ## Gỡ lỗi nhanh
 
 - **App không gọi được backend:** xác nhận API và MySQL đang chạy; kiểm tra `EXPO_PUBLIC_API_URL`, IP máy tính và cùng mạng Wi-Fi. Không dùng `localhost` trên điện thoại.
-- **Không gọi được AI:** chạy dịch vụ Python riêng, kiểm tra `EXPO_PUBLIC_AI_URL` và mở `http://IP_MAY_TINH:8000/health` trên điện thoại.
+- **Không quét được ảnh:** kiểm tra `http://localhost:8000/health` trên máy chạy backend, rồi thử đăng xuất và đăng nhập lại nếu app báo phiên đã hết hạn.
 - **Thiếu thư viện sau khi cập nhật code:** chạy lại `npm install` trong đúng thư mục (`backend`, `mobile` hoặc `admin-web`).
 - **Cổng đang được dùng:** dừng tiến trình cũ bằng `Ctrl + C` hoặc chọn cổng khác nếu công cụ đề nghị.
 

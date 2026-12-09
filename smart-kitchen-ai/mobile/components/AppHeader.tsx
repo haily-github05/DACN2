@@ -148,7 +148,7 @@ export default function AppHeader({
             <ChefHat size={22} color={C.orange} strokeWidth={2.2} />
           </View>
 
-          <Text style={styles.brand} numberOfLines={1}>
+          <Text style={styles.brand} numberOfLines={2}>
             SMART KITCHEN AI
           </Text>
         </View>
@@ -275,12 +275,13 @@ export default function AppHeader({
 
 const styles = StyleSheet.create({
   header: {
-    height: 56,
+    minHeight: 56,
+    paddingVertical: 8,
     width: "100%",
     backgroundColor: C.white,
     borderBottomWidth: 1,
     borderBottomColor: C.border,
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -307,7 +308,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "800",
     color: C.orange,
-    flexShrink: 1,
+    flex: 1,
+    minWidth: 0,
   },
 
   right: {
@@ -331,7 +333,7 @@ const styles = StyleSheet.create({
     top: -3,
     right: -5,
     minWidth: 17,
-    height: 17,
+    minHeight: 17,
     paddingHorizontal: 4,
     borderRadius: 9,
     backgroundColor: "#E44836",
@@ -344,7 +346,6 @@ const styles = StyleSheet.create({
     color: C.white,
     fontSize: 9,
     fontWeight: "800",
-    lineHeight: 12,
   },
 
   backButton: {

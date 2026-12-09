@@ -44,6 +44,7 @@ app.get("/api/health", (req, res) => {
 // API đăng nhập và đăng ký
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", require("./src/routes/aiTelemetryRoutes"));
+app.use("/api/scan", require("./src/routes/scanRoutes"));
 app.use("/api/admin", require("./src/routes/adminRoutes"));
 app.use("/api/admin", require("./src/routes/adminAIRoutes"));
 app.use("/api/admin", require("./src/routes/adminContentModerationRoutes"));

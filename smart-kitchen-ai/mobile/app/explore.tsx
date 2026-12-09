@@ -15,7 +15,7 @@ import {
   ScrollView,
   Pressable,
   StyleSheet,
-  Dimensions,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -43,8 +43,6 @@ const C = {
   green: '#39845A',
 };
 
-const screenWidth = Dimensions.get('window').width;
-const cardWidth = (screenWidth - 52) / 2;
 
 const categories = [
   {
@@ -82,6 +80,8 @@ const categories = [
 ];
 
 export default function ExploreScreen() {
+  const { width, fontScale } = useWindowDimensions();
+  const cardWidth = width < 360 || fontScale >= 1.5 ? "100%" : "48%";
   const router = useRouter();
   const [visibleCount, setVisibleCount] = useState(10);
   const [recipes, setRecipes] = useState<(KitchenRecipe & { time: string })[]>([]);
@@ -222,6 +222,7 @@ export default function ExploreScreen() {
                 key={item.id}
                 style={[
                   styles.categoryCard,
+                  { width: cardWidth },
                   active && styles.categoryCardActive,
                 ]}
                 onPress={() => openCategory(item.id)}
@@ -289,7 +290,7 @@ export default function ExploreScreen() {
               return (
                 <Pressable
                   key={recipe.id}
-                  style={styles.recipeCard}
+                  style={[styles.recipeCard, { width: cardWidth }]}
                   onPress={() => openRecipe(recipe.name)}
                 >
                   <View style={styles.recipeImageWrap}>
@@ -561,7 +562,6 @@ const styles = StyleSheet.create({
   },
 
   categoryCard: {
-    width: cardWidth,
     backgroundColor: C.white,
     borderRadius: 16,
     borderWidth: 1,
@@ -603,7 +603,6 @@ const styles = StyleSheet.create({
   },
 
   recipeCard: {
-    width: cardWidth,
     backgroundColor: C.white,
     borderRadius: 16,
     borderWidth: 1,

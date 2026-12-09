@@ -326,6 +326,7 @@ const styles = StyleSheet.create({
   },
   changePhoto: {
     position: "absolute",
+    maxWidth: "85%",
     bottom: 12,
     right: 12,
     backgroundColor: COLORS.white,
@@ -337,6 +338,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   changePhotoText: {
+    flexShrink: 1,
     fontSize: 11,
     fontWeight: "700",
     color: COLORS.primary,

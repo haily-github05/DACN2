@@ -56,7 +56,7 @@ export default function IntroScreen() {
         {!minimal && (
           <View style={s.hero}>
             <Image
-              source={require("../assets/intro-food.png")}
+              source={require("../assets/intro-food.jpg")}
               style={s.image}
               resizeMode="contain"
               accessibilityLabel="Món ăn tươi ngon trong căn bếp"

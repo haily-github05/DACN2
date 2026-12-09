@@ -12,6 +12,7 @@
       "bundleIdentifier": "com.smartkitchenai.app"
     },
     "android": {
+      "package": "com.smartkitchenai.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -27,6 +28,16 @@
       "expo-router",
       "expo-status-bar",
       "expo-image"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "2b150b83-552e-48e7-ac32-99d0e118636e"
+      }
+    }
   }
 }

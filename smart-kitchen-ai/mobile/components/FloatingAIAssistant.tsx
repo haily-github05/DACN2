@@ -282,7 +282,7 @@ function getLocalResponse(question: string): {
   };
 }
 
-export default function FloatingAIAssistant() {
+export default function FloatingAIAssistant({ bottom }: { bottom: number }) {
   const router = useRouter();
 
   const [visible, setVisible] = useState(false);
@@ -403,7 +403,7 @@ export default function FloatingAIAssistant() {
     <>
       {/* NÚT ROBOT NỔI */}
       <Pressable
-        style={styles.floatingButton}
+        style={[styles.floatingButton, { bottom }]}
         onPress={() => setVisible(true)}
         accessibilityRole="button"
         accessibilityLabel="Mở trợ lý Smart Kitchen AI"
@@ -656,7 +656,6 @@ export default function FloatingAIAssistant() {
 const styles = StyleSheet.create({
   floatingButton: {
     position: 'absolute',
-    bottom: 85,
     right: 18,
     width: 60,
     height: 60,

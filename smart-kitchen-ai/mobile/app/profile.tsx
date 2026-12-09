@@ -307,10 +307,6 @@ function ProfileScreen() {
             <Text style={styles.eyebrow}>TÀI KHOẢN CỦA BẠN</Text>
 
             <Text style={styles.pageTitle}>Trang cá nhân</Text>
-
-            <Text style={styles.pageSubtitle}>
-              Không gian bếp của riêng bạn ✨
-            </Text>
           </View>
 
           <Pressable

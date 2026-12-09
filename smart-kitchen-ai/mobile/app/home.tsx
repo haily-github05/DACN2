@@ -93,6 +93,7 @@ function getGreeting() {
 }
 
 export default function HomeScreen() {
+  const [navHeight, setNavHeight] = useState(0);
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [search, setSearch] = useState("");
@@ -296,28 +297,20 @@ export default function HomeScreen() {
           <View style={styles.aiDecoration} />
 
           <View style={styles.aiTopRow}>
-            <View style={styles.aiBadge}>
-              <Sparkles size={13} color={C.white} />
-
-              <Text style={styles.aiBadgeText}>CHEF AI GỢI Ý</Text>
-            </View>
-
             <View style={styles.aiEmojiCircle}>
               <Text style={styles.aiEmoji}>🍲</Text>
             </View>
           </View>
 
           <Text style={styles.aiTitle}>
-            Có gì trong tủ lạnh,{"\n"}nấu ngon ngay!
+            Có gì trong tủ lạnh, nấu ngon ngay!
           </Text>
 
           <Text style={styles.aiDescription}>
-            AI giúp bạn chọn món phù hợp,{"\n"}
-            ưu tiên nguyên liệu sắp hết hạn.
+            AI giúp bạn chọn món phù hợp, ưu tiên nguyên liệu sắp hết hạn.
           </Text>
 
           <Pressable style={styles.aiButton} onPress={() => goTo("/recipes")}>
-            <Sparkles size={17} color={C.orange} />
 
             <Text style={styles.aiButtonText}>Khám phá món ăn với AI</Text>
 
@@ -328,7 +321,7 @@ export default function HomeScreen() {
         {/* KHO THỰC PHẨM */}
 
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Kho thực phẩm của bạn</Text>
+          <Text style={styles.sectionTitle}>Kho thực phẩm</Text>
 
           <Pressable style={styles.sectionLink} onPress={() => goTo("/pantry")}>
             <Text style={styles.sectionLinkText}>Xem kho</Text>
@@ -589,11 +582,8 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      <View style={{ position: "relative" }}>
-        <FloatingAIAssistant />
-
-        <BottomNav />
-      </View>
+      <BottomNav onLayout={(event) => setNavHeight(event.nativeEvent.layout.height)} />
+      {navHeight > 0 && <FloatingAIAssistant bottom={navHeight + 12} />}
     </SafeAreaView>
   );
 }
@@ -612,7 +602,7 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: 18,
 
-    paddingBottom: 24,
+    paddingBottom: 84,
   },
 
   // GREETING
@@ -727,6 +717,7 @@ const styles = StyleSheet.create({
 
   aiTopRow: {
     flexDirection: "row",
+    gap: 8,
 
     alignItems: "center",
 
@@ -737,6 +728,7 @@ const styles = StyleSheet.create({
 
   aiBadge: {
     flexDirection: "row",
+    flexShrink: 1,
 
     alignItems: "center",
 
@@ -752,6 +744,7 @@ const styles = StyleSheet.create({
   },
 
   aiBadgeText: {
+    flexShrink: 1,
     fontSize: 10,
 
     fontWeight: "800",
@@ -822,6 +815,8 @@ const styles = StyleSheet.create({
   },
 
   aiButtonText: {
+    flexShrink: 1,
+    textAlign: "center",
     fontSize: 12,
 
     fontWeight: "800",

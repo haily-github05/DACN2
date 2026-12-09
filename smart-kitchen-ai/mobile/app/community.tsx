@@ -54,6 +54,7 @@ const categories = [
 type Post = CommunityPost;
 
 export default function CommunityScreen() {
+  const [navHeight, setNavHeight] = useState(0);
   const router = useRouter();
   const [initialPosts, setPosts] = useState<Post[]>([]);
   const [busy, setBusy] = useState(false);
@@ -342,15 +343,16 @@ export default function CommunityScreen() {
       </ScrollView>
 
       {/* FLOATING CREATE BUTTON */}
-      <Pressable
-        style={styles.fab}
-        onPress={() => router.push("/create-post" as any)}
-      >
-        <Plus size={23} color={C.white} />
-        <Text style={styles.fabText}>Đăng bài</Text>
-      </Pressable>
-
-      <BottomNav />
+      <BottomNav onLayout={(event) => setNavHeight(event.nativeEvent.layout.height)} />
+      {navHeight > 0 && (
+        <Pressable
+          style={[styles.fab, { bottom: navHeight + 12 }]}
+          onPress={() => router.push("/create-post" as any)}
+        >
+          <Plus size={23} color={C.white} />
+          <Text style={styles.fabText}>Đăng bài</Text>
+        </Pressable>
+      )}
     </SafeAreaView>
   );
 }
@@ -659,7 +661,7 @@ const styles = StyleSheet.create({
   fab: {
     position: "absolute",
     right: 20,
-    bottom: 95,
+    maxWidth: "85%",
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
@@ -678,6 +680,7 @@ const styles = StyleSheet.create({
   },
 
   fabText: {
+    flexShrink: 1,
     color: C.white,
     fontSize: 13,
     fontWeight: "800",
