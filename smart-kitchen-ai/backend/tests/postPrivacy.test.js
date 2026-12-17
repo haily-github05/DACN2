@@ -2,7 +2,13 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {createToken,tokenUser,requirePostUser}=require("../src/services/sessionService");
-function request(user,token){return {params:{userId:String(user)},headers:token ? {authorization:`Bearer ${token}`} : {}};}
+function request(user,token){
+ return {
+  params:{userId:String(user)},
+  headers:token ? {authorization:`Bearer ${token}`} : {},
+  get(name){return this.headers[name.toLowerCase()];},
+ };
+}
 test("a signed session identifies its owner; forged tokens are rejected",()=>{
  const token=createToken(7);
  assert.equal(tokenUser(request(7,token)),7);

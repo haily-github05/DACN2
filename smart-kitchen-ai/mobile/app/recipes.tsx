@@ -1,5 +1,6 @@
 // Trang: Danh sách công thức — lọc theo nguyên liệu có sẵn và thời gian nấu.
 import IngredientCatalogResults from "../components/IngredientCatalogResults";
+import { rankFeatured, nextFeaturedIndex } from "../lib/recipeOrder";
 import { matchesSearch } from "../lib/search";
 import SearchField from "../components/SearchField";
 import FoodImage from "../components/FoodImage";
@@ -90,10 +91,19 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []));
-  const [search, setSearch] = useState(initialSearch);
-  const [filter, setFilter] = useState<FilterType>("all");
+  const [search, updateSearch] = useState(initialSearch);
+  const [filter, updateFilter] = useState<FilterType>("all");
   const { favorites, toggleFavorite } = useRecipeFavorites();
   const [featuredIndex, setFeaturedIndex] = useState(0);
+
+  const setSearch = (value: string) => {
+    setFeaturedIndex(0);
+    updateSearch(value);
+  };
+  const setFilter = (value: FilterType) => {
+    setFeaturedIndex(0);
+    updateFilter(value);
+  };
 
   const filteredRecipes = useMemo(() => {
     return RECIPES.filter((recipe) => {
@@ -112,7 +122,7 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
     });
   }, [search, filter, RECIPES]);
 
-  const featuredRecipes = RECIPES.filter((recipe) => recipe.match === 100);
+  const featuredRecipes = useMemo(() => rankFeatured(filteredRecipes), [filteredRecipes]);
 
   const featured = featuredRecipes.length > 0
     ? featuredRecipes[featuredIndex % featuredRecipes.length]
@@ -142,7 +152,11 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
 
 
   const refreshFeatured = () => {
-    setFeaturedIndex((previous) => previous + 1);
+    if (featuredRecipes.length < 2) {
+      Alert.alert("Chỉ có một món phù hợp", "Bạn có thể đổi bộ lọc hoặc từ khóa để xem thêm món.");
+      return;
+    }
+    setFeaturedIndex(previous => nextFeaturedIndex(previous, featuredRecipes.length));
   };
 
   const applyQuickFilter = () => {
@@ -327,7 +341,7 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
           <Text style={styles.sectionDescription}>
             {loading
               ? "Đang tải công thức…"
-              : "Chưa có món đủ nguyên liệu trong kho. Bạn có thể chọn công thức bên dưới."}
+              : "Chưa có món phù hợp. Hãy thử đổi bộ lọc hoặc từ khóa."}
           </Text>
         )}
 

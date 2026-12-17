@@ -21,7 +21,7 @@ export async function uploadImage(uri: string, resource: "pantry" | "posts") {
     {
       method: "POST",
       body: data,
-      headers: user?.token ? { Authorization: `Bearer ${user.token}` } : {},
+      headers: (user?.token || user?.sessionToken) ? { Authorization: `Bearer ${user?.token || user?.sessionToken}` } : {},
     },
   );
   const result = await response.json().catch(() => null);

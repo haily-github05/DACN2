@@ -25,7 +25,7 @@ router.post("/predict", (req, res, next) => {
   const cancel = () => controller.abort();
   res.once("close", cancel);
   try {
-    const response = await fetch("http://127.0.0.1:8000/predict", {
+    const response = await fetch(require("../config/visionUrl") + "/predict", {
       method: "POST",
       body: form,
       headers: { Authorization: req.get("Authorization") },

@@ -44,3 +44,19 @@ export function isSelectableDate(value: string, min?: string, max?: string) {
     upper = parseCalendarDate(max)?.iso;
   return (!lower || value >= lower) && (!upper || value <= upper);
 }
+
+// Calendar-only value for date pickers. Vietnam has a fixed UTC+7 offset.
+export function vietnamToday(now = Date.now()) {
+  const shifted = new Date(now + 7 * 3600000);
+  return new Date(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate(), 12);
+}
+
+export function nearestExpiry<T extends { ingredientId?: string; daysLeft: number }>(items: T[]) {
+  const map = new Map<string,T>();
+  for (const item of items) {
+    const id = item.ingredientId;
+    if (id && item.daysLeft >= 0 && item.daysLeft <= 3 &&
+        item.daysLeft < (map.get(id)?.daysLeft ?? Infinity)) map.set(id,item);
+  }
+  return map;
+}

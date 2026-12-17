@@ -1,3 +1,4 @@
+import { sessionHeaders, getCurrentUserId } from "../lib/auth";
 import RequireLogin from "../components/RequireLogin";
 // Trang: Chỉnh sửa hồ sơ cá nhân.
 import React, { useCallback, useState } from "react";
@@ -28,11 +29,8 @@ import {
   Phone,
   Save,
   UserRound,
-  UtensilsCrossed,
-  ChevronRight,
 } from "lucide-react-native";
 import Constants from "expo-constants";
-import { getCurrentUserId } from "../lib/auth";
 
 const C = {
   orange: "#A23A00",
@@ -99,7 +97,7 @@ function EditProfileScreen() {
       const id = Number(await getCurrentUserId());
       if (!Number.isSafeInteger(id) || id <= 0)
         throw new Error("Vui lòng đăng nhập lại.");
-      const response = await fetch(`${apiBase()}/api/profile/${id}`);
+      const response = await fetch(`${apiBase()}/api/profile/${id}`, { headers: await sessionHeaders() });
       const data: Profile = (await readJson(response)).data;
       setUserId(id);
       setName(data.full_name ?? "");
@@ -167,7 +165,7 @@ function EditProfileScreen() {
       // Lưu thông tin chữ trước; nếu upload ảnh lỗi, vẫn giữ được thông tin đã lưu.
       const response = await fetch(`${apiBase()}/api/profile/${userId}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...(await sessionHeaders()), "Content-Type": "application/json" },
         body: JSON.stringify({
           full_name,
           email: trimmedEmail || null,
@@ -185,6 +183,7 @@ function EditProfileScreen() {
           {
             httpMethod: "POST",
             uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+            headers: await sessionHeaders(),
             fieldName: "avatar",
             mimeType: "image/jpeg",
             parameters: {},

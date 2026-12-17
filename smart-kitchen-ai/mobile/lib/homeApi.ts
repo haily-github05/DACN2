@@ -1,8 +1,8 @@
+import { sessionHeaders, getAuthUser, getCurrentUserId } from "./auth";
 // Chức năng: API dữ liệu cho Trang chủ.
 
 import { sortRecipesByName } from "./recipeOrder";
 import { getRecipes } from "./kitchenApi";
-import { getAuthUser, getCurrentUserId } from "./auth";
 import Constants from "expo-constants";
 export type HomeRecipe = {
   recipe_id: number;
@@ -63,7 +63,7 @@ export async function getHomeData(): Promise<HomeData> {
     throw new Error("Chưa cấu hình địa chỉ backend");
   }
 
-  const response = await fetch(`${baseUrl}/api/home/${userId}`);
+  const response = await fetch(`${baseUrl}/api/home/${userId}`, { headers: await sessionHeaders() });
 
   const result = await response.json();
 

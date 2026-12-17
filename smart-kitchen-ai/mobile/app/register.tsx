@@ -16,8 +16,6 @@ import { useRouter } from "expo-router";
 import { registerWithApi } from "../lib/api";
 import {
   ArrowLeft,
-  ChefHat,
-  CircleHelp,
   Eye,
   EyeOff,
   LockKeyhole,
@@ -26,7 +24,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { saveAuthUser } from "../lib/auth";
 
 const C = {
   orange: "#A23A00",
@@ -141,7 +139,7 @@ export default function RegisterScreen() {
         );
       }
 
-      await AsyncStorage.setItem("authUser", JSON.stringify(user));
+      await saveAuthUser(user);
 
       setPhone("");
       setName("");

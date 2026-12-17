@@ -3,6 +3,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const AUTH_KEY = "authUser";
+let revision = 0;
 let sessionUser: AuthUser | null = null;
 
 export type AuthUser = {
@@ -25,6 +26,7 @@ export async function saveAuthUser(
   }
 
   const previousUser = await getAuthUser();
+  revision++;
   sessionUser = {
     ...user,
     user_id: userId,
@@ -45,7 +47,9 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   if (sessionUser) return sessionUser;
 
   try {
+    const version = revision;
     const saved = await AsyncStorage.getItem(AUTH_KEY);
+    if (version !== revision) return sessionUser;
 
     if (!saved) return null;
 
@@ -65,6 +69,12 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   }
 }
 
+export async function sessionHeaders(): Promise<Record<string, string>> {
+  const user = await getAuthUser();
+  const token = user?.token || user?.sessionToken;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 export async function getCurrentUserId(): Promise<number> {
   const user = await getAuthUser();
 
@@ -77,7 +87,11 @@ export async function getCurrentUserId(): Promise<number> {
 
 export async function logoutUser(): Promise<void> {
   await AsyncStorage.removeItem(AUTH_KEY);
+  revision++;
   sessionUser = null;
   const { resetNotificationsForUser } = await import("./notificationsStore");
   resetNotificationsForUser(null);
+  const keys = await AsyncStorage.getAllKeys();
+  const scans = keys.filter(key => key.startsWith("scan-result:"));
+  if (scans.length) await AsyncStorage.multiRemove(scans);
 }

@@ -2,7 +2,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { requireAppSession } = require("./appSession");
+const { requireAppSession, appUser } = require("./appSession");
 function sessionSecret() {
   if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
   const file = path.join(__dirname, "../../.session-secret");
@@ -21,7 +21,11 @@ function createToken(userId) {
   return `${payload}.${sign(payload)}`;
 }
 function tokenUser(req) {
-  const token=String(req.headers.authorization || "").replace(/^Bearer /, "");
+  const appId = appUser(req);
+  if (appId) return appId;
+  const header=req.headers.authorization;
+  if (typeof header !== "string" || !header.startsWith("Bearer ")) return null;
+  const token=header.slice(7);
   const [payload,signature,...extra]=token.split(".");
   if(!payload || !signature || extra.length) return null;
   const expected=Buffer.from(sign(payload)), actual=Buffer.from(signature);

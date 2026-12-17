@@ -1,3 +1,5 @@
+import { nearestExpiry } from "../lib/calendar";
+import { sessionHeaders, getCurrentUserId } from "../lib/auth";
 import {deleteIngredient} from "../lib/ingredients";
 import RequireLogin from "../components/RequireLogin";
 // Trang: Kho thực phẩm — xem, tìm kiếm và lọc nguyên liệu đang có.
@@ -19,7 +21,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Constants from "expo-constants";
-import { getCurrentUserId } from "../lib/auth";
 import {
   ArrowLeft,
   Plus,
@@ -28,10 +29,7 @@ import {
   Refrigerator,
   Snowflake,
   Package,
-  Leaf,
-  Sparkles,
   ChevronRight,
-  Clock3,
   AlertTriangle,
   CheckCircle2,
   ChefHat,
@@ -69,6 +67,7 @@ type Ingredient = {
   quantity: string;
   location: Location;
   daysLeft: number;
+  hasStock: boolean;
   emoji: string;
   image?: string | null;
   category: string;
@@ -118,7 +117,7 @@ const getEmoji = (category: string) => {
 const loadPantryFromMySQL = async (): Promise<Ingredient[]> => {
   const userId = await getCurrentUserId();
 
-  const response = await fetch(`${API_URL}/api/pantry/${userId}`);
+  const response = await fetch(`${API_URL}/api/pantry/${userId}`, { headers: await sessionHeaders() });
   const result = await response.json();
 
   if (!response.ok || result.success !== true) {
@@ -132,7 +131,8 @@ const loadPantryFromMySQL = async (): Promise<Ingredient[]> => {
     description: item.category || "Nguyên liệu trong kho",
     quantity: `${Number(item.quantity)}${item.unit ? ` ${item.unit}` : ""}`,
     location: item.location?.includes("mát") ? "Ngăn mát" : item.location?.includes("đông") ? "Ngăn đông" : "Đồ khô",
-    daysLeft: item.daysLeft === null ? 9999 : Number(item.daysLeft),
+    hasStock: Number(item.quantity) > 0,
+    daysLeft: item.daysLeft === null ? Infinity : Number(item.daysLeft),
     emoji: getEmoji(item.category),
     image: item.image_url,
     category: item.category || "Khác",
@@ -161,15 +161,13 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
           }
 
           const expiringItems = data.filter(
-            (item) => item.daysLeft > 0 && item.daysLeft <= 3 && item.ingredientId,
+            (item) => item.hasStock && item.daysLeft >= 0 && item.daysLeft <= 3 && item.ingredientId,
           );
           if (active && expiringItems.length) {
             setLoadingExpiringSuggestions(true);
             try {
               const recipes = await getRecipes();
-              const expiringById = new Map(
-                expiringItems.map((item) => [item.ingredientId!, item]),
-              );
+              const expiringById = nearestExpiry(expiringItems);
               const suggestions = recipes
                 .map((recipe) => {
                   const matches = recipe.ingredients.filter(
@@ -245,13 +243,13 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
 
   const total = ingredients.length;
 
-  const freshCount = ingredients.filter((item) => item.daysLeft > 3).length;
+  const freshCount = ingredients.filter((item) => Number.isFinite(item.daysLeft) && item.daysLeft > 3).length;
 
   const expiringCount = ingredients.filter(
-    (item) => item.daysLeft > 0 && item.daysLeft <= 3,
+    (item) => item.daysLeft >= 0 && item.daysLeft <= 3,
   ).length;
 
-  const expiredCount = ingredients.filter((item) => item.daysLeft <= 0).length;
+  const expiredCount = ingredients.filter((item) => item.daysLeft < 0).length;
 
   const locationCounts = useMemo(() => {
     return {
@@ -268,11 +266,11 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
       const matchesLocation = selectedLocation === "Tất cả" || item.location === selectedLocation;
       const matchesStatus =
         statusFilter === "all" ||
-        (statusFilter === "fresh" && item.daysLeft > 3) ||
+        (statusFilter === "fresh" && Number.isFinite(item.daysLeft) && item.daysLeft > 3) ||
         (statusFilter === "expiring" &&
-          item.daysLeft > 0 &&
+          item.daysLeft >= 0 &&
           item.daysLeft <= 3) ||
-        (statusFilter === "expired" && item.daysLeft <= 0);
+        (statusFilter === "expired" && item.daysLeft < 0);
 
       return matchesQuery && matchesLocation && matchesStatus;
     }).sort((a,b)=>a.name.trim().localeCompare(b.name.trim(),'vi',{numeric:true}));
@@ -308,7 +306,7 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
   };
 
   const handleIngredientAction = (item: Ingredient) => {
-    if (item.daysLeft <= 0) {
+    if (item.daysLeft < 0) {
       Alert.alert(
         "Thực phẩm đã hết hạn",
         "Hãy kiểm tra tình trạng thực phẩm và loại bỏ nếu không còn an toàn.",
@@ -356,13 +354,15 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
   };
 
   const getExpiryLabel = (daysLeft: number) => {
-    if (daysLeft <= 0) return "Đã hết hạn";
+    if (!Number.isFinite(daysLeft)) return "Chưa có hạn dùng";
+    if (daysLeft === 0) return "Hết hạn hôm nay";
+    if (daysLeft < 0) return "Đã hết hạn";
     if (daysLeft === 1) return "Còn 1 ngày";
     return `Còn ${daysLeft} ngày`;
   };
 
   const getExpiryColor = (daysLeft: number) => {
-    if (daysLeft <= 0) return C.red;
+    if (daysLeft < 0) return C.red;
     if (daysLeft <= 3) return C.orange;
     return C.green;
   };
@@ -772,7 +772,7 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
 
                 <View style={styles.ingredientFooter}>
                   <Text style={styles.ingredientFooterText}>
-                    {item.daysLeft <= 0
+                    {item.daysLeft < 0
                       ? "Cần kiểm tra và xử lý"
                       : item.daysLeft <= 3
                         ? "Ưu tiên sử dụng sớm"
@@ -793,7 +793,7 @@ function PantryContent({initialSearch}:{initialSearch:string}) {
                           !urgent && styles.actionButtonTextLight,
                         ]}
                       >
-                        {item.daysLeft <= 0
+                        {item.daysLeft < 0
                           ? "Kiểm tra"
                           : urgent
                             ? "Gợi ý món"

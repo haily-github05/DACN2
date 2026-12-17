@@ -8,3 +8,12 @@ export function sortRecipesByName<T>(
     vietnameseNames.compare(name(a).trim(), name(b).trim()),
   );
 }
+
+// Xếp riêng thẻ gợi ý, giữ nguyên thứ tự danh sách công thức bên dưới.
+export function rankFeatured<T extends { match: number }>(items: readonly T[]): T[] {
+  return [...items].sort((a, b) => b.match - a.match);
+}
+
+export function nextFeaturedIndex(index: number, count: number) {
+  return count > 1 ? (index + 1) % count : 0;
+}

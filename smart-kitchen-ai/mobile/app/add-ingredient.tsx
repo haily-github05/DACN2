@@ -1,3 +1,4 @@
+import { vietnamToday } from "../lib/calendar";
 import RequireLogin from "../components/RequireLogin";
 // Trang: Thêm nguyên liệu vào kho thực phẩm.
 
@@ -107,7 +108,7 @@ const LOCATIONS: {
 const UNITS = ['g', 'kg', 'ml', 'lít', 'quả', 'củ', 'hộp', 'gói'];
 
 function todayString() {
-  const date = new Date();
+  const date = vietnamToday();
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
@@ -290,7 +291,7 @@ function AddIngredientScreen() {
 
     const expiry = parseDate(expiryDate.trim());
 
-    if (!expiry) {
+    if (expiryDate.trim() && !expiry) {
       Alert.alert(
         'Hạn sử dụng không hợp lệ',
         'Vui lòng nhập hạn sử dụng theo dạng YYYY-MM-DD hoặc DD/MM/YYYY.'
@@ -298,7 +299,7 @@ function AddIngredientScreen() {
       return;
     }
 
-    if (expiry.getTime() < purchased.getTime()) {
+    if (expiry && expiry.getTime() < purchased.getTime()) {
       Alert.alert(
         'Kiểm tra ngày',
         'Hạn sử dụng không được trước ngày mua.'

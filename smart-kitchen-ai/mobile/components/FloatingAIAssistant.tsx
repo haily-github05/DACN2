@@ -143,145 +143,6 @@ const SUGGESTIONS = [
   },
 ];
 
-function getLocalResponse(question: string): {
-  content: string;
-  action?: ActionType;
-  actionLabel?: string;
-} {
-  const q = question.toLocaleLowerCase('vi-VN');
-
-  if (
-    q.includes('thực đơn') ||
-    q.includes('7 ngày') ||
-    q.includes('3 ngày') ||
-    q.includes('kế hoạch ăn')
-  ) {
-    return {
-      content:
-        '📅 Mình gợi ý thực đơn mẫu 3 ngày cho bạn:\n\n' +
-        'Ngày 1\n' +
-        '• Sáng: Bánh mì trứng\n' +
-        '• Trưa: Ức gà áp chảo\n' +
-        '• Tối: Salad rau củ\n\n' +
-        'Ngày 2\n' +
-        '• Sáng: Trứng cuộn rau củ\n' +
-        '• Trưa: Cơm chiên trứng\n' +
-        '• Tối: Mì Ý sốt cà chua\n\n' +
-        'Ngày 3\n' +
-        '• Sáng: Bánh mì trứng\n' +
-        '• Trưa: Ức gà áp chảo\n' +
-        '• Tối: Salad rau củ\n\n' +
-        'Đây là thực đơn minh họa. Bạn có thể mở trang Thực đơn để sắp xếp bữa ăn theo từng ngày.',
-      action: 'meal-plan',
-      actionLabel: 'Mở trang thực đơn',
-    };
-  }
-
-  if (
-    q.includes('tủ lạnh') ||
-    q.includes('nguyên liệu có sẵn') ||
-    q.includes('trong kho') ||
-    q.includes('còn gì')
-  ) {
-    return {
-      content:
-        '🥦 Để chọn món từ nguyên liệu hiện có, bạn hãy kiểm tra Kho thực phẩm.\n\n' +
-        'Một số cách kết hợp phổ biến:\n' +
-        '• Trứng + cà rốt → Trứng cuộn rau củ\n' +
-        '• Ức gà + tỏi → Gà áp chảo\n' +
-        '• Cơm + trứng → Cơm chiên trứng\n\n' +
-        'Hiện tại mình chưa tự đọc dữ liệu Kho thực phẩm, nên đây là gợi ý tham khảo.',
-      action: 'pantry',
-      actionLabel: 'Xem kho thực phẩm',
-    };
-  }
-
-  if (
-    q.includes('mua sắm') ||
-    q.includes('đi chợ') ||
-    q.includes('cần mua') ||
-    q.includes('thiếu nguyên liệu')
-  ) {
-    return {
-      content:
-        '🛒 Mình có thể hỗ trợ bạn chuẩn bị danh sách mua sắm.\n\n' +
-        'Bạn nên kiểm tra:\n' +
-        '• Nguyên liệu đang thiếu\n' +
-        '• Số lượng cần cho từng món\n' +
-        '• Nguyên liệu đã có trong kho\n\n' +
-        'Hãy mở Danh sách mua sắm để thêm và đánh dấu các món đã mua.',
-      action: 'shopping-list',
-      actionLabel: 'Mở danh sách mua sắm',
-    };
-  }
-
-  if (
-    q.includes('nấu món') ||
-    q.includes('món gì') ||
-    q.includes('gợi ý món') ||
-    q.includes('ăn gì') ||
-    q.includes('công thức')
-  ) {
-    return {
-      content:
-        '🍳 Một vài món dễ làm mình gợi ý:\n\n' +
-        '1. Trứng cuộn rau củ – khoảng 10 phút\n' +
-        '2. Cơm chiên trứng – khoảng 15 phút\n' +
-        '3. Ức gà áp chảo – khoảng 25 phút\n' +
-        '4. Salad rau củ – khoảng 12 phút\n\n' +
-        'Bạn có thể xem công thức và chọn món phù hợp trong trang Gợi ý món ăn.',
-      action: 'recipes',
-      actionLabel: 'Xem công thức món ăn',
-    };
-  }
-
-  if (
-    q.includes('hướng dẫn') ||
-    q.includes('từng bước') ||
-    q.includes('chế biến') ||
-    q.includes('cách làm')
-  ) {
-    return {
-      content:
-        '👨‍🍳 Mình sẽ giúp bạn nấu ăn từng bước!\n\n' +
-        'Bạn hãy chọn một công thức trong trang Gợi ý món ăn, sau đó nhấn "Bắt đầu nấu ăn" ở trang Chi tiết công thức.\n\n' +
-        'Bạn có thể theo dõi và đánh dấu các bước đã hoàn thành.',
-      action: 'recipes',
-      actionLabel: 'Chọn món để nấu',
-    };
-  }
-
-  if (
-    q.includes('calo') ||
-    q.includes('dinh dưỡng') ||
-    q.includes('giảm cân') ||
-    q.includes('healthy')
-  ) {
-    return {
-      content:
-        '🥗 Để xây dựng bữa ăn cân đối, bạn có thể kết hợp:\n\n' +
-        '• Chất đạm: thịt, cá, trứng hoặc đậu\n' +
-        '• Rau củ và trái cây\n' +
-        '• Tinh bột phù hợp\n' +
-        '• Chất béo lành mạnh\n\n' +
-        'Nhu cầu dinh dưỡng thay đổi theo từng người. Thông tin calo trong công thức hiện chỉ là ước tính minh họa.',
-      action: 'recipes',
-      actionLabel: 'Xem các món ăn',
-    };
-  }
-
-  return {
-    content:
-      'Mình có thể giúp bạn với những việc sau:\n\n' +
-      '🍳 Gợi ý món ăn và công thức\n' +
-      '📅 Lập thực đơn theo ngày\n' +
-      '🥦 Tư vấn sử dụng nguyên liệu\n' +
-      '🛒 Chuẩn bị danh sách mua sắm\n' +
-      '👨‍🍳 Hướng dẫn nấu ăn\n\n' +
-      'Bạn hãy thử hỏi: "Hôm nay nấu món gì?" hoặc "Lập thực đơn 7 ngày cho 2 người".',
-  };
-}
-
 export default function FloatingAIAssistant({ bottom }: { bottom: number }) {
   const router = useRouter();
 
@@ -333,10 +194,10 @@ export default function FloatingAIAssistant({ bottom }: { bottom: number }) {
     try {
       const userId = await getCurrentUserId();
       const user=await getAuthUser();
-      if(!user?.token)throw new Error('Bạn cần đăng nhập trước khi trò chuyện với AI.');
+      if(!(user?.token || user?.sessionToken))throw new Error('Bạn cần đăng nhập trước khi trò chuyện với AI.');
       const response = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json',Authorization:`Bearer ${user.token}` },
+        headers: { 'Content-Type': 'application/json',Authorization:`Bearer ${user?.token || user?.sessionToken}` },
         signal:chatController.signal,
         body: JSON.stringify({ message: question, history, userId }),
       });

@@ -1,3 +1,4 @@
+import { sessionHeaders } from "./auth";
 // Chức năng: API hồ sơ cá nhân, thống kê và ảnh đại diện.
 
 import Constants from "expo-constants";
@@ -81,7 +82,7 @@ export function avatarSource(
 
 // GET: Lấy thông tin tài khoản theo user_id
 export async function getProfile(userId: number): Promise<ProfileUser> {
-  const response = await fetch(`${getApiBaseUrl()}/api/profile/${userId}`);
+  const response = await fetch(`${getApiBaseUrl()}/api/profile/${userId}`, { headers: await sessionHeaders() });
 
   const result = await parseResponse(response);
 
@@ -100,6 +101,7 @@ export async function updateProfile(
   const response = await fetch(`${getApiBaseUrl()}/api/profile/${userId}`, {
     method: "PUT",
     headers: {
+      ...(await sessionHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
@@ -136,6 +138,7 @@ export async function updateAvatar(
     `${getApiBaseUrl()}/api/profile/${userId}/avatar`,
     {
       method: "POST",
+      headers: await sessionHeaders(),
       body: formData,
     },
   );

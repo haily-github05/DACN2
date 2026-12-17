@@ -155,11 +155,38 @@ test("an account cannot publish someone else's uploaded private cover",async()=>
  assert.equal(error.status,403);
 });
 test("cooking history preserves servings, rating and notes",async()=>{
- let values;
- queryImpl=async(sql,params)=>{assert.match(sql,/servings,rating,note/);values=params;return [{insertId:1,affectedRows:1}];};
- const {error}=await request("/:userId/cooking","post",{recipeId:10,servings:3,rating:4,note:"  Giảm muối  "});
+ let history;
+ queryImpl=async(sql,params)=>{
+  if(sql.startsWith('SELECT recipe_id,default_servings')) {
+   assert.deepEqual(params,[10]);
+   return [[{recipe_id:10,default_servings:2}]];
+  }
+  if(sql.includes('FROM recipe_ingredients ri')) {
+   assert.deepEqual(params,[10]);
+   return [[{ingredient_id:5,name:'Muối',quantity:2,unit:'g'}]];
+  }
+  if(sql.startsWith('INSERT INTO cooking_history')) {
+   assert.match(sql,/servings,rating,note/);
+   const columns=sql.match(/cooking_history \(([^)]+)\)/)[1].split(',');
+   history=Object.fromEntries(columns.map((column,i)=>[column.trim(),params[i]]));
+   return [{insertId:1,affectedRows:1}];
+  }
+  if(sql.startsWith('SELECT pantry_item_id,quantity')) {
+   assert.match(sql,/FOR UPDATE/);
+   assert.deepEqual(params,[7,5]);
+   return [[{pantry_item_id:9,quantity:5,unit:"g"}]];
+  }
+  if(sql.startsWith('UPDATE pantry_items')) {
+   assert.deepEqual(params,[2,"g",9,7]);
+   return [{affectedRows:1}];
+  }
+  assert.fail(sql);
+ };
+ const {error,result}=await request("/:userId/cooking","post",{recipeId:10,servings:3,rating:4,note:"  Giảm muối  "});
  assert.equal(error,undefined);
- assert.deepEqual(values,[7,3,4,"Giảm muối",10]);
+ assert.deepEqual(history,{user_id:7,recipe_id:10,servings:3,rating:4,note:"Giảm muối"});
+ assert.deepEqual(result.data.deductions,[{name:'Muối',quantity:3,unit:'g'}]);
+ assert.deepEqual(result.data.pantryRemaining,[{name:'Muối',quantity:2,unit:'g'}]);
 });
 test("cooking history rejects invalid ratings and notes",async()=>{
  queryImpl=()=>assert.fail("must not write");
@@ -281,16 +308,39 @@ test('meal plan API returns all dishes in the same meal', async () => {
 });
 test('meal plan saves every dish and accepts empty meal arrays', async () => {
  const inserts=[];
+ let synced=false;
  queryImpl=async(sql,values)=>{
   if(sql==='SELECT recipe_id FROM recipes WHERE is_active=1') return [[{recipe_id:1},{recipe_id:2}]];
   if(sql.startsWith('SELECT ri.recipe_id')) return [[]];
   if(sql.startsWith('SELECT user_id')) return [[{user_id:7}]];
   if(sql.startsWith('INSERT INTO meal_plans')) return [{insertId:99}];
-  if(sql.startsWith('INSERT INTO meal_plan_items')) inserts.push(values);
-  return [{affectedRows:1}];
+  if(sql.startsWith('DELETE i FROM meal_plan_items')) return [{affectedRows:0}];
+  if(sql.startsWith('INSERT INTO meal_plan_items')) {
+   inserts.push(values);
+   return [{affectedRows:1}];
+  }
+  if(sql.includes('FROM shopping_list_items s JOIN shopping_lists')) {
+   assert.deepEqual(values,[7]);
+   return [[]];
+  }
+  if(sql.includes('FROM meal_plan_items mpi')) {
+   assert.deepEqual(values,[7]);
+   return [[]];
+  }
+  if(sql.startsWith('DELETE s FROM shopping_list_items')) {
+   assert.match(sql,/source_type='MEAL_PLAN'/);
+   return [{affectedRows:0}];
+  }
+  if(sql.startsWith('INSERT INTO meal_plan_shopping_sync')) {
+   assert.deepEqual(values,[7]);
+   synced=true;
+   return [{affectedRows:1}];
+  }
+  assert.fail(sql);
  };
  const {error}=await request('/:userId/plans','put',{'2026-11-05':{breakfast:[],lunch:[{id:'1',servings:4},{id:'2'}],dinner:[]}});
  assert.equal(error,undefined);
+ assert.equal(synced,true);
  assert.deepEqual(inserts,[[99,'2026-11-05','LUNCH',1,4],[99,'2026-11-05','LUNCH',2,1]]);
 });
 
@@ -426,3 +476,52 @@ test('new public submissions cannot set their own approval status',async()=>{
    assert.equal(error.status,400);
   }
  });
+
+test('cooking retries replay one committed result, reject changed payload and allow a new cook',async()=>{
+ const ledger=new Map();
+ let writes=0, updates=0;
+ let stock={pantry_item_id:8,unit:"kg",quantity:1};
+ queryImpl=async(sql,args)=>{
+  if(sql.startsWith('INSERT IGNORE INTO pantry_scan_batches')){
+   assert.match(args[1],/^cook:/);
+   if(!ledger.has(args[1])) ledger.set(args[1],{payload_hash:args[2]});
+   return [{affectedRows:1}];
+  }
+  if(sql.startsWith('SELECT payload_hash')){
+   assert.match(sql,/FOR UPDATE/);
+   return [[ledger.get(args[1])]];
+  }
+  if(sql.startsWith('UPDATE pantry_scan_batches')){
+   ledger.get(args[2]).result_json=args[0];
+   return [{affectedRows:1}];
+  }
+  if(sql.startsWith('SELECT recipe_id,')) return [[{default_servings:1}]];
+  if(sql.includes('FROM recipe_ingredients')) return [[{ingredient_id:3,name:'Gạo',unit:'g',quantity:1}]];
+  if(sql.startsWith('INSERT INTO cooking_history')) return [{insertId:++writes}];
+  if(sql.startsWith('SELECT pantry_item_id,quantity')){
+   assert.match(sql,/expiry_date>=CURDATE/);
+   assert.match(sql,/ORDER BY expiry_date IS NULL,expiry_date,pantry_item_id FOR UPDATE/);
+   return [[{unit:'ml',quantity:20,pantry_item_id:3},stock]];
+  }
+  if(sql.startsWith('UPDATE pantry_items')){
+   assert.deepEqual(args.slice(2),[8,7]);
+   stock={...stock,quantity:args[0],unit:args[1]};
+   updates++;
+   return [{affectedRows:1}];
+  }
+  assert.fail(sql);
+ };
+ const send=(requestId,servings=2)=>request('/:userId/cooking','post',{requestId,recipeId:4,servings});
+ const first=await send('cook-test-1');
+ assert.equal(first.result.data.id,1);
+ assert.deepEqual(await send('cook-test-1'),first);
+ assert.equal(updates,1);
+ assert.equal(stock.quantity,998);
+ assert.equal(stock.unit,'g');
+ assert.equal((await send('cook-test-1',3)).error.status,409);
+ assert.deepEqual(events.slice(-3),['begin','rollback','release']);
+ assert.equal((await send('cook-test-2')).result.data.id,2);
+ assert.equal(writes,2);
+ assert.equal(updates,2);
+ assert.equal(stock.quantity,996);
+});

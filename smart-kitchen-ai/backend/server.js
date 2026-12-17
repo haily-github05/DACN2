@@ -23,6 +23,12 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Keep encoded path separators and aliases from bypassing private media handlers.
+app.use("/uploads", (req,res,next) => {
+  if (/^\/[^/]*%|%(?:2f|5c|2e)|\\|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/i.test(req.path)) return res.sendStatus(404);
+  next();
+});
+require("./src/services/privateRoutes")(app);
 app.use(require("./src/services/accountStatusService").checkAccountStatus);
 
 app.use("/uploads/posts", require("./src/routes/postMediaAccess"));
@@ -499,22 +505,22 @@ app.post("/api/chat", requireUserSession, async (req, res) => {
     const reply = await requestGeminiReply({
       apiKey:process.env.GEMINI_API_KEY,
       primaryModel: process.env.GEMINI_MODEL || "gemini-flash-latest",
-      fallbackModel: process.env.GEMINI_FALLBACK_MODEL || "",
+      fallbackModel: process.env.GEMINI_FALLBACK_MODEL || undefined,
       history,
       systemInstruction,
       message,
     });
 
-    if (!reply) {
-await recordAIActivity({type:"CHAT",status:"FAILURE",model:process.env.GEMINI_MODEL||"gemini-flash-latest",durationMs:Date.now()-aiStartedAt,errorCode:"EMPTY_RESPONSE",userId});
-return res.status(502).json({ success: false, message: "Gemini không trả về nội dung. Hãy thử gửi lại câu hỏi." });
-    }
     await recordAIActivity({type:"CHAT",status:"SUCCESS",model:process.env.GEMINI_MODEL||"gemini-flash-latest",durationMs:Date.now()-aiStartedAt,userId});
     return res.json({ success: true, reply });
   } catch (error) {
-    await recordAIActivity({type:"CHAT",status:"FAILURE",model:process.env.GEMINI_MODEL||"gemini-flash-latest",errorCode:error.status||error.name||"REQUEST_FAILED",userId});
-    console.error("Gemini chat:",error.name,error.status||'');
-    return res.status(error.status||502).json({success:false,message:error.name==='TimeoutError'?'AI phản hồi quá lâu. Vui lòng thử lại.':error.status?error.message:'Chưa kết nối được Gemini. Vui lòng kiểm tra cấu hình backend.'});
+    const code = error.code || "REQUEST_FAILED";
+    await recordAIActivity({type:"CHAT",status:"FAILURE",model:process.env.GEMINI_MODEL||"gemini-flash-latest",errorCode:code,userId});
+    console.error("Gemini chat:", code);
+    return res.status(error.status || 500).json({
+      success: false,
+      message: error.status ? error.message : "Không thể xử lý yêu cầu chat. Vui lòng thử lại.",
+    });
   }
 });
 // ============================================

@@ -169,23 +169,6 @@ function OnboardingPreferences() {
   const GUEST_KEY = `${PREF_KEY}-guest`;
   const [customAllergy, setCustomAllergy] = useState("");
   const [customDislike, setCustomDislike] = useState("");
-  const [customBudget, setCustomBudget] = useState("");
-
-  const formatMoney = (value: number) =>
-    new Intl.NumberFormat("vi-VN").format(value);
-
-  const handleCustomBudget = (text: string) => {
-    const digits = text.replace(/\D/g, "");
-    const amount = Number(digits);
-
-    setCustomBudget(digits);
-
-    setP((prev) => ({
-      ...prev,
-      budget: amount,
-    }));
-  };
-
   useEffect(() => {
     let active = true;
     async function loadPreferences() {
@@ -241,7 +224,7 @@ function OnboardingPreferences() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [GUEST_KEY]);
   const set = <K extends keyof Pref>(key: K, value: Pref[K]) => {
     setP((old) => ({
       ...old,

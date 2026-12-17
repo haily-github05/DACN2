@@ -19,7 +19,7 @@ export default function FoodImage({ uri, style, onError, ...props }: FoodImagePr
   }
 
   let protectedMedia = false;
-  try { protectedMedia = resolvedUri.startsWith(`${getApiBaseUrl()}/uploads/posts/`); } catch { /* Local images need no backend. */ }
+  try { protectedMedia = ["posts", "pantry"].some(folder => resolvedUri.startsWith(`${getApiBaseUrl()}/uploads/${folder}/`)); } catch { /* Local images need no backend. */ }
   const [session, setSession] = useState<{uri: string; token?: string; webUri?: string} | null>(null);
   useEffect(() => {
     let active = true;
@@ -27,12 +27,12 @@ export default function FoodImage({ uri, style, onError, ...props }: FoodImagePr
     if (protectedMedia) {
       getAuthUser().then(async user => {
         if (Platform.OS === "web") {
-          const response = await fetch(resolvedUri, { headers: user?.token ? { Authorization: `Bearer ${user.token}` } : {} });
+          const response = await fetch(resolvedUri, { headers: (user?.token || user?.sessionToken) ? { Authorization: `Bearer ${user?.token || user?.sessionToken}` } : {} });
           if (!response.ok) throw new Error("Image unavailable");
           objectUrl = URL.createObjectURL(await response.blob());
           if (!active) { URL.revokeObjectURL(objectUrl); return; }
         }
-        if (active) setSession({ uri: resolvedUri, token: user?.token, webUri: objectUrl });
+        if (active) setSession({ uri: resolvedUri, token: (user?.token || user?.sessionToken), webUri: objectUrl });
       }).catch(() => { if (active) setFailedUri(resolvedUri); });
     }
     return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };

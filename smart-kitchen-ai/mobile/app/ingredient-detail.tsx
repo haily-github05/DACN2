@@ -68,7 +68,7 @@ function IngredientDetailScreen() {
         try {
           const found = id ? await findIngredient(id) : null;
           if (active) setIngredient(found);
-        } catch (e) {
+        } catch {
           Alert.alert("Lỗi", "Không thể đọc dữ liệu nguyên liệu.");
         } finally {
           if (active) setLoading(false);

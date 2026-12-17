@@ -2289,6 +2289,11 @@ td:first-child {
 .ai-live-count,.ai-audit-source { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 6px 9px; border: 1px solid #d6eddf; border-radius: 20px; background: #eff9f2; color: #368054; font-size: 8px; }
 .ai-live-count i { width: 6px; height: 6px; border-radius: 50%; background: #36a66b; }
 .ai-audit-source { border-color: #e5e4ef; background: #f6f5fb; color: #726c8c; }
+.ai-audit-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.ai-audit-count { color: #968474; font-size: 9px; white-space: nowrap; }
+.ai-log-period { display: inline-flex; align-items: center; gap: 6px; color: #79695d; font-size: 9px; white-space: nowrap; }
+.ai-log-period select { max-width: 150px; padding: 7px 9px; border: 1px solid #e9ded4; border-radius: 7px; background: #fff; color: #65574d; font: inherit; cursor: pointer; }
+.ai-log-period select:focus-visible { outline: 2px solid #ff6b1a; outline-offset: 2px; }
 .ai-model-table-wrap { overflow-x: auto; }
 .ai-audit-table-wrap { max-height: min(820px,75vh); overflow: auto; scrollbar-width: thin; scrollbar-color: #d4c5b9 #faf7f4; }
 .ai-audit-table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -2360,6 +2365,7 @@ td:first-child {
   .ai-summary-grid { gap: 8px; }
   .ai-summary-card { min-height: 108px; padding: 12px; }
   .ai-panel-heading { align-items: flex-start; flex-direction: column; padding: 13px; }
+  .ai-audit-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   .ai-chart-panel .ai-panel-heading { align-items: flex-start; }
   .ai-usage-chart { min-height: 160px; }
   .ai-model-table { min-width: 930px; }

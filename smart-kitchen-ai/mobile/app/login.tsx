@@ -19,8 +19,6 @@ import PasswordResetDialog from "../components/PasswordResetDialog";
 import GoogleLoginButton from "../components/GoogleLoginButton";
 import {
   ArrowLeft,
-  ChefHat,
-  CircleHelp,
   Sparkles,
   LockKeyhole,
   Eye,

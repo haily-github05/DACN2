@@ -44,7 +44,7 @@ export default function GoogleLoginButton({ disabled, onCredential, variant = "s
     setLoading(true);
     try {
       // Load only in a native development/production build, never in Expo Go.
-      const { GoogleSignin, isSuccessResponse, isErrorWithCode, statusCodes } = require('@react-native-google-signin/google-signin') as typeof import('@react-native-google-signin/google-signin');
+      const { GoogleSignin, isSuccessResponse, isErrorWithCode, statusCodes } = await import('@react-native-google-signin/google-signin');
       GoogleSignin.configure({ iosClientId, webClientId, offlineAccess: false });
       try {
         const result = await GoogleSignin.signIn();

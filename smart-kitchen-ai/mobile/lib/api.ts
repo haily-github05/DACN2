@@ -1,3 +1,4 @@
+import { sessionHeaders } from "./auth";
 // Chức năng: Kết nối HTTP đến backend — địa chỉ API, đăng nhập, đăng ký và các yêu cầu dùng chung.
 
 import Constants from "expo-constants";
@@ -183,6 +184,7 @@ export async function saveUserPreferences(
   const response = await fetch(`${baseUrl}/api/users/${userId}/preferences`, {
     method: "PUT",
     headers: {
+      ...(await sessionHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify(preferences),
@@ -211,7 +213,8 @@ export async function uploadUserAvatar(
     type: "image/jpeg",
   } as any);
 
-  const response = await fetch(`${baseUrl}/api/users/${userId}/avatar`, {
+  const response = await fetch(`${baseUrl}/api/profile/${userId}/avatar`, {
+    headers: await sessionHeaders(),
     method: "POST",
     body: formData,
   });
@@ -233,16 +236,14 @@ export async function apiRequest<T>(
   body?: unknown,
 ): Promise<T> {
   const base = getApiBaseUrl();
-  const { getAuthUser } = await import("./auth");
-  const user = await getAuthUser();
-  const authToken = user?.token || user?.sessionToken;
+  const authorization = await sessionHeaders();
   let response: Response;
   try {
     response = await fetch(`${base}${endpoint}`, {
       method,
       headers: {
         "Content-Type": "application/json",
-        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+        ...authorization,
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });

@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { ArrowLeft, ChevronRight, Check, Sparkles } from "lucide-react-native";
+import { ArrowLeft, ChevronRight, } from "lucide-react-native";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 
@@ -34,9 +34,6 @@ export default function Screen() {
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [seconds, setSeconds] = useState(300);
-  const [running, setRunning] = useState(false);
-  const [messages, setMessages] = useState<string[]>([]);
-  const [read, setRead] = useState(false);
   const go = (path: string) => router.push(path as any);
   const action = (label: string, target: string) => {
     if (target.startsWith("/")) return go(target);

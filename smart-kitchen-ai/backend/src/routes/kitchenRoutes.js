@@ -1,3 +1,4 @@
+const inventory = require("../services/inventory");
 const { requirePostUser } = require("../services/sessionService");
 // Backend: API công thức, kho, mua sắm, thực đơn, cộng đồng và lưu món đã nấu.
 const { getRecommendations } = require("../services/recipeRecommendationService");
@@ -49,35 +50,19 @@ async function syncMealPlanShoppingItems(conn, userId) {
       DATE_FORMAT(s.created_at,'%Y-%m-%d %H:%i:%s') AS created_at
     FROM shopping_list_items s JOIN shopping_lists l ON l.shopping_list_id=s.shopping_list_id
     WHERE l.user_id=? AND s.source_type='MEAL_PLAN'`, [userId]);
-  const previousByKey = new Map(previousItems.map(item => [`${item.ingredient_id}:${item.unit}`, item]));
+  const previousByKey = new Map(previousItems.map(item => [inventory.key(item), item]));
   const [demand] = await conn.query(`SELECT ri.ingredient_id,i.name,i.category,i.image_url,ri.unit,
       SUM(ri.quantity * mpi.servings / COALESCE(NULLIF(r.default_servings,0),1)) AS required_quantity,
-      r.name AS recipe_name,DATE_FORMAT(mpi.meal_date,'%d/%m/%Y') AS meal_date_label,mpi.meal_date,mpi.meal_type,
-      COALESCE((SELECT SUM(pi.quantity) FROM pantry_items pi
-        WHERE pi.user_id=? AND pi.ingredient_id=ri.ingredient_id AND pi.unit=ri.unit
-          AND pi.quantity>0 AND (pi.expiry_date IS NULL OR pi.expiry_date>=CURDATE())),0) AS pantry_quantity
+      r.name AS recipe_name,DATE_FORMAT(mpi.meal_date,'%d/%m/%Y') AS meal_date_label,
+      DATE_FORMAT(mpi.meal_date,'%Y-%m-%d') AS day,mpi.meal_type
     FROM meal_plan_items mpi
     JOIN meal_plans mp ON mp.meal_plan_id=mpi.meal_plan_id
     JOIN recipes r ON r.recipe_id=mpi.recipe_id
     JOIN recipe_ingredients ri ON ri.recipe_id=r.recipe_id
     JOIN ingredients i ON i.ingredient_id=ri.ingredient_id
     WHERE mp.user_id=? AND mpi.meal_date>=CURDATE()
-    GROUP BY ri.ingredient_id,i.name,i.category,i.image_url,ri.unit,r.recipe_id,r.name,mpi.meal_date,mpi.meal_type`, [userId,userId]);
-  const byIngredient = new Map();
-  for (const row of demand) {
-    const key = `${row.ingredient_id}:${row.unit}`;
-    const item = byIngredient.get(key) || { ...row, required: 0, contexts: new Set() };
-    item.required += Number(row.required_quantity || 0);
-    const meal = ({ BREAKFAST: "bữa sáng", LUNCH: "bữa trưa", DINNER: "bữa tối" })[String(row.meal_type).toUpperCase()] || String(row.meal_type).toLowerCase();
-    item.contexts.add(`${row.recipe_name} · ${row.meal_date_label} · ${meal}`);
-    byIngredient.set(key, item);
-  }
-  const needed = [...byIngredient.values()].map(row => {
-    const available = Number(row.pantry_quantity || 0);
-    const quantityToBuy = Number(Math.max(0, row.required - available).toFixed(3));
-    const context = [...row.contexts].join("; ");
-    return { ...row, quantityToBuy, note: `Thiếu cho thực đơn đã lưu: ${context}`.slice(0, 255) };
-  }).filter(row => row.quantityToBuy > 0);
+    GROUP BY ri.ingredient_id,i.name,i.category,i.image_url,ri.unit,r.recipe_id,r.name,mpi.meal_date,mpi.meal_type`, [userId]);
+  const needed = inventory.shoppingNeeds(demand, demand.length ? await inventory.currentLots(conn,userId) : []);
 
   await conn.query(`DELETE s FROM shopping_list_items s
     JOIN shopping_lists l ON l.shopping_list_id=s.shopping_list_id
@@ -92,8 +77,8 @@ async function syncMealPlanShoppingItems(conn, userId) {
       listId = created.insertId;
     }
     for (const item of needed) {
-      const previous = previousByKey.get(`${item.ingredient_id}:${item.unit}`);
-      const keepChecked = Boolean(previous?.is_purchased) && Number(previous.quantity_to_buy) >= item.quantityToBuy;
+      const previous = previousByKey.get(inventory.key(item));
+      const keepChecked = Boolean(previous?.is_purchased) && inventory.ticks(previous.quantity_to_buy,previous.unit) >= inventory.ticks(item.quantityToBuy,item.unit);
       await conn.query(`INSERT INTO shopping_list_items
         (shopping_list_id,ingredient_id,required_quantity,quantity_to_buy,unit,note,is_purchased,source_type,created_at)
         VALUES (?,?,?,?,?,?,?,'MEAL_PLAN',COALESCE(?,NOW()))`, [listId,item.ingredient_id,item.required,item.quantityToBuy,item.unit,item.note,keepChecked,previous?.created_at||null]);
@@ -108,8 +93,8 @@ for (const method of ["post", "put"]) {
   router[method](method === "post" ? "/:userId/pantry" : "/:userId/pantry/:itemId", route(async (req, res) => {
     const item = req.body;
     const quantity = amount(item.quantity), unit = text(item.unit, 20);
-    const purchased = date(item.purchaseDate), expiry = date(item.expiryDate);
-    if (expiry < purchased) throw fail("Hạn sử dụng phải sau ngày mua");
+    const purchased = date(item.purchaseDate), expiry = item.expiryDate == null || item.expiryDate === "" ? null : date(item.expiryDate);
+    if (expiry && expiry < purchased) throw fail("Hạn sử dụng phải sau ngày mua");
     const location = text(item.location, 30);
     const image=item.image;
     if(image!==undefined && image!==null && (typeof image!=="string" || image.length>500 || (image && !/^https?:\/\//.test(image) && !/^\/uploads\/(?:pantry|ingredients)\/[a-zA-Z0-9_.-]+$/.test(image)))) throw fail("Ảnh nguyên liệu không hợp lệ");
@@ -131,8 +116,8 @@ for (const method of ["post", "put"]) {
         if (item.mergeExisting === true) {
           const [matches] = await conn.query(`SELECT pantry_item_id, quantity FROM pantry_items
             WHERE user_id=? AND ingredient_id=? AND unit=? AND storage_location=?
-              AND purchase_date=? AND expiry_date=? AND COALESCE(note, '')=?
-            ORDER BY pantry_item_id LIMIT 1 FOR UPDATE`, [req.userId, ingredientId, unit, location, purchased, expiry, item.note]);
+              AND purchase_date=? AND ${expiry === null ? "expiry_date IS NULL" : "expiry_date=?"} AND COALESCE(note, '')=?
+            ORDER BY pantry_item_id LIMIT 1 FOR UPDATE`, [req.userId, ingredientId, unit, location, purchased, ...(expiry === null ? [] : [expiry]), item.note]);
           if (matches.length) {
             amount(Number(matches[0].quantity) + quantity);
             await conn.query(`UPDATE pantry_items SET quantity=quantity+?,
@@ -156,14 +141,16 @@ router.delete("/:userId/pantry/:itemId", route(async (req, res) => {
   res.json({ success: true, data: null });
 }));
 router.get("/:userId/ingredients",route(async(req,res)=>{
-  const [rows]=await db.query("SELECT i.ingredient_id,i.name,i.category,i.default_unit,i.image_url, (SELECT COUNT(*) FROM pantry_items p WHERE p.ingredient_id=i.ingredient_id AND p.user_id=? AND p.quantity>0) AS pantry_count FROM ingredients i ORDER BY i.name,i.ingredient_id",[req.userId]);
+  const [rows]=await db.query("SELECT i.ingredient_id,i.name,i.category,i.default_unit,i.image_url, (SELECT COUNT(*) FROM pantry_items p WHERE p.ingredient_id=i.ingredient_id AND p.user_id=? AND p.quantity>0 AND (p.expiry_date IS NULL OR p.expiry_date>=CURDATE())) AS pantry_count FROM ingredients i ORDER BY i.name,i.ingredient_id",[req.userId]);
   res.json({success:true,data:rows.map(i=>({id:String(i.ingredient_id),name:i.name,category:i.category||"Khác",unit:i.default_unit,image:i.image_url||"",inPantry:Number(i.pantry_count)>0}))});
 }));
 async function recipeList(req, res) {
   const startedAt = Date.now();
   try {
   const [recipes] = await db.query("SELECT * FROM recipes WHERE is_active = 1 ORDER BY recipe_id DESC");
-  const [ingredients] = await db.query(`SELECT ri.*, i.name, COALESCE((SELECT SUM(p.quantity) FROM pantry_items p WHERE p.user_id=? AND p.ingredient_id=ri.ingredient_id AND p.unit=ri.unit AND (p.expiry_date IS NULL OR p.expiry_date >= CURDATE())),0) AS available_quantity FROM recipe_ingredients ri JOIN ingredients i ON i.ingredient_id=ri.ingredient_id`, [req.userId || 0]);
+  const [ingredients] = await db.query(`SELECT ri.*, i.name FROM recipe_ingredients ri JOIN ingredients i ON i.ingredient_id=ri.ingredient_id`);
+  const lots = inventory.indexLots(req.userId ? await inventory.currentLots(db,req.userId) : []);
+  for (const row of ingredients) row.available_quantity = inventory.available(lots,row);
   const [steps] = await db.query("SELECT * FROM recipe_steps ORDER BY step_number");
   const recommended = req.userId ? await getRecommendations(req.userId, recipes, ingredients) : recipes;
   if (req.userId) await recordAIActivity({type:"RECIPE_SUGGESTION",status:"SUCCESS",model:"recipe-recommendation-rules",durationMs:Date.now()-startedAt,userId:req.userId});
@@ -242,7 +229,7 @@ router.post("/:userId/plans/generate", requirePostUser, route(async(req,res)=>{
   if (liked.length) permitted = liked;
   const [[preferences], [pantry]] = await Promise.all([
     db.query("SELECT diet_type, allergies, disliked_ingredients FROM users WHERE user_id=?", [req.userId]),
-    db.query("SELECT i.name,p.quantity,p.unit,DATE_FORMAT(p.expiry_date,'%Y-%m-%d') AS expiry_date FROM pantry_items p JOIN ingredients i ON i.ingredient_id=p.ingredient_id WHERE p.user_id=? AND p.quantity>0 AND (p.expiry_date IS NULL OR p.expiry_date>=CURDATE()) ORDER BY p.expiry_date LIMIT 100", [req.userId]),
+    db.query("SELECT i.name,p.quantity,p.unit,DATE_FORMAT(p.expiry_date,'%Y-%m-%d') AS expiry_date FROM pantry_items p JOIN ingredients i ON i.ingredient_id=p.ingredient_id WHERE p.user_id=? AND p.quantity>0 AND (p.expiry_date IS NULL OR p.expiry_date>=GREATEST(CURDATE(),?)) ORDER BY p.expiry_date IS NULL,p.expiry_date LIMIT 100", [req.userId,[...dates].sort()[0]]),
   ]);
   const {generateMealPlan} = require("../services/geminiMealPlanService");
   let data;
@@ -445,7 +432,21 @@ router.post("/:userId/cooking",route(async(req,res)=>{
   const note=req.body.note ?? "";
   if(rating!==null && (!Number.isInteger(rating) || rating<1 || rating>5)) throw fail("Đánh giá từ 1 đến 5 sao");
   if(typeof note!=="string" || note.length>2000) throw fail("Ghi chú tối đa 2000 ký tự");
+  const {requestId} = req.body;
+  if (requestId !== undefined && (typeof requestId !== 'string' || !/^[-a-zA-Z0-9]{10,80}$/.test(requestId))) {
+    throw fail("Mã lần nấu không hợp lệ");
+  }
+  // The colon cannot occur in a scan ID. Keep the stored key under 80 characters.
+  const digest = value => require("node:crypto").createHash("sha256").update(value).digest("hex");
+  const key = requestId && 'cook:' + digest(requestId);
+  const hash = digest(JSON.stringify([recipeId, servings, rating, note.trim()]));
   const data = await transaction(async conn => {
+    if (key) {
+      await conn.query("INSERT IGNORE INTO pantry_scan_batches(user_id,request_id,payload_hash) VALUES(?,?,?)", [req.userId,key,hash]);
+      const [[existing]] = await conn.query("SELECT payload_hash,result_json FROM pantry_scan_batches WHERE user_id=? AND request_id=? FOR UPDATE", [req.userId,key]);
+      if (existing.payload_hash !== hash) throw Object.assign(new Error("Lần nấu này đã được lưu với dữ liệu khác."), {status:409});
+      if (existing.result_json) return typeof existing.result_json === 'string' ? JSON.parse(existing.result_json) : existing.result_json;
+    }
     const [recipes] = await conn.query("SELECT recipe_id,default_servings FROM recipes WHERE recipe_id=?",[recipeId]);
     if (!recipes.length) throw fail("Không tìm thấy công thức");
     const defaultServings = Math.max(1,Number(recipes[0].default_servings)||1);
@@ -457,29 +458,32 @@ router.post("/:userId/cooking",route(async(req,res)=>{
     const missingIngredients = [];
     const pantryRemaining = [];
     for (const item of recipeIngredients) {
-      let remaining = Number((Number(item.quantity)*servings/defaultServings).toFixed(3));
-      const [stockRows] = await conn.query(`SELECT pantry_item_id,quantity FROM pantry_items
-        WHERE user_id=? AND ingredient_id=? AND unit=? AND quantity>0
+      const needed = inventory.ticks(Number(item.quantity)*servings/defaultServings,item.unit);
+      let remaining = needed;
+      const [stockRows] = await conn.query(`SELECT pantry_item_id,quantity,unit FROM pantry_items
+        WHERE user_id=? AND ingredient_id=? AND quantity>0
           AND (expiry_date IS NULL OR expiry_date>=CURDATE())
-        ORDER BY expiry_date IS NULL,expiry_date,pantry_item_id FOR UPDATE`,[req.userId,item.ingredient_id,item.unit]);
-      let deducted = 0;
+        ORDER BY expiry_date IS NULL,expiry_date,pantry_item_id FOR UPDATE`,[req.userId,item.ingredient_id]);
+      let balance = 0;
       for (const stock of stockRows) {
-        if (remaining <= 0) break;
-        const available = Number(stock.quantity)||0;
-        const used = Number(Math.min(available,remaining).toFixed(3));
-        if (used <= 0) continue;
-        await conn.query("UPDATE pantry_items SET quantity=GREATEST(quantity-?,0),updated_at=NOW() WHERE pantry_item_id=? AND user_id=?",[used,stock.pantry_item_id,req.userId]);
-        remaining = Number(Math.max(0,remaining-used).toFixed(3));
-        deducted = Number((deducted+used).toFixed(3));
+        if (inventory.unitInfo(stock.unit).base !== inventory.unitInfo(item.unit).base) continue;
+        const available = inventory.ticks(stock.quantity,stock.unit);
+        const used = Math.min(available,remaining);
+        balance += available-used;
+        if (!used) continue;
+        const after = inventory.stored(available-used,stock.unit);
+        await conn.query("UPDATE pantry_items SET quantity=?,unit=?,updated_at=NOW() WHERE pantry_item_id=? AND user_id=?",
+          [after.quantity,after.unit,stock.pantry_item_id,req.userId]);
+        remaining -= used;
       }
-      if (deducted > 0) deductions.push({name:item.name,quantity:deducted,unit:item.unit});
-      if (remaining > 0) missingIngredients.push({name:item.name,quantity:remaining,unit:item.unit});
-      const [[stockAfter]] = await conn.query(`SELECT COALESCE(SUM(quantity),0) AS quantity FROM pantry_items
-        WHERE user_id=? AND ingredient_id=? AND unit=? AND quantity>0
-          AND (expiry_date IS NULL OR expiry_date>=CURDATE())`,[req.userId,item.ingredient_id,item.unit]);
-      pantryRemaining.push({name:item.name,quantity:Number(stockAfter.quantity)||0,unit:item.unit});
+      const line = value => ({name:item.name,quantity:inventory.quantity(value,item.unit),unit:item.unit});
+      if (needed>remaining) deductions.push(line(needed-remaining));
+      if (remaining>0) missingIngredients.push(line(remaining));
+      pantryRemaining.push(line(balance));
     }
-    return {id:history.insertId,deductions,missingIngredients,pantryRemaining,totalIngredients:recipeIngredients.length};
+    const result = {id:history.insertId,deductions,missingIngredients,pantryRemaining,totalIngredients:recipeIngredients.length};
+    if (key) await conn.query("UPDATE pantry_scan_batches SET result_json=? WHERE user_id=? AND request_id=?", [JSON.stringify(result), req.userId, key]);
+    return result;
   });
   res.json({success:true,data});
 }));

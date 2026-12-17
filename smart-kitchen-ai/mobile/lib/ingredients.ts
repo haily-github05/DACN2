@@ -1,3 +1,4 @@
+import { vietnamToday } from "./calendar";
 // Chức năng: API kho thực phẩm và tiện ích kiểm tra ngày, hạn sử dụng.
 import { apiRequest } from "./api";
 import { getAuthUser, getCurrentUserId } from "./auth";
@@ -77,7 +78,7 @@ export async function deleteIngredient(id: string) {
 }
 export function daysUntil(iso: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
-  const today = new Date();
+  const today = vietnamToday();
   const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   const [y, m, d] = iso.split("-").map(Number);
   return Math.ceil((Date.UTC(y, m - 1, d) - now) / 86400000);

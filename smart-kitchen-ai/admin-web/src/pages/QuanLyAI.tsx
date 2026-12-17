@@ -56,7 +56,6 @@ type DashboardData = {
   dailyTrend: TrendDay[];
   moderation: { pending: number; reported?: number; reportsTracked: boolean };
   activity: ActivityItem[];
-  todayActivity?: ActivityItem[];
 };
 type Props = {
   token: string;
@@ -157,6 +156,7 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
+  const [logDays, setLogDays] = useState("30");
   const [configModel, setConfigModel] = useState<ModelStatus | null>(null);
   const [activityFilter, setActivityFilter] = useState<string | null>(null);
 
@@ -164,7 +164,7 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
     const controller = new AbortController();
     setLoading(true);
     setError("");
-    apiRequest<DashboardData>("/api/admin/ai-management", token, { signal: controller.signal })
+    apiRequest<DashboardData>(`/api/admin/ai-management?days=${logDays}`, token, { signal: controller.signal })
       .then((value) => { if (!controller.signal.aborted) setData(value); })
       .catch((cause) => {
         if (controller.signal.aborted) return;
@@ -173,11 +173,15 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
       })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [token, revision, reload, onUnauthorized]);
+  }, [token, revision, reload, logDays, onUnauthorized]);
 
   const daily = data?.daily;
   const metricFilterActive = activityFilter?.startsWith("metric-") === true;
-  const activitySource = metricFilterActive ? (data?.todayActivity ?? data?.activity) : data?.activity;
+  const activitySource = data?.activity?.filter((item) => {
+    if (logDays === "all") return true;
+    const createdAt = new Date(item.time).getTime();
+    return Number.isFinite(createdAt) && createdAt >= Date.now() - Number(logDays) * 24 * 60 * 60 * 1000;
+  });
   const visibleActivity = activitySource?.filter((item) => {
     if (!activityFilter || activityFilter === "database") return true;
     if (activityFilter === "vision" || activityFilter === "metric-scans") return item.type === "INGREDIENT_SCAN";
@@ -192,10 +196,10 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
     window.setTimeout(() => document.getElementById("ai-activity-log")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   };
   const metricCards = [
-    { title: "Lượt nhận diện nguyên liệu", metric: daily?.scans, icon: ScanLine, color: "violet", filterKey: "metric-scans" },
-    { title: "Lượt gợi ý món ăn", metric: daily?.suggestions, icon: WandSparkles, color: "orange", filterKey: "metric-suggestions" },
-    { title: "Lượt lập thực đơn", metric: daily?.mealPlans, icon: Utensils, color: "green", filterKey: "metric-meal-plans" },
-    { title: "Lỗi AI hôm nay", value: daily?.failures, icon: TriangleAlert, color: "red", filterKey: "metric-failures" },
+    { title: "Tổng lượt nhận diện nguyên liệu", metric: daily?.scans, icon: ScanLine, color: "violet", filterKey: "metric-scans" },
+    { title: "Tổng lượt gợi ý món ăn", metric: daily?.suggestions, icon: WandSparkles, color: "orange", filterKey: "metric-suggestions" },
+    { title: "Tổng lượt lập thực đơn", metric: daily?.mealPlans, icon: Utensils, color: "green", filterKey: "metric-meal-plans" },
+    { title: "Tổng lỗi AI", value: daily?.failures, icon: TriangleAlert, color: "red", filterKey: "metric-failures" },
   ];
   const activityFilterName: Record<string, string> = {
     vision: "KitchenVision",
@@ -226,7 +230,7 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
 
       {error && <div className="data-error" role="alert">{error}<button className="text-button" onClick={() => setReload((value) => value + 1)}>Thử lại</button></div>}
 
-      <section className="ai-summary-grid" aria-label="Số liệu hoạt động AI hôm nay">
+      <section className="ai-summary-grid" aria-label="Tổng số liệu hoạt động AI toàn thời gian">
         {metricCards.map(({ title, metric, value, icon: Icon, color, filterKey }) => (
           <article
             className={`ai-summary-card ai-summary-card-clickable${activityFilter === filterKey ? " filter-active" : ""}`}
@@ -241,7 +245,7 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
             <small>{title}</small>
             <strong>{number(value ?? metric?.total ?? 0)}</strong>
             <span className="ai-summary-foot">
-              {metric ? `${number(metric.successful)} thành công · ${number(metric.failed)} lỗi` : "Tính từ nhật ký trong ngày"}
+              {metric ? `${number(metric.successful)} thành công · ${number(metric.failed)} lỗi · toàn thời gian` : "Tính từ toàn bộ nhật ký"}
             </span>
           </article>
         ))}
@@ -303,8 +307,20 @@ export default function QuanLyAIVaKiemDuyet({ token, revision, onUnauthorized, o
 
       <section className="ai-panel ai-audit-panel" id="ai-activity-log">
         <div className="ai-panel-heading">
-          <div><h2><Activity size={16} /> Nhật ký hoạt động AI</h2><p>{metricFilterActive ? "Các lượt phát sinh trong hôm nay, khớp với thẻ thống kê đã chọn." : "30 hoạt động gần nhất, bao gồm lượt gọi thành công và lỗi."}</p></div>
-          <span className="ai-audit-source"><Clock3 size={13} /> Lưu trong MySQL</span>
+          <div><h2><Activity size={16} /> Nhật ký hoạt động AI</h2><p>{metricFilterActive ? `Các lượt ${logDays === "all" ? "trong toàn bộ thời gian" : `trong ${logDays} ngày gần nhất`}, khớp với thẻ thống kê đã chọn.` : `Các lượt ${logDays === "all" ? "trong toàn bộ thời gian" : `trong ${logDays} ngày gần nhất`}, bao gồm lượt gọi thành công và lỗi.`}</p></div>
+          <div className="ai-audit-actions">
+            <span className="ai-audit-count">{number(visibleActivity.length)} nhật ký</span>
+            <label className="ai-log-period"><Clock3 size={13} /><span>Thời gian</span>
+              <select aria-label="Khoảng thời gian nhật ký AI" value={logDays} onChange={(event) => setLogDays(event.target.value)}>
+                <option value="all">Tất cả</option>
+                <option value="3">3 ngày gần nhất</option>
+                <option value="7">7 ngày gần nhất</option>
+                <option value="14">14 ngày gần nhất</option>
+                <option value="30">30 ngày gần nhất</option>
+              </select>
+            </label>
+            <span className="ai-audit-source"><Clock3 size={13} /> Lưu trong MySQL</span>
+          </div>
         </div>
         {activityFilter && <div className="ai-log-filter"><span>Đang lọc nhật ký: {activityFilterName[activityFilter] || "AI"}</span><button className="text-button" onClick={() => setActivityFilter(null)}>Xem tất cả</button></div>}
         <div className="ai-audit-table-wrap">

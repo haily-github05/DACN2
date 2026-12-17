@@ -42,7 +42,12 @@ test('admin role is read on every request, so demotion takes effect with the sam
   await requireAdmin(req,missing,()=>assert.fail('deleted user must not pass'));
   assert.equal(missing.statusCode,401);
 });
-test('overview fills missing days with zeros and derives category shares from active recipes', async () => {
+test('overview fills missing days with zeros and derives category shares from active recipes', async (t) => {
+  const fs = require('node:fs');
+  const model = require('node:path').resolve(__dirname, '../model/best.pt');
+  const exists = fs.existsSync;
+  let modelPresent = false;
+  t.mock.method(fs, 'existsSync', file => file === model ? modelPresent : exists(file));
   queryImpl = async (sql, values) => {
     assert.doesNotMatch(sql,/INSERT|UPDATE|DELETE|password_hash|phone/);
     if (sql.startsWith('SELECT\n')) { assert.deepEqual(values,[6,6,6,6,6,6]); return [[{users:5,recipes:4,ingredients:8,posts:2,comments:3,cooked:7,new_users:1,new_recipes:2,new_ingredients:3,new_posts:1,new_comments:1,new_cooked:2}]]; }
@@ -61,6 +66,8 @@ test('overview fills missing days with zeros and derives category shares from ac
   assert.deepEqual(result.categories,[{name:'Món Việt',count:2,percent:50}]);
   assert.equal(result.recipes[0].active,false);
   assert.equal(result.ai.configured,false);
+  modelPresent = true;
+  assert.equal((await getOverview(7)).ai.configured,true);
 });
 test('overview rejects unsupported date windows before accessing MySQL', async () => {
   queryImpl=()=>assert.fail('Invalid periods must not query');

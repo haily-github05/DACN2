@@ -2,7 +2,9 @@ const db=require('../config/db');
 const {tokenUser}=require('./sessionService');
 // Áp dụng cho token đã cấp và các API cũ định danh bằng userId trên URL.
 async function checkAccountStatus(req,res,next){
- if(req.path.startsWith('/api/auth/')||!req.path.startsWith('/api/'))return next();
+ const path=req.path.toLowerCase();
+ if(!path.startsWith('/api/') && !path.startsWith('/uploads/pantry/'))return next();
+ if(path.startsWith('/api/auth/') && !path.startsWith('/api/auth/change-password'))return next();
  const viewer=tokenUser(req);
  const match=req.path.match(/^\/api\/(?:kitchen|profile|home|users|pantry)\/([^/]+)(?:\/|$)/);
  let target=null;try{target=match?Number(decodeURIComponent(match[1])):null;}catch{}

@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ArrowLeft, ChevronRight, Check, Sparkles } from "lucide-react-native";
+import { ArrowLeft, ChevronRight, } from "lucide-react-native";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 
@@ -28,16 +28,13 @@ function Screen() {
     return () => { active = false; };
   }, []));
   const expiring = items.filter(i => { const days = daysUntil(i.expiryDate); return days !== null && days <= 3; });
-  const blocks: [string, string, string][] = expiring.map(i => ["item", i.name, `${i.quantity} ${i.unit} · ${daysUntil(i.expiryDate)! < 0 ? "Đã hết hạn" : `Còn ${daysUntil(i.expiryDate)} ngày`}`]);
+  const blocks: [string, string, string][] = expiring.map(i => ["item", i.name, `${i.quantity} ${i.unit} · ${daysUntil(i.expiryDate)! < 0 ? "Đã hết hạn" : daysUntil(i.expiryDate) === 0 ? "Hết hạn hôm nay" : `Còn ${daysUntil(i.expiryDate)} ngày`}`]);
   if (loaded && !blocks.length) blocks.push(["note", "Không có thực phẩm sắp hết hạn", ""]);
 
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [seconds, setSeconds] = useState(300);
-  const [running, setRunning] = useState(false);
-  const [messages, setMessages] = useState<string[]>([]);
-  const [read, setRead] = useState(false);
   const go = (path: string) => router.push(path as any);
   const action = (label: string, target: string) => {
     if (target.startsWith("/")) return go(target);

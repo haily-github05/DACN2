@@ -1,3 +1,4 @@
+import { vietnamToday } from "../lib/calendar";
 import RequireLogin from "../components/RequireLogin";
 import { suggestMeal } from "../lib/mealSuggestions";
 // Trang: Thực đơn — lập kế hoạch các bữa ăn theo ngày và tuần.
@@ -150,9 +151,9 @@ function MealPlanScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [weekStart, setWeekStart] = useState(() => startOfWeek(vietnamToday()));
 
-  const [selectedDate, setSelectedDate] = useState(() => dateKey(new Date()));
+  const [selectedDate, setSelectedDate] = useState(() => dateKey(vietnamToday()));
 
   const [plans, setPlans] = useState<Plans>({});
   const [people, setPeople] = useState(2);
@@ -690,7 +691,7 @@ function MealPlanScreen() {
         <View style={styles.savedMenuTitleRow}>
           <View style={styles.savedMenuTitle}>
             <Utensils size={15} color={C.orange} />
-            <Text style={styles.savedMenuTitleText}>Thực đơn 3 bữa chính{selectedDate === dateKey(new Date()) ? " hôm nay" : ""}</Text>
+            <Text style={styles.savedMenuTitleText}>Thực đơn 3 bữa chính{selectedDate === dateKey(vietnamToday()) ? " hôm nay" : ""}</Text>
           </View>
           <Text style={styles.savedMenuSync}>{loaded ? "Đã đồng bộ CSDL" : "Đang tải…"}</Text>
         </View>

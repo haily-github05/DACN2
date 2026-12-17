@@ -165,7 +165,7 @@ function EditIngredient() {
             setExpiryDate(found.expiryDate || "");
             setNote(found.note || "");
           }
-        } catch (e) {
+        } catch {
           Alert.alert("Lỗi", "Không thể đọc dữ liệu kho thực phẩm.");
         } finally {
           if (active) setLoading(false);

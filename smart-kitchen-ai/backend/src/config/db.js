@@ -8,11 +8,16 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   port: process.env.DB_PORT,
+  timezone: "+07:00",
   waitForConnections: true,
   connectionLimit: 10, 
   queueLimit: 0
 });
 
+// CURDATE and NOW use the same Vietnam calendar on every pooled connection.
+pool.on('connection', connection => {
+  connection.query("SET SESSION time_zone = '+07:00'");
+});
 const db = pool.promise();
 
 console.log('⚡ Hệ thống kết nối MySQL đã sẵn sàng (Cổng ' + process.env.DB_PORT + ')');

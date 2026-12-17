@@ -29,6 +29,7 @@ function CookingCompleteScreen() {
   const [rating, setRating] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const submitting = useRef(false);
+  const requestId = useRef("");
   const count = Number(requestedServings);
   const servings = Number.isInteger(count) && count >= 1 && count <= 10 ? count : 1;
   useEffect(() => {
@@ -44,6 +45,7 @@ function CookingCompleteScreen() {
   const save = async () => {
     if (!recipe || submitting.current || saved) return;
     submitting.current = true;
+    requestId.current ||= `cook-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setSaving(true);
     try {
       const result = await kitchenRequest<{
@@ -52,7 +54,7 @@ function CookingCompleteScreen() {
         missingIngredients?: { name: string; quantity: number; unit: string }[];
         pantryRemaining?: { name: string; quantity: number; unit: string }[];
         totalIngredients: number;
-      }>("cooking", "POST", { recipeId: recipe.id, servings, rating, note });
+      }>("cooking", "POST", { requestId: requestId.current, recipeId: recipe.id, servings, rating, note });
       setDeductionSummary({
         deductions: Array.isArray(result.deductions) ? result.deductions : [],
         missingIngredients: Array.isArray(result.missingIngredients) ? result.missingIngredients : [],

@@ -1,3 +1,4 @@
+import { sessionHeaders } from "./auth";
 // Chức năng: API đọc thiết lập khẩu vị, dị ứng và nguyên liệu không thích.
 import Constants from "expo-constants";
 
@@ -26,6 +27,7 @@ export async function getUserPreferences(
 ): Promise<StoredPreferences> {
   const response = await fetch(
     `${apiBaseUrl()}/api/users/${userId}/preferences`,
+    { headers: await sessionHeaders() },
   );
   const body = await response.text();
   let result: any;

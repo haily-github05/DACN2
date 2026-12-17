@@ -1,6 +1,6 @@
+import { vietnamToday, isoDay, parseCalendarDate } from "../lib/calendar";
 import DateField from "../components/DateField";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { isoDay, parseCalendarDate } from "../lib/calendar";
 import RequireLogin from "../components/RequireLogin";
 // Trang: Kết quả nhận diện — chỉnh sửa, xác nhận và lưu nguyên liệu vào kho.
 import { normalizeDetections } from "../lib/scanApi";
@@ -102,7 +102,7 @@ function suggestStorage(name: string) {
     category = "Khác";
   }
 
-  const now = new Date();
+  const now = vietnamToday();
   const purchaseDate = isoDay(now.getFullYear(), now.getMonth(), now.getDate());
   const expiry = new Date(now.getFullYear(), now.getMonth(), now.getDate() + shelfLifeDays);
   return {
@@ -203,7 +203,8 @@ function ScanResultScreen() {
   detectionKey?: string | string[];
   }>();
   const photoUri = Array.isArray(params.photo) ? params.photo[0] : params.photo;
-  const detectionKey = Array.isArray(params.detectionKey) ? params.detectionKey[0] : params.detectionKey;
+  const rawKey = Array.isArray(params.detectionKey) ? params.detectionKey[0] : params.detectionKey;
+  const detectionKey = rawKey?.startsWith("scan-result:") ? rawKey : undefined;
 
   const [ingredients, setIngredients] = useState<Ingredient[]>(() =>
     parseDetections(params.detections, photoUri),
@@ -489,7 +490,7 @@ function ScanResultScreen() {
         {/* DANH SÁCH NGUYÊN LIỆU */}
         <View style={styles.ingredientList}>
           {ingredients.map((item) => {
-            const today = new Date();
+            const today = vietnamToday();
             const todayIso = isoDay(today.getFullYear(), today.getMonth(), today.getDate());
             const daysLeft = daysBetween(todayIso, item.expiryDate);
             return (
@@ -558,7 +559,7 @@ function ScanResultScreen() {
                       <View style={styles.storageLocationRow}>
                         <MapPin size={14} color={C.green} />
                         <Text style={styles.storageLocationText} numberOfLines={1}>
-                          {item.location}{daysLeft === null ? "" : daysLeft <= 0 ? " · Kiểm tra HSD" : ` · Hạn ~${daysLeft} ngày`}
+                          {item.location}{daysLeft === null ? "" : daysLeft === 0 ? " · Hết hạn hôm nay" : daysLeft < 0 ? " · Kiểm tra HSD" : ` · Hạn ~${daysLeft} ngày`}
                         </Text>
                       </View>
                       <Text style={styles.storageDates} numberOfLines={1}>

@@ -73,25 +73,27 @@ export default function PostDetailScreen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
+  const latestRetry = useRef(0);
   const [expanded, setExpanded] = useState(true);
   useFocusEffect(
     useCallback(() => {
       let active = true;
+      const current = () => active && latestRetry.current === revision;
       setPost(null);
       setError("");
       setExpanded(true);
       Promise.all([getPosts(id),getAuthUser()])
         .then(([rows,user]) => {
-          if(active) setGuest(!user);
+          if(current()) setGuest(!user);
           const found = rows.find((p) => p.id === id);
           if (!found)
             throw new Error(
               "Bài viết không tồn tại hoặc bạn không có quyền xem.",
             );
-          if (active) setPost(found);
+          if (current()) setPost(found);
         })
         .catch((err) => {
-          if (active)
+          if (current())
             setError(
               err instanceof Error ? err.message : "Không thể tải bài viết.",
             );
@@ -274,7 +276,7 @@ export default function PostDetailScreen() {
                 <Text style={s.body}>{error}</Text>
                 <Pressable
                   style={s.pill}
-                  onPress={() => setRevision((n) => n + 1)}
+                  onPress={() => setRevision(++latestRetry.current)}
                 >
                   <Text style={s.accent}>Thử lại</Text>
                 </Pressable>

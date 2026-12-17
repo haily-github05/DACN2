@@ -13,7 +13,7 @@ fs.mkdirSync(dir, { recursive: true });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 const validId = x => Number.isSafeInteger(Number(x)) && Number(x) > 0 ? Number(x) : null;
 
-// TODO bảo mật: gắn middleware xác thực và kiểm tra userId thuộc phiên đăng nhập.
+// Kiểm tra chủ phiên tại privateRoutes trước khi vào router.
 router.get("/:userId", async (req, res) => {
     try {
         const id = validId(req.params.userId);

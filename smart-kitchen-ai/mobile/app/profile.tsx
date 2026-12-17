@@ -19,7 +19,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useRouter, useFocusEffect } from "expo-router";
-import { getCurrentUserId } from "../lib/auth";
+import { getCurrentUserId, logoutUser } from "../lib/auth";
 import { changePasswordApi } from "../lib/api";
 import { getProfile, avatarSource, ProfileStats } from "../lib/profileApi";
 import {
@@ -28,29 +28,21 @@ import {
 } from "../lib/preferencesApi";
 
 import {
-  UserRound,
   Pencil,
   ChefHat,
-  BookOpen,
   Heart,
   Bookmark,
   CalendarDays,
-  Trophy,
   Flame,
   Leaf,
   Sparkles,
-  Plus,
   ChevronRight,
   Settings,
   Bell,
-  CircleHelp,
   LogOut,
   ShieldCheck,
-  Mail,
-  Phone,
   Clock3,
   UsersRound,
-  UtensilsCrossed,
   X,
   Check,
   ShoppingBasket,
@@ -144,7 +136,6 @@ function ProfileScreen() {
 
   const [email, setEmail] = useState("");
 
-  const [phone, setPhone] = useState("");
 
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -170,7 +161,6 @@ function ProfileScreen() {
           setStats(user.stats ?? null);
           setName(user.full_name);
           setEmail(user.email ?? "");
-          setPhone(user.phone ?? "");
           setAvatarUrl(user.avatar_url);
           try {
             const pref = await getUserPreferences(userId);
@@ -270,10 +260,14 @@ function ProfileScreen() {
 
         style: "destructive",
 
-        onPress: () => {
-          // TODO: Xóa token / phiên đăng nhập tại đây.
-
-          router.replace("/" as any);
+        onPress: async () => {
+          try {
+            await logoutUser();
+            if (router.canDismiss()) router.dismissAll();
+            router.replace("/");
+          } catch {
+            Alert.alert("Lỗi", "Không thể hoàn tất đăng xuất. Vui lòng thử lại.");
+          }
         },
       },
     ]);

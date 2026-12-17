@@ -84,7 +84,7 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-flash-latest
 ```
 
-Dừng backend bằng **Ctrl + C**, chạy lại `npm start`, rồi đăng nhập trên app và mở trợ lý AI. Chat gọi `/api/chat` trên API Node.js cổng 3000, không dùng dịch vụ nhận diện cổng 8000. Nếu cần model dự phòng, đặt thêm `GEMINI_FALLBACK_MODEL` bằng tên model được project của bạn hỗ trợ.
+Dừng backend bằng **Ctrl + C**, chạy lại `npm start`, rồi đăng nhập trên app và mở trợ lý AI. Chat gọi `/api/chat` trên API Node.js cổng 3000, không dùng dịch vụ nhận diện cổng 8000. Để đổi model dự phòng mặc định (`gemini-3.5-flash-lite`), đặt `GEMINI_FALLBACK_MODEL` bằng tên model được project của bạn hỗ trợ.
 
 ### Lập thực đơn bằng Gemini
 

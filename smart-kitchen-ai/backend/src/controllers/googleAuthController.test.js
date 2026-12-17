@@ -39,10 +39,23 @@ test('Google login validates credentials and uses verified Google identity', asy
   const existing = await invoke({ idToken: 'verified', user_id: 999 });
   assert.equal(existing.body.data.user_id, 7);
   assert.equal(existing.body.data.isNewAccount, false);
-  let call = 0;
-  db.query = async () => ++call === 1 ? [[]] : [[{ user_id: 8 }]];
+  db.query = async (sql) => {
+    if (sql.includes('WHERE google_id')) return [[]];
+    if (sql.includes('WHERE LOWER(email)')) return [[{ user_id: 8, google_id: 'another-google-user', is_active: 1 }]];
+    assert.fail(sql);
+  };
   assert.equal((await invoke({ idToken: 'verified' })).code, 409);
-  call = 0;
+  db.query = async (sql, values) => {
+    if (sql.includes('WHERE google_id')) return [[]];
+    if (sql.includes('WHERE LOWER(email)')) return [[{ user_id: 8, google_id: null, is_active: 1 }]];
+    assert.match(sql, /UPDATE users SET google_id=.*AND google_id IS NULL/);
+    assert.deepEqual(values, ['google-user', null, 8]);
+    return [{ affectedRows: 1 }];
+  };
+  const linked = await invoke({ idToken: 'verified' });
+  assert.equal(linked.code, 200);
+  assert.equal(linked.body.data.user_id, 8);
+  let call = 0;
   db.query = async (sql, values) => {
     if (++call < 3) return [[]];
     assert.match(sql, /INSERT INTO users/);

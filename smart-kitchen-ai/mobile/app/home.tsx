@@ -22,7 +22,6 @@ import { getHomeData, type HomeRecipe, type HomeData } from "../lib/homeApi";
 import { avatarSource } from "../lib/profileApi";
 
 import {
-  Sparkles,
   ArrowRight,
   Refrigerator,
   AlertTriangle,
@@ -31,7 +30,6 @@ import {
   CalendarDays,
   ShoppingCart,
   Clock3,
-  Flame,
   ChefHat,
   Users,
   Leaf,
@@ -271,10 +269,10 @@ export default function HomeScreen() {
             style={styles.userAvatar}
             onPress={() => router.push("/profile")}
           >
-            {avatarSource(homeData?.user?.avatar_url ?? null) ? (
+            {imageUrl ? (
               <Image
                 source={{
-                  uri: avatarSource(homeData?.user?.avatar_url ?? null)!,
+                  uri: imageUrl,
                 }}
                 style={styles.userAvatarImage}
                 resizeMode="cover"

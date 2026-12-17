@@ -9,18 +9,26 @@ function withAppSession(user) {
   return { ...user, sessionToken: `${value}.${sign(value)}` };
 }
 
-function requireAppSession(req, res, next) {
-  const match = /^Bearer (\d+)\.(\d+)\.([a-f0-9]{64})$/.exec(req.get('Authorization') || '');
+function appUser(req) {
+  const match = /^Bearer (\d+)\.(\d+)\.([a-f0-9]{64})$/.exec(req.headers?.authorization || req.get?.('Authorization') || '');
   if (match) {
     const [, user, expiry, signature] = match;
     const userId = Number(user);
     if (Number.isSafeInteger(userId) && userId > 0 && Number(expiry) > Date.now()
         && timingSafeEqual(Buffer.from(signature, 'hex'), Buffer.from(sign(`${user}.${expiry}`), 'hex'))) {
-      res.locals.userId = userId;
-      return next();
+      return userId;
     }
+  }
+  return null;
+}
+
+function requireAppSession(req, res, next) {
+  const userId = appUser(req);
+  if (userId) {
+    res.locals.userId = userId;
+    return next();
   }
   return res.status(401).json({ message: 'Vui lòng đăng nhập lại để tiếp tục.' });
 }
 
-module.exports = { withAppSession, requireAppSession };
+module.exports = { withAppSession, requireAppSession, appUser };

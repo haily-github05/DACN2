@@ -19,23 +19,22 @@ const activityItem = row => ({
 router.get('/ai-management', async (req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
+    const logDays = String(req.query.days || '30');
+    if (logDays !== 'all' && !['3', '7', '14', '30'].includes(logDays)) {
+      return res.status(400).json({ success: false, message: 'Khoảng thời gian nhật ký không hợp lệ.' });
+    }
+    const logDateFilter = logDays === 'all' ? '' : 'WHERE a.created_at >= DATE_SUB(NOW(), INTERVAL ' + Number(logDays) + ' DAY)';
     const databaseStartedAt = Date.now();
     const daySeries = Array.from({ length: 14 }, (_, index) => 13 - index)
       .map(offset => `SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL ${offset} DAY),'%Y-%m-%d') AS day`)
       .join(' UNION ALL ');
-    const [[dailyRows], [logs], [todayLogs], [moderationRows], [trendRows]] = await Promise.all([
+    const [[dailyRows], [logs], [moderationRows], [trendRows]] = await Promise.all([
       db.query(`SELECT activity_type,COUNT(*) AS total,
         SUM(status='SUCCESS') AS successful,SUM(status='FAILURE') AS failed
-        FROM ai_activity_logs WHERE created_at>=CURDATE()
-        AND created_at<DATE_ADD(CURDATE(),INTERVAL 1 DAY) GROUP BY activity_type`),
+        FROM ai_activity_logs GROUP BY activity_type`),
       db.query(`SELECT a.ai_activity_id,a.user_id,u.full_name AS user_name,u.email AS user_email,
           a.activity_type,a.status,a.model_name,a.duration_ms,a.error_code,a.created_at
-        FROM ai_activity_logs a LEFT JOIN users u ON u.user_id=a.user_id
-        ORDER BY a.ai_activity_id DESC LIMIT 30`),
-      db.query(`SELECT a.ai_activity_id,a.user_id,u.full_name AS user_name,u.email AS user_email,
-          a.activity_type,a.status,a.model_name,a.duration_ms,a.error_code,a.created_at
-        FROM ai_activity_logs a LEFT JOIN users u ON u.user_id=a.user_id
-        WHERE a.created_at>=CURDATE() AND a.created_at<DATE_ADD(CURDATE(),INTERVAL 1 DAY)
+        FROM ai_activity_logs a LEFT JOIN users u ON u.user_id=a.user_id ${logDateFilter}
         ORDER BY a.ai_activity_id DESC`),
       db.query(`SELECT SUM(moderation_status='PENDING') AS pending
         FROM community_posts WHERE visibility='PUBLIC'`),
@@ -55,7 +54,7 @@ router.get('/ai-management', async (req, res) => {
     const databaseLatencyMs = Date.now() - databaseStartedAt;
     const hasVisionModel = fs.existsSync(modelPath);
     let visionOnline = false;
-    const healthUrl = `${(process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')}/health`;
+    const healthUrl = require('../config/visionUrl') + '/health';
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 1200);
     try {
@@ -129,7 +128,6 @@ router.get('/ai-management', async (req, res) => {
       })),
       moderation: { pending: number(moderationRows[0].pending), reportsTracked: false },
       activity: logs.map(activityItem),
-      todayActivity: todayLogs.map(activityItem),
     }});
   } catch (error) {
     console.error('Admin AI management:', error.message);

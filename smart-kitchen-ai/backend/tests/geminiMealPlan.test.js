@@ -14,12 +14,14 @@ test('rejects invented IDs, duplicate dishes and invalid dates', () => {
  assert.throws(()=>hydratePlan({days:[]},dates,recipes));
 });
 test('calls Gemini with JSON schema and handles incomplete output and quota errors', async () => {
- const options={dates,recipes,apiKey:'test',model:'test',people:4,preferences:{},pantry:[]};
+ const options={dates,recipes,apiKey:'test',model:'test',people:4,preferences:{},pantry:[{expiry_date:'2026-11-11'},{expiry_date:dates[0]},{expiry_date:null}]};
  const fetchImpl=async(url,request)=>{
   assert.match(url,/test:generateContent/);
   assert.equal(request.headers['x-goog-api-key'],'test');
   assert.equal(JSON.parse(request.body).generationConfig.responseMimeType,'application/json');
   assert.equal(JSON.parse(JSON.parse(request.body).contents[0].parts[0].text).people,4);
+  const lots=JSON.parse(JSON.parse(request.body).contents[0].parts[0].text).pantry;
+  assert.deepEqual(lots.map(lot=>lot.usableDates),[[],dates,dates]);
   return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(output)}]}}]})};
  };
  assert.equal((await generateMealPlan({...options,fetchImpl}))[dates[0]].breakfast[0].servings,4);

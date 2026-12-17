@@ -56,6 +56,7 @@ type Ingredient = {
   id: string;
   name: string;
   amount: number;
+  availableQuantity?: number;
   unit: string;
   available: boolean;
 };
@@ -121,7 +122,11 @@ export default function RecipeDetailScreen() {
   const favorite = favorites.includes(recipeId);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
 
-  const ingredients = recipe.ingredients;
+  const ingredients = recipe.ingredients.map(item => {
+    const needed = item.amount * servings / recipe.defaultServings;
+    const missing = Math.max(0, Number((needed - (item.availableQuantity ?? 0)).toFixed(6)));
+    return { ...item, missing, available: missing === 0 };
+  });
 
   const availableCount = ingredients.filter((item) => item.available).length;
 
@@ -151,7 +156,7 @@ export default function RecipeDetailScreen() {
     if (!recipeId || !recipe.steps.length) return;
     const open = () => router.push({ pathname: "/cooking-steps", params: { id: recipeId, servings: String(servings) } });
     if (missingCount > 0) {
-      Alert.alert("Kiểm tra nguyên liệu", `Kho hiện thiếu ${missingCount} nguyên liệu theo công thức gốc. Hãy chuẩn bị đủ nguyên liệu cho ${servings} người trước khi nấu.`, [
+      Alert.alert("Kiểm tra nguyên liệu", `Kho hiện thiếu ${missingCount} nguyên liệu theo khẩu phần đã chọn. Hãy chuẩn bị đủ nguyên liệu cho ${servings} người trước khi nấu.`, [
         { text: "Kiểm tra lại", style: "cancel" },
         { text: "Đã chuẩn bị, bắt đầu", onPress: open },
       ]);
@@ -180,9 +185,12 @@ export default function RecipeDetailScreen() {
           alreadyListed += 1;
           continue;
         }
+        const baseUnit = ({kg: "g", l: "ml", "lít": "ml", lit: "ml"} as Record<string,string>)[item.unit.trim().toLowerCase()];
+        const useBase = baseUnit && Number(item.missing.toFixed(2)) !== item.missing;
+        const amount = useBase ? item.missing * 1000 : item.missing;
         await kitchenRequest("shopping", "POST", {
           name: item.name,
-          quantity: `${formatAmount(item.amount)} ${item.unit}`,
+          quantity: `${Number(amount.toFixed(2))} ${useBase ? baseUnit : item.unit}`,
           category: "Khác",
           reason: `Cần mua cho công thức: ${recipe.name}`,
         });

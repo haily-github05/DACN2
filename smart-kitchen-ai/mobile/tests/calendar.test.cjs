@@ -29,3 +29,12 @@ test("expiry cannot precede purchase; boundary dates remain selectable",()=>{
  assert.equal(api.isSelectableDate("2026-11-05","2026-11-05"),true);
  assert.equal(api.isSelectableDate("2026-11-07",undefined,"2026-11-06"),false);
 });
+test('Vietnam day changes at 17 UTC and earliest nonexpired lot wins',()=>{
+ const day=time=>api.vietnamToday(Date.parse(time)).getDate();
+ assert.equal(day('2026-12-17T16:59Z'),17);
+ assert.equal(day('2026-12-17T17:00Z'),18);
+ const lots=[-1,0,3,Infinity,1].map(daysLeft=>({ingredientId:'2',daysLeft}));
+ assert.equal(api.nearestExpiry(lots).get('2').daysLeft,0);
+ assert.equal(api.nearestExpiry(lots.reverse()).get('2').daysLeft,0);
+ assert.equal(api.nearestExpiry([{ingredientId:'1',daysLeft:Infinity}]).size,0);
+});
