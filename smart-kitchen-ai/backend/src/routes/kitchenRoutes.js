@@ -1,7 +1,8 @@
 const inventory = require("../services/inventory");
 const { requirePostUser } = require("../services/sessionService");
 // Backend: API công thức, kho, mua sắm, thực đơn, cộng đồng và lưu món đã nấu.
-const { getRecommendations } = require("../services/recipeRecommendationService");
+const { rankHybrid } = require("../services/hybridRecommendationService");
+const { getRecommendations, rankRecipes } = require("../services/recipeRecommendationService");
 const { recordAIActivity } = require("../services/aiActivityService");
 const { queueCommunityContent, communityContentType } = require("../services/communityModerationService");
 const express = require("express");
@@ -152,12 +153,29 @@ async function recipeList(req, res) {
   const lots = inventory.indexLots(req.userId ? await inventory.currentLots(db,req.userId) : []);
   for (const row of ingredients) row.available_quantity = inventory.available(lots,row);
   const [steps] = await db.query("SELECT * FROM recipe_steps ORDER BY step_number");
-  const recommended = req.userId ? await getRecommendations(req.userId, recipes, ingredients) : recipes;
-  if (req.userId) await recordAIActivity({type:"RECIPE_SUGGESTION",status:"SUCCESS",model:"recipe-recommendation-rules",durationMs:Date.now()-startedAt,userId:req.userId});
-  res.json({ success: true, data: recommended.map(r => {
+  const hybrid = req.userId && req.query?.hybrid === "1";
+  let profile;
+  if (hybrid) {
+    const [[user]] = await db.query(
+      "SELECT allergies, disliked_ingredients, diet_type, taste_preference, region_preference, max_cooking_time, budget_per_day, default_servings FROM users WHERE user_id = ?",
+      [req.userId]);
+    if (!user) throw Object.assign(new Error("Không tìm thấy người dùng"), {status:404});
+    profile = user;
+    res.set?.("Cache-Control","private, no-store");
+  }
+  const recommended = hybrid ? rankRecipes(recipes,ingredients,profile)
+    : req.userId ? await getRecommendations(req.userId, recipes, ingredients) : recipes;
+  const rows = recommended.map(r => {
     const items = ingredients.filter(i => i.recipe_id === r.recipe_id).map(i => ({ id: String(i.ingredient_id), name: i.name, amount: Number(i.quantity), unit: i.unit, availableQuantity: Number(i.available_quantity), available: Number(i.available_quantity) >= Number(i.quantity) }));
     return { preferenceInfo: r.preferenceInfo, id: String(r.recipe_id), name: r.name, description: r.description || "", image: r.image_url || "", minutes: Number(r.prep_time || 0) + Number(r.cook_time || 0), calories: r.calories == null ? null : Number(r.calories), defaultServings: Number(r.default_servings || 1), category: r.cuisine_type || r.region || "Khác", region: r.region || "", match: items.length ? Math.round(items.filter(i=>i.available).length / items.length * 100) : 0, ingredients: items, steps: steps.filter(s => s.recipe_id === r.recipe_id).map(s => ({ title: `Bước ${s.step_number}`, description: s.instruction })) };
-  }) });
+  });
+  if (hybrid) {
+    const {data,activity} = await rankHybrid({userId:req.userId,rows,profile});
+    if (activity) await recordAIActivity({type:"RECIPE_SUGGESTION",userId:req.userId,durationMs:Date.now()-startedAt,...activity});
+    return res.json({success:true,data});
+  }
+  if (req.userId) await recordAIActivity({type:"RECIPE_SUGGESTION",status:"SUCCESS",model:"recipe-recommendation-rules",durationMs:Date.now()-startedAt,userId:req.userId});
+  res.json({success:true,data:rows});
   } catch (error) {
     if (req.userId) await recordAIActivity({type:"RECIPE_SUGGESTION",status:"FAILURE",model:"recipe-recommendation-rules",durationMs:Date.now()-startedAt,errorCode:error.code||error.status||"REQUEST_FAILED",userId:req.userId});
     throw error;

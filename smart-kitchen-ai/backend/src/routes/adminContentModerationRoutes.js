@@ -31,7 +31,8 @@ const mapRow = row => {
     author: row.author, authorId: String(row.author_user_id), trustScore,
     flags: Array.isArray(aiFlags) ? aiFlags : [], highlights: Array.isArray(highlights) ? highlights : [], riskScore: row.risk_score == null ? null : Number(row.risk_score),
     confidence: row.confidence == null ? null : Number(row.confidence), recommendation: row.recommendation,
-    reason: row.ai_reason || '', analysisStatus: row.analysis_status, status: row.decision_status,
+    reason: row.ai_reason || '', analysisStatus: row.analysis_status, status: row.decision_status === 'HIDDEN' && row.reviewed_by == null && row.decision_note === 'AUTO_REJECTED' ? 'REJECTED' : row.decision_status,
+    automatic: row.reviewed_by == null && ['AUTO_APPROVED','AUTO_REJECTED'].includes(row.decision_note),
     createdAt: row.content_created_at || row.created_at, analyzedAt: row.analyzed_at,
   };
 };
@@ -42,10 +43,10 @@ router.get('/ai-moderation', route(async (req, res) => {
   const risk = req.query.risk || 'ALL';
   const status = req.query.status || 'PENDING';
   const days = req.query.days || 'ALL';
-  const sort = req.query.sort || 'RISK_DESC';
+  const sort = req.query.sort || 'NEWEST';
   const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const page = req.query.page === undefined ? 1 : Number(req.query.page);
-  if (!['ALL', 'POST', 'COMMENT', 'RECIPE'].includes(type) || !['ALL', ...flags].includes(flag) || !['ALL', 'LOW', 'MEDIUM', 'HIGH'].includes(risk) || !['ALL', 'PENDING', 'ANALYSIS_PENDING', 'FAILED', 'SAFE', 'APPROVED', 'HIDDEN', 'DISMISSED', 'REMOVED'].includes(status) || !['ALL', '1', '7', '30', '90'].includes(String(days)) || !['RISK_DESC', 'NEWEST'].includes(sort) || !Number.isSafeInteger(page) || page < 1 || page > 10000 || query.length > 150) throw fail('Bộ lọc kiểm duyệt AI không hợp lệ.');
+  if (!['ALL', 'POST', 'COMMENT', 'RECIPE'].includes(type) || !['ALL', ...flags].includes(flag) || !['ALL', 'LOW', 'MEDIUM', 'HIGH'].includes(risk) || !['ALL', 'PENDING', 'ANALYSIS_PENDING', 'FAILED', 'SAFE', 'REJECTED', 'APPROVED', 'HIDDEN', 'DISMISSED', 'REMOVED'].includes(status) || !['ALL', '1', '7', '30', '90'].includes(String(days)) || !['RISK_DESC', 'NEWEST'].includes(sort) || !Number.isSafeInteger(page) || page < 1 || page > 10000 || query.length > 150) throw fail('Bộ lọc kiểm duyệt AI không hợp lệ.');
 
   const conditions = ['1=1'], values = [];
   if (type !== 'ALL') { conditions.push('r.content_type=?'); values.push(type); }
@@ -57,8 +58,11 @@ router.get('/ai-moderation', route(async (req, res) => {
   else if (status === 'ANALYSIS_PENDING') conditions.push("r.analysis_status='PENDING_ANALYSIS'");
   else if (status === 'FAILED') conditions.push("r.analysis_status='FAILED'");
   else if (status === 'SAFE') conditions.push("r.analysis_status='ANALYZED' AND r.decision_status='SAFE'");
+  else if (status === 'REJECTED') conditions.push("r.decision_status='HIDDEN' AND r.reviewed_by IS NULL AND r.decision_note='AUTO_REJECTED'");
+  else if (status === 'HIDDEN') conditions.push("r.decision_status='HIDDEN' AND (r.reviewed_by IS NOT NULL OR COALESCE(r.decision_note,'')<>'AUTO_REJECTED')");
   else if (status !== 'ALL') { conditions.push('r.decision_status=?'); values.push(status); }
-  if (days !== 'ALL') { conditions.push('r.created_at>=DATE_SUB(CURDATE(),INTERVAL ? DAY) AND r.created_at<DATE_ADD(CURDATE(),INTERVAL 1 DAY)'); values.push(Number(days) - 1); }
+  const published = "COALESCE(IF(r.content_type='COMMENT',c.created_at,p.created_at),r.created_at)";
+  if (days !== 'ALL') { conditions.push(`${published}>=DATE_SUB(CURDATE(),INTERVAL ? DAY) AND ${published}<DATE_ADD(CURDATE(),INTERVAL 1 DAY)`); values.push(Number(days) - 1); }
   if (query) {
     for (const token of query.replace(/[đĐ]/g, 'd').split(/\s+/)) {
       conditions.push("REPLACE(REPLACE(CONVERT(CONCAT_WS(' ',r.content_title,r.content_text,u.full_name,CAST(r.content_id AS CHAR)) USING utf8mb4),'đ','d'),'Đ','D') COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'");
@@ -66,16 +70,21 @@ router.get('/ai-moderation', route(async (req, res) => {
     }
   }
   const where = conditions.join(' AND ');
-  const order = sort === 'RISK_DESC' ? 'r.risk_score IS NULL ASC,r.risk_score DESC,r.created_at DESC' : 'r.created_at DESC,r.review_id DESC';
+  const joins = `FROM ai_content_reviews r JOIN users u ON u.user_id=r.author_user_id LEFT JOIN community_posts p ON p.post_id=r.post_id LEFT JOIN community_comments c ON r.content_type='COMMENT' AND c.comment_id=r.content_id`;
+  const newest = 'content_created_at DESC,r.content_id DESC,r.review_id DESC';
+  const order = sort === 'RISK_DESC' ? `r.risk_score IS NULL ASC,r.risk_score DESC,${newest}` : newest;
   const fields = `r.*,u.full_name AS author,u.created_at AS user_created_at,
-    COALESCE(p.created_at,c.created_at,r.created_at) AS content_created_at,
+    ${published} AS content_created_at,
     (SELECT COUNT(*) FROM community_posts authored WHERE authored.user_id=u.user_id AND authored.moderation_status='APPROVED') AS approved_posts,
-    (SELECT COUNT(*) FROM ai_content_reviews prior WHERE prior.author_user_id=u.user_id AND prior.decision_status IN ('HIDDEN','REMOVED')) AS prior_violations,
+    (SELECT COUNT(*) FROM ai_content_reviews prior WHERE prior.author_user_id=u.user_id AND prior.decision_status IN ('HIDDEN','REMOVED')
+      AND (prior.reviewed_by IS NOT NULL OR COALESCE(prior.decision_note,'')<>'AUTO_REJECTED')) AS prior_violations,
     TIMESTAMPDIFF(DAY,u.created_at,NOW()) AS account_age_days`;
   const [[rows], [count], [stats]] = await Promise.all([
-    db.query(`SELECT ${fields} FROM ai_content_reviews r JOIN users u ON u.user_id=r.author_user_id LEFT JOIN community_posts p ON p.post_id=r.post_id LEFT JOIN community_comments c ON r.content_type='COMMENT' AND c.comment_id=r.content_id WHERE ${where} ORDER BY ${order} LIMIT 11 OFFSET ?`, [...values, (page - 1) * 10]),
-    db.query(`SELECT COUNT(*) AS total FROM ai_content_reviews r JOIN users u ON u.user_id=r.author_user_id WHERE ${where}`, values),
+    db.query(`SELECT ${fields} ${joins} WHERE ${where} ORDER BY ${order} LIMIT 11 OFFSET ?`, [...values, (page - 1) * 10]),
+    db.query(`SELECT COUNT(*) AS total ${joins} WHERE ${where}`, values),
     db.query(`SELECT
+      COALESCE(SUM(analysis_status='PENDING_ANALYSIS'),0) AS analyzing,
+      COALESCE(SUM(analysis_status='FAILED' AND decision_status='PENDING'),0) AS failed,
       COALESCE(SUM(analysis_status='ANALYZED'),0) AS analyzed,
       COALESCE(SUM(analysis_status='ANALYZED' AND decision_status='PENDING' AND (risk_score>=30 OR JSON_LENGTH(ai_flags)>0)),0) AS pending,
       COALESCE(SUM(analysis_status='ANALYZED' AND risk_score>=70),0) AS high_risk,
@@ -115,9 +124,9 @@ router.post('/ai-moderation/scan', route(async (req, res) => {
 router.post('/ai-moderation/:reviewId/retry', route(async (req, res) => {
   const reviewId = validId(req.params.reviewId);
   if (!reviewId) throw fail('ID kiểm duyệt không hợp lệ.');
-  const [rows] = await db.query("SELECT review_id FROM ai_content_reviews WHERE review_id=? AND decision_status='PENDING' AND analysis_status='FAILED'", [reviewId]);
-  if (!rows.length) throw fail('Mục này không còn cần phân tích lại.', 409);
-  await db.query("UPDATE ai_content_reviews SET analysis_status='PENDING_ANALYSIS' WHERE review_id=?", [reviewId]);
+  const [result] = await db.query(`UPDATE ai_content_reviews SET analysis_status='PENDING_ANALYSIS',ai_reason=NULL
+    WHERE review_id=? AND decision_status='PENDING' AND analysis_status='FAILED'`, [reviewId]);
+  if (!result.affectedRows) throw fail('Mục này không còn cần phân tích lại.', 409);
   setImmediate(() => void analyzeReview(reviewId));
   res.json({ success: true, data: null });
 }));

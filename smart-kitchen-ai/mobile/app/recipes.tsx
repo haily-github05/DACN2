@@ -1,11 +1,11 @@
 // Trang: Danh sách công thức — lọc theo nguyên liệu có sẵn và thời gian nấu.
 import IngredientCatalogResults from "../components/IngredientCatalogResults";
-import { rankFeatured, nextFeaturedIndex } from "../lib/recipeOrder";
+import { nextFeaturedIndex } from "../lib/recipeOrder";
 import { matchesSearch } from "../lib/search";
 import SearchField from "../components/SearchField";
 import FoodImage from "../components/FoodImage";
 import { useRecipeFavorites } from "../hooks/useRecipeFavorites";
-import { getRecipes } from "../lib/kitchenApi";
+import { getDiscoveryRecipes } from "../lib/kitchenApi";
 import React, { useCallback, useMemo, useState } from "react";
 import {
   Alert,
@@ -59,6 +59,7 @@ type Recipe = {
   minutes: number;
   calories: number | null;
   match: number;
+  aiReason?: string;
   category: string;
   ingredients: string[];
 };
@@ -79,13 +80,15 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
   const router = useRouter();
   const [RECIPES, setRecipes] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
   useFocusEffect(useCallback(() => {
     let active = true;
     setLoading(true);
     setRecipes([]);
-    getRecipes()
+    getDiscoveryRecipes()
       .then(rows => {
-        if (active) setRecipes(rows.map(r => ({ ...r, ingredients: r.ingredients.map(i => i.name) })));
+        if (!active) return;
+        setRecipes(rows.map(r => ({ ...r, ingredients: r.ingredients.map(i => i.name) })));
       })
       .catch(error => { if (active) Alert.alert("Không thể tải công thức", error.message); })
       .finally(() => { if (active) setLoading(false); });
@@ -94,7 +97,6 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
   const [search, updateSearch] = useState(initialSearch);
   const [filter, updateFilter] = useState<FilterType>("all");
   const { favorites, toggleFavorite } = useRecipeFavorites();
-  const [featuredIndex, setFeaturedIndex] = useState(0);
 
   const setSearch = (value: string) => {
     setFeaturedIndex(0);
@@ -122,7 +124,7 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
     });
   }, [search, filter, RECIPES]);
 
-  const featuredRecipes = useMemo(() => rankFeatured(filteredRecipes), [filteredRecipes]);
+  const featuredRecipes = filteredRecipes;
 
   const featured = featuredRecipes.length > 0
     ? featuredRecipes[featuredIndex % featuredRecipes.length]
@@ -305,9 +307,13 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
               <Text style={styles.featuredDescription} numberOfLines={2}>
                 {featured.description}
               </Text>
+              {featured.aiReason && (
+                <Text style={styles.featuredDescription}>AI đề xuất · {featured.aiReason}</Text>
+              )}
             </View>
 
             <FoodImage
+              key={featured.id}
               uri={featured.image}
               style={styles.featuredImage}
               resizeMode="cover"
@@ -340,7 +346,7 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
         ) : (
           <Text style={styles.sectionDescription}>
             {loading
-              ? "Đang tải công thức…"
+              ? "Đang chọn món phù hợp với bạn…"
               : "Chưa có món phù hợp. Hãy thử đổi bộ lọc hoặc từ khóa."}
           </Text>
         )}
@@ -352,14 +358,14 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
             <Text style={styles.sectionTitle}>Công thức dành cho bạn</Text>
           </View>
 
-          <Text style={styles.resultCount}>{filteredRecipes.length} món</Text>
+          <Text style={styles.resultCount}>{loading ? "…" : `${filteredRecipes.length} món`}</Text>
         </View>
 
         <Text style={styles.sectionDescription}>
           Chọn món phù hợp với thời gian và nguyên liệu
         </Text>
 
-        {filteredRecipes.length === 0 ? (
+        {loading ? null : filteredRecipes.length === 0 ? (
           <View style={styles.emptyCard}>
             <Search size={30} color={C.orange} />
 
@@ -442,6 +448,9 @@ function RecipesContent({ initialSearch }: { initialSearch: string }) {
                   <Text style={styles.recipeDescription} numberOfLines={2}>
                     {recipe.description}
                   </Text>
+                  {recipe.aiReason && (
+                    <Text style={styles.recipeDescription}>AI đề xuất · {recipe.aiReason}</Text>
+                  )}
 
                   <View style={styles.recipeMetaRow}>
                     <Clock3 size={13} color={C.muted} />

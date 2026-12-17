@@ -287,7 +287,14 @@ export default function HomeScreen() {
 
         {/* TÌM KIẾM */}
 
-        <SearchField value={search} onChangeText={setSearch} placeholder="Tìm món ăn, nguyên liệu, công thức..." style={styles.searchContainer} inputStyle={styles.searchInput} onSubmit={searchRecipes} />
+        <SearchField
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Tìm món ăn, nguyên liệu, công thức..."
+          style={styles.searchContainer}
+          inputStyle={styles.searchInput}
+          onSubmit={searchRecipes}
+        />
 
         {/* CHEF AI */}
 
@@ -309,8 +316,9 @@ export default function HomeScreen() {
           </Text>
 
           <Pressable style={styles.aiButton} onPress={() => goTo("/recipes")}>
-
-            <Text style={styles.aiButtonText}>Khám phá món ăn với AI</Text>
+            <Text style={styles.aiButtonText}>
+              Khám phá món ăn với Smart Kitchen AI{" "}
+            </Text>
 
             <ArrowRight size={18} color={C.orange} />
           </Pressable>
@@ -336,7 +344,11 @@ export default function HomeScreen() {
 
             <View style={styles.pantryInfo}>
               <Text style={styles.pantryNumber}>
-                {loadingHome ? "..." : (currentUser ? (homeData?.pantry.total ?? "—") : "—")}
+                {loadingHome
+                  ? "..."
+                  : currentUser
+                    ? (homeData?.pantry.total ?? "—")
+                    : "—"}
               </Text>
 
               <Text style={styles.pantryLabel}>Nguyên liệu đang có</Text>
@@ -355,7 +367,9 @@ export default function HomeScreen() {
             <Text style={styles.expiryText}>
               {loadingHome
                 ? "Đang kiểm tra hạn sử dụng..."
-                : currentUser ? `${homeData?.pantry.expiringSoon ?? "—"} nguyên liệu sắp hết hạn` : "Đăng nhập để xem kho của bạn"}
+                : currentUser
+                  ? `${homeData?.pantry.expiringSoon ?? "—"} nguyên liệu sắp hết hạn`
+                  : "Đăng nhập để xem kho của bạn"}
             </Text>
 
             <ArrowRight size={16} color={C.orange} />
@@ -580,7 +594,9 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      <BottomNav onLayout={(event) => setNavHeight(event.nativeEvent.layout.height)} />
+      <BottomNav
+        onLayout={(event) => setNavHeight(event.nativeEvent.layout.height)}
+      />
       {navHeight > 0 && <FloatingAIAssistant bottom={navHeight + 12} />}
     </SafeAreaView>
   );

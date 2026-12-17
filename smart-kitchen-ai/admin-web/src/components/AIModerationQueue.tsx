@@ -36,7 +36,8 @@ type Review = {
   recommendation: "APPROVE" | "REVIEW" | "WARN" | null;
   reason: string;
   analysisStatus: "PENDING_ANALYSIS" | "ANALYZED" | "FAILED";
-  status: "PENDING" | "SAFE" | "APPROVED" | "HIDDEN" | "DISMISSED" | "REMOVED";
+  automatic: boolean;
+  status: "PENDING" | "REJECTED" | "SAFE" | "APPROVED" | "HIDDEN" | "DISMISSED" | "REMOVED";
   createdAt: string;
   analyzedAt: string | null;
 };
@@ -45,6 +46,8 @@ type ReviewData = {
   total: number;
   hasMore: boolean;
   stats: {
+    analyzing: number;
+    failed: number;
     analyzed: number;
     pending: number;
     high_risk: number;
@@ -70,6 +73,7 @@ const statusNames: Record<Review["status"], string> = {
   PENDING: "Chờ Admin xử lý",
   SAFE: "An toàn",
   APPROVED: "Đã duyệt",
+  REJECTED: "AI đã từ chối",
   HIDDEN: "Đã ẩn",
   DISMISSED: "Đã từ chối cảnh báo",
   REMOVED: "Đã xóa & phạt",
@@ -125,6 +129,7 @@ function needsAdmin(item: Review) {
 }
 
 function reviewState(item: Review) {
+  if (item.automatic && item.status === "APPROVED") return "AI đã duyệt";
   if (item.analysisStatus !== "ANALYZED")
     return item.analysisStatus === "FAILED"
       ? "Có thể thử phân tích lại"
@@ -151,9 +156,9 @@ export default function AIModerationQueue({
   const [type, setType] = useState("ALL");
   const [flag, setFlag] = useState("ALL");
   const [risk, setRisk] = useState("ALL");
-  const [status, setStatus] = useState("PENDING");
+  const [status, setStatus] = useState("ALL");
   const [days, setDays] = useState("ALL");
-  const [sort, setSort] = useState("RISK_DESC");
+  const [sort, setSort] = useState("NEWEST");
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
   const [confirmPunish, setConfirmPunish] = useState(false);
@@ -220,6 +225,23 @@ export default function AIModerationQueue({
     reload,
   ]);
 
+  useEffect(() => {
+    if (!data?.stats.analyzing || loading || error) return;
+    const timer = setTimeout(() => setReload(value => value + 1), 4000);
+    return () => clearTimeout(timer);
+  }, [data, loading, error]);
+
+  function showReviews(nextStatus: string) {
+    setStatus(nextStatus);
+    setType("ALL");
+    setFlag("ALL");
+    setRisk("ALL");
+    setDays("ALL");
+    setQuery("");
+    setSort("NEWEST");
+    setPage(1);
+  }
+
   const changeFilter =
     (setter: (value: string) => void) =>
     (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -238,6 +260,7 @@ export default function AIModerationQueue({
         token,
         { method: "POST" },
       );
+      if (result.queued) showReviews("ALL");
       setNotice(
         result.queued
           ? `Đã đưa ${number(result.queued)} nội dung mới vào hàng đợi phân tích.`
@@ -296,10 +319,16 @@ export default function AIModerationQueue({
     }
   }
   async function retryAnalysis(item: Review) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
     try {
       await apiRequest(`/api/admin/ai-moderation/${item.id}/retry`, token, {
         method: "POST",
       });
+      setSelected(null);
+      showReviews("ALL");
+      setNotice("Đã yêu cầu Gemini phân tích lại. Kết quả sẽ tự cập nhật.");
       setReload((value) => value + 1);
     } catch (cause) {
       if (cause instanceof ApiError && [401, 403].includes(cause.status))
@@ -308,6 +337,9 @@ export default function AIModerationQueue({
         setError(
           cause instanceof Error ? cause.message : "Không thể phân tích lại.",
         );
+    } finally {
+      lock.current = false;
+      setBusy(false);
     }
   }
 
@@ -318,7 +350,15 @@ export default function AIModerationQueue({
           <h2>
             <Sparkles size={17} /> Kiểm duyệt AI
           </h2>
-          <p>AI phân tích và đề xuất; Admin quyết định cách xử lý cuối cùng.</p>
+          <p>Bài công khai chờ duyệt được tự động duyệt nếu rủi ro dưới 30% và không có cờ vi phạm, tự động từ chối nếu trên 80%. Các trường hợp còn lại chờ Admin.</p>
+          {!!data?.stats.analyzing && (
+            <p role="status">Đang chờ kết quả cho {number(data.stats.analyzing)} nội dung. Danh sách sẽ tự cập nhật.</p>
+          )}
+          {!!data?.stats.failed && (
+            <button className="text-button" onClick={() => showReviews("FAILED")}>
+              Xem {number(data.stats.failed)} nội dung phân tích lỗi để thử lại
+            </button>
+          )}
         </div>
         <button
           className="community-export ai-scan-button"
@@ -436,6 +476,7 @@ export default function AIModerationQueue({
           <option value="FAILED">Phân tích lỗi</option>
           <option value="SAFE">An toàn · Lịch sử phân tích</option>
           <option value="APPROVED">Đã duyệt</option>
+          <option value="REJECTED">AI đã từ chối</option>
           <option value="HIDDEN">Đã ẩn</option>
           <option value="DISMISSED">Đã từ chối cảnh báo</option>
           <option value="REMOVED">Đã xóa &amp; phạt</option>
@@ -493,7 +534,7 @@ export default function AIModerationQueue({
                 <th>ID &amp; LOẠI NỘI DUNG</th>
                 <th>TÁC GIẢ &amp; TRUST SCORE</th>
                 <th>NỘI DUNG &amp; AI FLAG</th>
-                <th>THỜI GIAN</th>
+                <th>THỜI GIAN ĐĂNG</th>
                 <th>AI RISK SCORE</th>
                 <th>AI CONFIDENCE</th>
                 <th>TRẠNG THÁI</th>
@@ -518,7 +559,7 @@ export default function AIModerationQueue({
                         {typeNames[item.type]}
                       </span>
                       <small className="ai-decision-status">
-                        {statusNames[item.status]}
+                        {reviewState(item)}
                       </small>
                     </td>
                     <td>
@@ -557,7 +598,7 @@ export default function AIModerationQueue({
                         )}
                       </div>
                     </td>
-                    <td>{formatDate(item.analyzedAt || item.createdAt)}</td>
+                    <td>{formatDate(item.createdAt)}</td>
                     <td>
                       <RiskBadge
                         score={item.riskScore}
@@ -824,7 +865,7 @@ export default function AIModerationQueue({
                   : selected.recommendation === "REVIEW"
                     ? "Cần Admin xem xét"
                     : "Chưa có đề xuất"}
-              . Đây chỉ là gợi ý; Admin quyết định cuối cùng.
+              . {reviewState(selected)}
             </span>
           </div>
           <label className="ai-action-note">

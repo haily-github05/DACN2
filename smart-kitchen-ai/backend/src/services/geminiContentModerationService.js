@@ -5,7 +5,7 @@ async function classifyCommunityContent({type, title, content, apiKey = process.
   const response = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(50000),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: [
         'Bạn hỗ trợ kiểm duyệt nội dung cộng đồng cho ứng dụng nấu ăn. Chỉ phân tích, không tự xử lý hay kết luận vi phạm pháp luật.',
@@ -16,7 +16,7 @@ async function classifyCommunityContent({type, title, content, apiKey = process.
       ].join(' ') }] },
       contents: [{ role: 'user', parts: [{ text: JSON.stringify({ contentType: type, title, content }) }] }],
       generationConfig: {
-        maxOutputTokens: 700,
+        maxOutputTokens: 4096,
         responseMimeType: 'application/json',
         responseJsonSchema: {
           type: 'object',
@@ -35,11 +35,17 @@ async function classifyCommunityContent({type, title, content, apiKey = process.
   });
   const result = await response.json().catch(() => null);
   if (!response.ok) throw Object.assign(new Error(`Gemini moderation HTTP ${response.status}`), { code: `HTTP_${response.status}`, status: response.status });
+  if (result?.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
+    throw Object.assign(new Error('Gemini trả thiếu nội dung.'), { code: 'MAX_TOKENS' });
+  }
+  if (result?.candidates?.[0]?.finishReason !== 'STOP') {
+    throw Object.assign(new Error('Gemini chưa hoàn tất kiểm duyệt.'), { code: 'INCOMPLETE' });
+  }
   const text = (result?.candidates?.[0]?.content?.parts || []).filter(part => !part.thought && typeof part.text === 'string').map(part => part.text).join('').trim();
   let parsed;
   try { parsed = JSON.parse(text); }
   catch { throw Object.assign(new Error('Gemini trả dữ liệu kiểm duyệt không hợp lệ.'), { code: 'INVALID_JSON' }); }
-  if (!parsed || !Array.isArray(parsed.flags) || !Number.isInteger(parsed.riskScore) || parsed.riskScore < 0 || parsed.riskScore > 100 || !Number.isInteger(parsed.confidence) || parsed.confidence < 0 || parsed.confidence > 100 || !['APPROVE', 'REVIEW', 'WARN'].includes(parsed.recommendation) || typeof parsed.reason !== 'string' || !Array.isArray(parsed.highlights)) {
+  if (!parsed || !Array.isArray(parsed.flags) || parsed.flags.some(flag => !FLAG_KEYS.includes(flag)) || !Number.isInteger(parsed.riskScore) || parsed.riskScore < 0 || parsed.riskScore > 100 || !Number.isInteger(parsed.confidence) || parsed.confidence < 0 || parsed.confidence > 100 || !['APPROVE', 'REVIEW', 'WARN'].includes(parsed.recommendation) || typeof parsed.reason !== 'string' || !Array.isArray(parsed.highlights)) {
     throw Object.assign(new Error('Gemini trả dữ liệu kiểm duyệt sai schema.'), { code: 'INVALID_SCHEMA' });
   }
   return {

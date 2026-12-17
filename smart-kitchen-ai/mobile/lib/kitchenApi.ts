@@ -24,6 +24,7 @@ export type KitchenRecipe = {
   category: string;
   region?: string;
   match: number;
+  aiReason?: string;
   ingredients: {
     id: string;
     name: string;
@@ -46,3 +47,10 @@ export const getRecipes = async () =>
       : apiRequest<KitchenRecipe[]>("/api/kitchen/public-recipes")),
     (recipe) => recipe.name,
   );
+
+// The discovery endpoint already orders the complete list. Other screens keep getRecipes().
+export async function getDiscoveryRecipes(): Promise<KitchenRecipe[]> {
+  const user = await getAuthUser();
+  if (!user) return getRecipes();
+  return apiRequest<KitchenRecipe[]>(`/api/kitchen/${user.user_id}/recipes?hybrid=1`);
+}
